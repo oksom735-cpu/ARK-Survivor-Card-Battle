@@ -13,6 +13,7 @@ jobs:
       - name: Extract project
         run: |
           unzip -q ARK_Card_Battle_Cloud_Build_Package.zip -d project
+          cp index.html project/app/src/main/assets/index.html
           ls -la project
 
       - name: Set up Java
