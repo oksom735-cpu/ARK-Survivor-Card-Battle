@@ -718,7 +718,7 @@ const creatureImages={
 rex:'https://images.steamusercontent.com/ugc/574564421355376015/A843AD90086F67338C5424A5BAD2A36299C6508D/'
 };function card(c,count=0){
 return `<article class="card" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
-<div class="art"><div class="sigil">${c.sigil}</div><div class="creature">${c.emoji}</div><div class="biome">${c.biome}</div></div>
+<div class="art"><div class="sigil">${c.sigil}</div>${creatureImages[c.id]?`<img class="creature-image" src="${creatureImages[c.id]}" alt="${c.name}" loading="lazy">`:`<div class="creature">${c.emoji}</div>`}<div class="biome">${c.biome}</div></div>
 <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
 <div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span>❤️ ${c.hp}</span></div>
 ${count?`<div class="muted">Карток: ${count}</div>`:''}</div></article>`;
