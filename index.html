@@ -163,9 +163,6 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 <button onclick="alert('КНОПКА ПРАЦЮЄ!')">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
 </div>
 <div id="results"></div>
-<button onclick="alert('КНОПКА ПРАЦЮЄ!')">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
-<br><br>
-<input type="file" accept=".json" onchange="importSave(this.files[0])">
 </section>
 <section id="encyclopedia" class="hidden">
 <div class="section-title">Енциклопедія істот</div>
@@ -793,8 +790,7 @@ if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 
 function save(){localStorage.setItem('arkCardSave',JSON.stringify(state));render()}
 function exportSave(){
-alert('ФУНКЦІЯ ПРАЦЮЄ!');
- let data=JSON.stringify(state,null,2);
+let data=JSON.stringify(state,null,2);
  let blob=new Blob([data],{type:'application/json'});
  let url=URL.createObjectURL(blob);
  let a=document.createElement('a');
