@@ -83,6 +83,21 @@ background:radial-gradient(circle,#ff3b2266,transparent 70%);
 pointer-events:none;
 animation:hitFlash .45s ease;
 }
+.damage-number{
+position:absolute;
+color:#ff3b22;
+font-size:28px;
+font-weight:900;
+text-shadow:0 0 12px #ff3b22;
+pointer-events:none;
+animation:damageFloat .8s ease forwards;
+z-index:20;
+}
+@keyframes damageFloat{
+0%{opacity:0;transform:translateY(10px) scale(.6)}
+20%{opacity:1;transform:translateY(0) scale(1.2)}
+100%{opacity:0;transform:translateY(-55px) scale(1)}
+}  
 @keyframes hitFlash{
 0%{opacity:0}
 35%{opacity:1}
