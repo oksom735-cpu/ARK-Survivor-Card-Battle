@@ -20,7 +20,14 @@ button{border:1px solid #32618a;border-radius:11px;padding:11px 13px;color:white
 nav button{flex:1}button.active{border-color:#24a8ff;box-shadow:0 0 14px #168bff88}
 main{padding:0 12px 30px}.section-title{font-size:18px;font-weight:800;margin:10px 2px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{
+.card{position:relative;
+overflow:hidden;
+border:3px solid var(--rarity);
+border-radius:15px;
+background:#0a1726;
+box-shadow:0 0 12px color-mix(in srgb,var(--rarity),transparent 50%);
+transition:transform .25s ease,box-shadow .25s ease;
+}
 overflow:hidden;
 border:3px solid var(--rarity);
 border-radius:15px;
