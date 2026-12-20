@@ -333,7 +333,7 @@ const creatures=[
 {id:'yutyrannus',name:'Ютираннус',level:420,rarity:'Епічна',color:'#c5a36b',atk:130,hp:380,emoji:'🦖',biome:'Снігові гори',b1:'#80633c',b2:'#352b20',sigil:'✦',weight:2},
 {id:'zom_dodo',name:'Зомбі Додо',level:350,rarity:'Епічна',color:'#8d9b70',atk:110,hp:300,emoji:'🧟',biome:'Події',b1:'#52613d',b2:'#252d20',sigil:'✦',weight:2},
 {id:'zom_wyvern',name:'Зомбі Віверна',level:500,rarity:'Легендарна',color:'#9cae77',atk:180,hp:430,emoji:'🐉',biome:'Події',b1:'#586d42',b2:'#25301e',sigil:'✦',weight:1.5},
-{id:'iceworm',name:'Ледяной черв',level:400,rarity:'Епічна',color:'#83c9e8',atk:140,hp:360,emoji:'🐛',biome:'Снігові гори',b1:'#477b9b',b2:'#1c3448',sigil:'✦',weight:2},
+{id:'iceworm',name:'Ледяной червь',level:400,rarity:'Епічна',color:'#83c9e8',atk:140,hp:360,emoji:'🐛',biome:'Снігові гори',b1:'#477b9b',b2:'#1c3448',sigil:'✦',weight:2},
 {id:'daeodon',name:'Деодон',level:380,rarity:'Епічна',color:'#c58b70',atk:115,hp:370,emoji:'🐗',biome:'Ліси',b1:'#80533e',b2:'#35231f',sigil:'✦',weight:2},
 {id:'cnidaria',name:'Кнідарія',level:220,rarity:'Незвичайна',color:'#8c78c9',atk:75,hp:190,emoji:'🪼',biome:'Океан',b1:'#594b85',b2:'#251e3c',sigil:'◉',weight:4},
 {id:'dungbeetle',name:'Гнойовий жук',level:180,rarity:'Звичайна',color:'#9b8058',atk:30,hp:130,emoji:'🪲',biome:'Печери',b1:'#685438',b2:'#30271d',sigil:'◉',weight:5},
@@ -358,7 +358,7 @@ const creatures=[
 {id:'megachelon',name:'Мегахелон',level:550,rarity:'Легендарна',color:'#7eb9a1',atk:160,hp:600,emoji:'🐢',biome:'Океан',b1:'#477b68',b2:'#203d36',sigil:'✦',weight:1.5},
 {id:'phoenix',name:'Фенікс',level:550,rarity:'Легендарна',color:'#f0a34d',atk:190,hp:420,emoji:'🔥',biome:'Пустеля',b1:'#a75b2d',b2:'#48231b',sigil:'✦',weight:1.5},
 {id:'rhyniognatha',name:'Риньогната',level:550,rarity:'Легендарна',color:'#9b8b58',atk:190,hp:450,emoji:'🪰',biome:'Болота',b1:'#6c6038',b2:'#302c1e',sigil:'✦',weight:1.5},
-{id:'roc kdrake',name:'Рок-дрейк',level:520,rarity:'Легендарна',color:'#9c7acb',atk:180,hp:440,emoji:'🐲',biome:'Аберрація',b1:'#624b8c',b2:'#2b203e',sigil:'✦',weight:1.5},
+{id:'rockdrake',name:'Рок-дрейк',level:520,rarity:'Легендарна',color:'#9c7acb',atk:180,hp:440,emoji:'🐲',biome:'Аберрація',b1:'#624b8c',b2:'#2b203e',sigil:'✦',weight:1.5},
 {id:'alpha_raptor',name:'Альфа Раптор',level:500,rarity:'Легендарна',color:'#e45c45',atk:180,hp:430,emoji:'🦖',biome:'Острів',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
 {id:'alpha_carno',name:'Альфа Карнотавр',level:520,rarity:'Легендарна',color:'#e45c45',atk:190,hp:460,emoji:'🦖',biome:'Острів',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
 {id:'alpha_rex',name:'Альфа Рекс',level:580,rarity:'Міфічна',color:'#ed5545',atk:220,hp:600,emoji:'🦖',biome:'Острів',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
@@ -392,7 +392,6 @@ const creatures=[
 {id:'reaperqueen',name:'Королева Жнець',level:580,rarity:'Легендарна',color:'#a66bd1',atk:200,hp:520,emoji:'👹',biome:'Аберрація',b1:'#70428e',b2:'#301b42',sigil:'✦',weight:1.5},
 {id:'summoner',name:'Призивач',level:420,rarity:'Епічна',color:'#a77bd1',atk:140,hp:350,emoji:'👾',biome:'Аберрація',b1:'#68478b',b2:'#2d1d40',sigil:'✦',weight:2},
 ];
-creatures.push(...extraCreatures);
 
 let state;
 try{state=JSON.parse(localStorage.getItem('arkCardSave')||'null')}catch(e){state=null}
