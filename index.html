@@ -83,6 +83,25 @@ background:radial-gradient(circle,#ff3b2266,transparent 70%);
 pointer-events:none;
 animation:hitFlash .45s ease;
 }
+.card.webbed::before{
+content:"🕸️";
+position:absolute;
+inset:0;
+z-index:30;
+display:grid;
+place-items:center;
+font-size:90px;
+color:white;
+background:#b8d8e855;
+text-shadow:0 0 15px white;
+pointer-events:none;
+animation:webEffect 3s ease;
+}
+@keyframes webEffect{
+0%{opacity:0;transform:scale(.2) rotate(-30deg)}
+20%,80%{opacity:1;transform:scale(1) rotate(0)}
+100%{opacity:0;transform:scale(1.2)}
+}  
 .damage-number{
 position:absolute;
 color:#ff3b22;
