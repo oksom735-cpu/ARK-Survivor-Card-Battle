@@ -792,15 +792,17 @@ if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 
 function save(){localStorage.setItem('arkCardSave',JSON.stringify(state));render()}
 function exportSave(){
- let data=JSON.stringify(state);
+ let data=JSON.stringify(state,null,2);
  let blob=new Blob([data],{type:'application/json'});
  let url=URL.createObjectURL(blob);
  let a=document.createElement('a');
  a.href=url;
  a.download='ARK-Backup.json';
+ document.body.appendChild(a);
  a.click();
- URL.revokeObjectURL(url);
-}  
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
 function importSave(file){
  let reader=new FileReader();
  reader.onload=function(){
