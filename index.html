@@ -774,7 +774,16 @@ return;
 state.amber+=15;state.lastDailyReward=todayKey();save();
 document.getElementById('packMessage').textContent='Отримано +15 бурштину!';
 }
-
+function showDamage(card){
+let n=document.createElement('div');
+n.className='damage-number';
+n.textContent='-250';
+n.style.left='50%';
+n.style.top='35%';
+n.style.marginLeft='-25px';
+card.appendChild(n);
+n.addEventListener('animationend',()=>n.remove(),{once:true});
+}
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){
 return `<article class="card" onclick="this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking')" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
