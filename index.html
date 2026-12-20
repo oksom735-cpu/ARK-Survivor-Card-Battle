@@ -795,26 +795,45 @@ osc.stop(ctx.currentTime+0.25);
 osc.onended=()=>ctx.close();
 }
 function showDamage(card){
-let n=document.createElement('div');
-let critical=Math.random()<0.2;
-n.className='damage-number'+
-  (critical?' critical':'');
-(critical?' critical':'');
-playHitSound(critical);  
-let damage=Math.floor(Math.random()*401)+100;
-n.textContent='-'+(critical?damage*2:damage);
-if(critical){
-let label=document.createElement('div');
-label.textContent='КРИТИЧНИЙ УДАР!';
-label.style.cssText='position:absolute;top:5%;left:50%;transform:translateX(-50%);color:#ffd700;font-size:15px;font-weight:900;text-shadow:0 0 12px orange;white-space:nowrap;z-index:21;pointer-events:none;';
-card.appendChild(label);
-setTimeout(()=>label.remove(),800);
-}  
-n.style.left='50%';
-n.style.top='35%';
-n.style.marginLeft='-25px';
-card.appendChild(n);
-n.addEventListener('animationend',()=>n.remove(),{once:true});
+ let currentHp=Number(card.dataset.currentHp);
+ if(currentHp<=0)return;
+
+ let n=document.createElement('div');
+ let critical=Math.random()<0.2;
+ n.className='damage-number'+(critical?' critical':'');
+ playHitSound(critical);
+
+ let damage=Math.floor(Math.random()*401)+100;
+ let hitDamage=critical?damage*2:damage;
+ n.textContent='-'+hitDamage;
+
+ currentHp=Math.max(0,currentHp-hitDamage);
+ card.dataset.currentHp=currentHp;
+
+ let hpDisplay=card.querySelector('.hp-value');
+ if(hpDisplay)hpDisplay.textContent='❤️ '+currentHp;
+
+ if(critical){
+  let label=document.createElement('div');
+  label.textContent='КРИТИЧНИЙ УДАР!';
+  label.style.cssText='position:absolute;top:5%;left:50%;transform:translateX(-50%);color:#ffd700;font-size:15px;font-weight:900;text-shadow:0 0 12px orange;white-space:nowrap;z-index:21;pointer-events:none;';
+  card.appendChild(label);
+  setTimeout(()=>label.remove(),800);
+ }
+
+ n.style.left='50%';
+ n.style.top='35%';
+ n.style.marginLeft='-25px';
+ card.appendChild(n);
+ n.addEventListener('animationend',()=>n.remove(),{once:true});
+
+ if(currentHp===0){
+  card.classList.add('defeated');
+  let defeated=document.createElement('div');
+  defeated.textContent='ПЕРЕМОЖЕНО';
+  defeated.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ff3333;font-size:20px;font-weight:900;text-shadow:0 0 12px black;z-index:25;pointer-events:none;';
+  card.appendChild(defeated);
+ }
 }
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){
