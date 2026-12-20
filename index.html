@@ -724,7 +724,7 @@ document.getElementById('packMessage').textContent='Отримано +15 бур�
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){
 return `<article class="card" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
-<div class="art"><div class="sigil">${c.sigil}</div>${c.id==='broodmother'?`<img class="creature-image" src="https://raw.githubusercontent.com/oksom735-cpu/ARK-Survivor-Card-Battle/main/Ss_f0ed123c9b3916e8d4af8b77936d7230091a6f48.1920x1080.jpg" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="creature creature-fallback">${c.emoji}</div>:creatureImages[c.id]?
+<div class="art"><div class="sigil">${c.sigil}</div>${c.id==='broodmother'?`<img class="creature-image" src="https://raw.githubusercontent.com/oksom735-cpu/ARK-Survivor-Card-Battle/main/Ss_f0ed123c9b3916e8d4af8b77936d7230091a6f48.1920x1080.jpg" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="creature creature-fallback">${c.emoji}</div>`:creatureImages[c.id]?
                                                       
 <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
 <div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span>❤️ ${c.hp}</span></div>
