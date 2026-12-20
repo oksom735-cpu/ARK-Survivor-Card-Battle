@@ -1,9 +1,134 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#071321"><title>ARK: Survivor Card Battle</title><style>
-:root{--bg:#071321;--panel:#10243a;--text:#f2f7ff;--muted:#9eb2c8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#173d5d,#071321 55%);color:var(--text);font-family:system-ui,Arial,sans-serif}header{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #31516d;background:#071321dd;position:sticky;top:0;z-index:5}.logo{width:46px;height:46px;border-radius:12px;object-fit:cover}.brand{font-weight:900;line-height:1.1}.sub{font-size:10px;color:#8fb5d6;letter-spacing:1.5px}.stats{display:flex;gap:8px;padding:12px;flex-wrap:wrap}.stat{flex:1;min-width:70px;background:#10243a;border:1px solid #285277;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:20px}.stat small{color:var(--muted)}nav{display:flex;gap:8px;padding:0 12px 12px}button{border:1px solid #32618a;border-radius:11px;padding:11px 13px;color:white;background:linear-gradient(180deg,#17436a,#0b2035);font-weight:700;font-size:14px}nav button{flex:1}button.active{border-color:#24a8ff;box-shadow:0 0 14px #168bff88}main{padding:0 12px 30px}.section-title{font-size:18px;font-weight:800;margin:10px 2px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{overflow:hidden;border:3px solid var(--rarity);border-radius:15px;background:#0a1726;box-shadow:0 0 12px color-mix(in srgb,var(--rarity),transparent 50%)}.art{height:145px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,var(--biome1),var(--biome2));overflow:hidden}.art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ffffff22,transparent 60%),linear-gradient(0deg,#06101caa,transparent)}.sigil{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--rarity);background:#071321cc;display:grid;place-items:center;font-size:20px;z-index:1}.creature{font-size:72px;filter:drop-shadow(0 7px 5px #000a);z-index:1}.biome{position:absolute;bottom:5px;left:8px;font-size:10px;color:#e4f3ff;text-shadow:0 1px 4px #000;z-index:1}.info{padding:9px}.name{font-weight:900;font-size:15px}.rarity{display:inline-flex;align-items:center;gap:5px;margin-top:5px;border-radius:20px;padding:3px 8px;background:color-mix(in srgb,var(--rarity),#101c2a 60%);border:1px solid var(--rarity);font-size:11px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:var(--rarity);box-shadow:0 0 8px var(--rarity)}.level{font-size:12px;color:#c2d5e8;margin-top:7px}.statsline{display:flex;justify-content:space-between;margin-top:6px;font-weight:800;font-size:12px}.pack{background:linear-gradient(145deg,#173f60,#0a1b2d);border:1px solid #3b82b5;border-radius:16px;padding:16px;text-align:center;margin:12px 0}.crate{font-size:65px;filter:drop-shadow(0 0 15px #39bfff)}.muted{color:var(--muted);font-size:12px}.open{width:100%;margin-top:12px;background:linear-gradient(90deg,#0878d8,#13b6df);border:0;font-size:16px;padding:14px}.open:disabled{opacity:.45;filter:grayscale(1)}.reward{width:100%;margin-top:8px;background:linear-gradient(90deg,#8b6416,#c18b22);border:1px solid #e5bd56}.notice{margin-top:10px;padding:10px;border-radius:10px;background:#102b40;border:1px solid #2b6388;font-size:12px;color:#cce8ff}.hidden{display:none}.result{margin-top:14px;padding:12px;border:1px solid #315779;border-radius:14px;background:#0b1d30}.result .cards{margin-top:10px}.result .card .art{height:105px}.result .creature{font-size:52px}footer{text-align:center;color:#7891a8;font-size:10px;padding:18px}@media(min-width:600px){main,.stats,nav{max-width:760px;margin-left:auto;margin-right:auto}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:190px}}</style></head><body>
-<header><img class="logo" src="icon-512.png"><div><div class="brand">ARK: SURVIVOR<br>CARD BATTLE</div><div class="sub">THE ULTIMATE COLLECTION</div></div></header>
-<div class="stats"><div class="stat"><b id="amberCount">100</b><small>🟠 Бурштин</small></div><div class="stat"><b id="packCount">0</b><small>Пакунків</small></div><div class="stat"><b id="uniqueCount">0/12</b><small>Зібрано</small></div><div class="stat"><b id="cardCount">0</b><small>Усього карт</small></div></div>
-<nav><button id="collectionTab" class="active" onclick="showTab('collection')">Колекція</button><button id="shopTab" onclick="showTab('shop')">Пакунки</button></nav>
-<main><section id="collection"><div class="section-title">Альбом істот</div><div class="muted" id="progressText">Збери свою команду з усіх карт ARK</div><div class="cards" id="collectionCards"></div></section><section id="shop" class="hidden"><div class="section-title">Пакунок постачання</div><div class="pack"><div class="crate">📦</div><b>Пакунок постачання</b><p class="muted">5 випадкових карток різної рідкості.</p><div class="notice">Вартість: <b>25 🟠 бурштину</b><br>На старті ти отримуєш 100 бурштину.</div><button class="open" id="openPackButton" onclick="openPack()">ВІДКРИТИ ЗА 25 🟠</button><button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ОТРИМАТИ ЩОДЕННУ НАГОРОДУ</button><div class="muted" id="dailyStatus"></div><div class="muted" id="packMessage"></div></div><div id="results"></div></section></main><footer>Прототип 0.1 · Прогрес зберігається на цьому пристрої</footer>
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071321">
+<title>ARK: Survivor Card Battle</title>
+<style>
+:root{--bg:#071321;--panel:#10243a;--text:#f2f7ff;--muted:#9eb2c8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#173d5d,#071321 55%);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #31516d;background:#071321dd;position:sticky;top:0;z-index:5}
+.logo{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.brand{font-weight:900;line-height:1.1}
+.sub{font-size:10px;color:#8fb5d6;letter-spacing:1.5px}
+.stats{display:flex;gap:8px;padding:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:70px;background:#10243a;border:1px solid #285277;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat small{color:var(--muted)}
+nav{display:flex;gap:8px;padding:0 12px 12px}
+button{border:1px solid #32618a;border-radius:11px;padding:11px 13px;color:white;background:linear-gradient(180deg,#17436a,#0b2035);font-weight:700;font-size:14px}
+nav button{flex:1}
+button.active{border-color:#24a8ff;box-shadow:0 0 14px #168bff88}
+main{padding:0 12px 30px}
+.section-title{font-size:18px;font-weight:800;margin:10px 2px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{overflow:hidden;border:3px solid var(--rarity);border-radius:15px;background:#0a1726;box-shadow:0 0 12px color-mix(in srgb,var(--rarity),transparent 50%)}
+.art{height:145px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,var(--biome1),var(--biome2));overflow:hidden}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#ffffff22,transparent 60%),linear-gradient(0deg,#06101caa,transparent)}
+.sigil{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid var(--rarity);background:#071321cc;display:grid;place-items:center;font-size:20px;z-index:1}
+.creature{font-size:72px;filter:drop-shadow(0 7px 5px #000a);z-index:1}
+.biome{position:absolute;bottom:5px;left:8px;font-size:10px;color:#e4f3ff;text-shadow:0 1px 4px #000;z-index:1}
+.info{padding:9px}
+.name{font-weight:900;font-size:15px}
+.rarity{display:inline-flex;align-items:center;gap:5px;margin-top:5px;border-radius:20px;padding:3px 8px;background:color-mix(in srgb,var(--rarity),#101c2a 60%);border:1px solid var(--rarity);font-size:11px;font-weight:800}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rarity);box-shadow:0 0 8px var(--rarity)}
+.level{font-size:12px;color:#c2d5e8;margin-top:7px}
+.statsline{display:flex;justify-content:space-between;margin-top:6px;font-weight:800;font-size:12px}
+.pack{background:linear-gradient(145deg,#173f60,#0a1b2d);border:1px solid #3b82b5;border-radius:16px;padding:16px;text-align:center;margin:12px 0}
+.crate{font-size:65px;filter:drop-shadow(0 0 15px #39bfff)}
+.muted{color:var(--muted);font-size:12px}
+.open{width:100%;margin-top:12px;background:linear-gradient(90deg,#0878d8,#13b6df);border:0;font-size:16px;padding:14px}
+.open:disabled{opacity:.45;filter:grayscale(1)}
+.reward{width:100%;margin-top:8px;background:linear-gradient(90deg,#8b6416,#c18b22);border:1px solid #e5bd56}
+.notice{margin-top:10px;padding:10px;border-radius:10px;background:#102b40;border:1px solid #2b6388;font-size:12px;color:#cce8ff}
+.hidden{display:none}
+.result{margin-top:14px;padding:12px;border:1px solid #315779;border-radius:14px;background:#0b1d30}
+.result .cards{margin-top:10px}
+.result .card .art{height:105px}
+.result .creature{font-size:52px}
+#encyclopediaSearch,#encyclopediaRarity{width:100%;padding:12px;margin:8px 0 12px;border-radius:10px;background:#10243a;color:white;border:1px solid #32618a;font-size:14px}
+#encyclopediaRarity option{background:#10243a;color:white}
+#encyclopediaCount{margin-bottom:10px}
+footer{text-align:center;color:#7891a8;font-size:10px;padding:18px}
+@media(min-width:600px){
+main,.stats,nav{max-width:760px;margin-left:auto;margin-right:auto}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.art{height:190px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" src="icon-512.png">
+<div>
+<div class="brand">ARK: SURVIVOR<br>CARD BATTLE</div>
+<div class="sub">THE ULTIMATE COLLECTION</div>
+</div>
+</header>
+
+<div class="stats">
+<div class="stat"><b id="amberCount">100</b><small>🟠 Бурштин</small></div>
+<div class="stat"><b id="packCount">0</b><small>Пакунків</small></div>
+<div class="stat"><b id="uniqueCount">0/12</b><small>Зібрано</small></div>
+<div class="stat"><b id="cardCount">0</b><small>Усього карт</small></div>
+</div>
+
+<nav>
+<button id="collectionTab" class="active" onclick="showTab('collection')">Колекція</button>
+<button id="shopTab" onclick="showTab('shop')">Пакунки</button>
+<button id="encyclopediaTab" onclick="showTab('encyclopedia')">Енциклопедія</button>
+</nav>
+
+<main>
+
+<section id="collection">
+<div class="section-title">Альбом істот</div>
+<div class="muted" id="progressText">Збери свою команду з усіх карт ARK</div>
+<div class="cards" id="collectionCards"></div>
+</section>
+
+<section id="shop" class="hidden">
+<div class="section-title">Пакунок постачання</div>
+<div class="pack">
+<div class="crate">📦</div>
+<b>Пакунок постачання</b>
+<p class="muted">5 випадкових карток різної рідкості.</p>
+<div class="notice">Вартість: <b>25 🟠 бурштину</b><br>На старті ти отримуєш 100 бурштину.</div>
+<button class="open" id="openPackButton" onclick="openPack()">ВІДКРИТИ ЗА 25 🟠</button>
+<button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ОТРИМАТИ ЩОДЕННУ НАГОРОДУ</button>
+<div class="muted" id="dailyStatus"></div>
+<div class="muted" id="packMessage"></div>
+</div>
+<div id="results"></div>
+</section>
+
+<section id="encyclopedia" class="hidden">
+<div class="section-title">Енциклопедія істот</div>
+<p class="muted">Переглядай істот, доданих до гри. Шукай за назвою або біомом та фільтруй за рідкістю.</p>
+
+<input id="encyclopediaSearch" type="search" placeholder="Пошук істоти або біома..." oninput="renderEncyclopedia()">
+
+<select id="encyclopediaRarity" onchange="renderEncyclopedia()">
+<option value="">Усі рідкості</option>
+<option>Звичайна</option>
+<option>Незвичайна</option>
+<option>Епічна</option>
+<option>Легендарна</option>
+<option>Міфічна</option>
+<option>Бос</option>
+</select>
+
+<div class="muted" id="encyclopediaCount"></div>
+<div class="cards" id="encyclopediaCards"></div>
+</section>
+
+</main>
+
+<footer>Прототип 0.2 · Прогрес зберігається на цьому пристрої</footer>
+
 <script>
 const creatures=[
 {id:'dodo',name:'Додо',level:80,rarity:'Звичайна',color:'#9aa5b1',atk:20,hp:50,emoji:'🐤',biome:'Пляжі',b1:'#96764c',b2:'#285c4c',sigil:'◉',weight:30},
@@ -17,17 +142,135 @@ const creatures=[
 {id:'rockdrake',name:'Скальний дрейк',level:360,rarity:'Міфічна',color:'#ffb52e',atk:155,hp:320,emoji:'🐉',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'◇',weight:1.5},
 {id:'giga',name:'Гіганотозавр',level:500,rarity:'Міфічна',color:'#ffb52e',atk:190,hp:420,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
 {id:'rockwell',name:'Роквелл',level:560,rarity:'Бос',color:'#ff414d',atk:220,hp:600,emoji:'👾',biome:'Елементна зона',b1:'#4b185a',b2:'#150b2b',sigil:'☠',weight:.5},
-{id:'dragon',name:'Дракон',level:600,rarity:'Бос',color:'#ff414d',atk:210,hp:580,emoji:'🐲',biome:'Вулкан',b1:'#a74420',b2:'#30131c',sigil:'☠',weight:.5}];
-let state;
-try{state=JSON.parse(localStorage.getItem('arkCardSave')||'null')}catch(e){state=null}
-if(!state||typeof state!=='object')state={owned:{},packs:0,amber:100,lastDailyReward:''};
-if(!state.owned)state.owned={};if(typeof state.packs!=='number')state.packs=0;if(typeof state.amber!=='number')state.amber=100;if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
-function save(){localStorage.setItem('arkCardSave',JSON.stringify(state));render()}
-function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function claimDailyReward(){if(state.lastDailyReward===todayKey()){document.getElementById('packMessage').textContent='Щоденну нагороду вже отримано. Повертайся завтра!';return}state.amber+=15;state.lastDailyReward=todayKey();save();document.getElementById('packMessage').textContent='Отримано +15 бурштину!';}
+{id:'dragon',name:'Дракон',level:600,rarity:'Бос',color:'#ff414d',atk:210,hp:580,emoji:'🐲',biome:'Вулкан',b1:'#a74420',b2:'#30131c',sigil:'☠',weight:.5}
+];
 
-function card(c,count=0){return `<article class="card" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}"><div class="art"><div class="sigil">${c.sigil}</div><div class="creature">${c.emoji}</div><div class="biome">${c.biome}</div></div><div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div><div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span>❤️ ${c.hp}</span></div>${count?`<div class="muted">Карток: ${count}</div>`:''}</div></article>`}
-function render(){let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);document.getElementById('amberCount').textContent=state.amber;document.getElementById('packCount').textContent=state.packs;document.getElementById('uniqueCount').textContent=owned.length+'/'+creatures.length;document.getElementById('cardCount').textContent=Object.values(state.owned).reduce((a,b)=>a+b,0);document.getElementById('progressText').textContent=`Знайдено ${owned.length} із ${creatures.length} видів`;document.getElementById('collectionCards').innerHTML=creatures.map(c=>state.owned[c.id]?card(c,state.owned[c.id]):`<article class="card" style="--rarity:#40536a;--biome1:#172536;--biome2:#0c1725"><div class="art"><div class="creature">❔</div></div><div class="info"><div class="name">Невідома істота</div><div class="muted">Ще не знайдена</div></div></article>`).join('');let canOpen=state.amber>=25;document.getElementById('openPackButton').disabled=!canOpen;document.getElementById('openPackButton').textContent=canOpen?'ВІДКРИТИ ЗА 25 🟠':'НЕ ВИСТАЧАЄ БУРШТИНУ';let claimed=state.lastDailyReward===todayKey();document.getElementById('dailyRewardButton').disabled=claimed;document.getElementById('dailyStatus').textContent=claimed?'Сьогоднішню нагороду вже отримано.':'Щоденна нагорода: +15 бурштину';}
-function openPack(){if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину. Отримай щоденну нагороду та повертайся!';return}state.amber-=25;let got=[];let duplicates=0;for(let i=0;i<5;i++){let total=creatures.reduce((s,c)=>s+c.weight,0),r=Math.random()*total;let c=creatures.find(x=>(r-=x.weight)<=0)||creatures[0];got.push(c);if(state.owned[c.id])duplicates++;state.owned[c.id]=(state.owned[c.id]||0)+1}let bonus=duplicates*2;state.amber+=bonus;state.packs++;save();document.getElementById('packMessage').textContent=bonus?'За повторні картки отримано +'+bonus+' бурштину.':'Нові знахідки!';document.getElementById('results').innerHTML='<div class="result"><b>Тобі випало:</b><div class="cards">'+got.map(c=>card(c)).join('')+'</div></div>'}
-function showTab(t){document.getElementById('collection').classList.toggle('hidden',t!=='collection');document.getElementById('shop').classList.toggle('hidden',t!=='shop');document.getElementById('collectionTab').classList.toggle('active',t==='collection');document.getElementById('shopTab').classList.toggle('active',t==='shop')}render();
-</script></body></html>
+let state;
+try{
+state=JSON.parse(localStorage.getItem('arkCardSave')||'null');
+}catch(e){state=null}
+
+if(!state||typeof state!=='object')state={owned:{},packs:0,amber:100,lastDailyReward:''};
+if(!state.owned)state.owned={};
+if(typeof state.packs!=='number')state.packs=0;
+if(typeof state.amber!=='number')state.amber=100;
+if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
+
+function save(){
+localStorage.setItem('arkCardSave',JSON.stringify(state));
+render();
+}
+
+function todayKey(){
+let d=new Date();
+return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+
+function claimDailyReward(){
+if(state.lastDailyReward===todayKey()){
+document.getElementById('packMessage').textContent='Щоденну нагороду вже отримано. Повертайся завтра!';
+return;
+}
+state.amber+=15;
+state.lastDailyReward=todayKey();
+save();
+document.getElementById('packMessage').textContent='Отримано +15 бурштину!';
+}
+
+function card(c,count=0){
+return `<article class="card" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
+<div class="art">
+<div class="sigil">${c.sigil}</div>
+<div class="creature">${c.emoji}</div>
+<div class="biome">${c.biome}</div>
+</div>
+<div class="info">
+<div class="name">${c.name}</div>
+<div class="rarity"><i class="dot"></i>${c.rarity}</div>
+<div class="level">Рівень ${c.level}</div>
+<div class="statsline"><span>⚔ ${c.atk}</span><span>❤️ ${c.hp}</span></div>
+${count?`<div class="muted">Карток: ${count}</div>`:''}
+</div>
+</article>`;
+}
+
+function render(){
+let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
+document.getElementById('amberCount').textContent=state.amber;
+document.getElementById('packCount').textContent=state.packs;
+document.getElementById('uniqueCount').textContent=owned.length+'/'+creatures.length;
+document.getElementById('cardCount').textContent=Object.values(state.owned).reduce((a,b)=>a+b,0);
+document.getElementById('progressText').textContent=`Знайдено ${owned.length} із ${creatures.length} видів`;
+
+document.getElementById('collectionCards').innerHTML=creatures.map(c=>
+state.owned[c.id]?card(c,state.owned[c.id]):
+`<article class="card" style="--rarity:#40536a;--biome1:#172536;--biome2:#0c1725">
+<div class="art"><div class="creature">❔</div></div>
+<div class="info"><div class="name">Невідома істота</div><div class="muted">Ще не знайдена</div></div>
+</article>`
+).join('');
+
+let canOpen=state.amber>=25;
+document.getElementById('openPackButton').disabled=!canOpen;
+document.getElementById('openPackButton').textContent=canOpen?'ВІДКРИТИ ЗА 25 🟠':'НЕ ВИСТАЧАЄ БУРШТИНУ';
+
+let claimed=state.lastDailyReward===todayKey();
+document.getElementById('dailyRewardButton').disabled=claimed;
+document.getElementById('dailyStatus').textContent=claimed?'Сьогоднішню нагороду вже отримано.':'Щоденна нагорода: +15 бурштину';
+}
+
+function renderEncyclopedia(){
+let q=(document.getElementById('encyclopediaSearch').value||'').trim().toLocaleLowerCase();
+let rarity=document.getElementById('encyclopediaRarity').value;
+
+let list=creatures.filter(c=>{
+let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
+let matchesRarity=!rarity||c.rarity===rarity;
+return matchesSearch&&matchesRarity;
+});
+
+document.getElementById('encyclopediaCount').textContent='Знайдено істот: '+list.length+' із '+creatures.length;
+document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">Нічого не знайдено. Спробуй інший пошук.</div>';
+}
+
+function openPack(){
+if(state.amber<25){
+document.getElementById('packMessage').textContent='Недостатньо бурштину. Отримай щоденну нагороду та повертайся!';
+return;
+}
+
+state.amber-=25;
+let got=[];
+let duplicates=0;
+
+for(let i=0;i<5;i++){
+let total=creatures.reduce((s,c)=>s+c.weight,0);
+let r=Math.random()*total;
+let c=creatures.find(x=>(r-=x.weight)<=0)||creatures[0];
+got.push(c);
+if(state.owned[c.id])duplicates++;
+state.owned[c.id]=(state.owned[c.id]||0)+1;
+}
+
+let bonus=duplicates*2;
+state.amber+=bonus;
+state.packs++;
+save();
+
+document.getElementById('packMessage').textContent=bonus?'За повторні картки отримано +'+bonus+' бурштину.':'Нові знахідки!';
+document.getElementById('results').innerHTML='<div class="result"><b>Тобі випало:</b><div class="cards">'+got.map(c=>card(c)).join('')+'</div></div>';
+}
+
+function showTab(t){
+['collection','shop','encyclopedia'].forEach(x=>{
+document.getElementById(x).classList.toggle('hidden',x!==t);
+document.getElementById(x+'Tab').classList.toggle('active',x===t);
+});
+
+if(t==='encyclopedia')renderEncyclopedia();
+}
+
+render();
+</script>
+</body>
+</html>
