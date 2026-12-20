@@ -790,16 +790,21 @@ if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 
 function save(){localStorage.setItem('arkCardSave',JSON.stringify(state));render()}
 function exportSave(){
-let data=JSON.stringify(state,null,2);
- let blob=new Blob([data],{type:'application/json'});
- let url=URL.createObjectURL(blob);
- let a=document.createElement('a');
- a.href=url;
- a.download='ARK-Backup.json';
- document.body.appendChild(a);
- a.click();
- a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),3000);
+ let area=document.createElement('textarea');
+ area.value=JSON.stringify(state);
+ area.style.width='100%';
+ area.style.height='180px';
+ area.style.marginTop='12px';
+ area.style.background='#071321';
+ area.style.color='white';
+ area.style.padding='10px';
+ area.id='backupText';
+ let results=document.getElementById('results');
+ results.innerHTML='';
+ results.appendChild(area);
+ document.getElementById('packMessage').textContent='Резервна копія готова! Натисни на текст і скопіюй його.';
+ area.focus();
+ area.select();
 }
 function importSave(file){
  let reader=new FileReader();
