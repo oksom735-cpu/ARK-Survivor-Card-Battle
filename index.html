@@ -171,6 +171,9 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 <option value="">Усі рідкості</option><option>Звичайна</option><option>Незвичайна</option><option>Епічна</option><option>Легендарна</option><option>Міфічна</option><option>Бос</option>
 </select>
 <div class="muted" id="encyclopediaCount"></div><div class="cards" id="encyclopediaCards"></div>
+<button onclick="exportSave()">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
+<br><br>
+<input type="file" accept=".json" onchange="importSave(this.files[0])">
 </section>
 </main>
 <footer>Прототип 0.4 · Прогрес зберігається на цьому пристрої</footer>
@@ -788,6 +791,29 @@ if(typeof state.amber!=='number')state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 
 function save(){localStorage.setItem('arkCardSave',JSON.stringify(state));render()}
+function exportSave(){
+ let data=JSON.stringify(state);
+ let blob=new Blob([data],{type:'application/json'});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='ARK-Backup.json';
+ a.click();
+ URL.revokeObjectURL(url);
+}  
+function importSave(file){
+ let reader=new FileReader();
+ reader.onload=function(){
+  try{
+   state=JSON.parse(reader.result);
+   save();
+   alert('Прогрес відновлено!');
+  }catch(e){
+   alert('Помилка резервної копії!');
+  }
+ };
+ reader.readAsText(file);
+}
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 
 function claimDailyReward(){
