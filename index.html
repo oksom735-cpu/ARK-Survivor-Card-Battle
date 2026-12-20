@@ -786,6 +786,13 @@ n.className='damage-number'+
   (critical?' critical':'');
 let damage=Math.floor(Math.random()*401)+100;
 n.textContent='-'+(critical?damage*2:damage);
+if(critical){
+let label=document.createElement('div');
+label.textContent='КРИТИЧНИЙ УДАР!';
+label.style.cssText='position:absolute;top:5%;left:50%;transform:translateX(-50%);color:#ffd700;font-size:15px;font-weight:900;text-shadow:0 0 12px orange;white-space:nowrap;z-index:21;pointer-events:none;';
+card.appendChild(label);
+setTimeout(()=>label.remove(),800);
+}  
 n.style.left='50%';
 n.style.top='35%';
 n.style.marginLeft='-25px';
