@@ -162,6 +162,9 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 <div class="muted" id="dailyStatus"></div><div class="muted" id="packMessage"></div>
 </div>
 <div id="results"></div>
+<button onclick="exportSave()">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
+<br><br>
+<input type="file" accept=".json" onchange="importSave(this.files[0])">
 </section>
 <section id="encyclopedia" class="hidden">
 <div class="section-title">Енциклопедія істот</div>
@@ -171,9 +174,6 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 <option value="">Усі рідкості</option><option>Звичайна</option><option>Незвичайна</option><option>Епічна</option><option>Легендарна</option><option>Міфічна</option><option>Бос</option>
 </select>
 <div class="muted" id="encyclopediaCount"></div><div class="cards" id="encyclopediaCards"></div>
-<button onclick="exportSave()">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
-<br><br>
-<input type="file" accept=".json" onchange="importSave(this.files[0])">
 </section>
 </main>
 <footer>Прототип 0.4 · Прогрес зберігається на цьому пристрої</footer>
