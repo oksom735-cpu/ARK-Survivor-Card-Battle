@@ -66,9 +66,14 @@ footer{text-align:center;color:#7891a8;font-size:10px;padding:18px}
 70%{transform:scale(1.08) translateY(5px)}
 100%{transform:scale(1) translateY(0)}
 }
-.card.attacking{
-animation:cardAttack .45s ease;
+.card.attacking{animation:cardAttack .45s ease,cardShake .45s ease;
 box-shadow:0 0 30px #ff3b22;
+}
+@keyframes cardShake{
+0%,100%{translate:0 0}
+25%{translate:-5px 0}
+50%{translate:5px 0}
+75%{translate:-3px 0}
 }
 .card.attacking::after{
 content:"";
