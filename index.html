@@ -177,7 +177,7 @@ const creatures=[
 {id:'beelzebufo',name:'Бельзебуфо',level:180,rarity:'Незвичайна',color:'#20c879',atk:55,hp:140,emoji:'🐸',biome:'Болота',b1:'#638c50',b2:'#263e2c',sigil:'♧',weight:16},
 {id:'bloodstalker',name:'Кровопивця',level:420,rarity:'Легендарна',color:'#b65cff',atk:143,hp:328,emoji:'🕷️',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
 {id:'brontosaurus',name:'Бронтозавр',level:340,rarity:'Епічна',color:'#299cff',atk:116,hp:265,emoji:'🦕',biome:'Рівнини',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'broodmother',name:'Праматерь',level:640,rarity:'Бос',color:'#ff414d',atk:218,hp:50000,emoji:'🕷️',biome:'Арена босів',b1:'#527a4b',b2:'#1c342b',sigil:'☠',weight:0.5},
+{id:'broodmother',name:'Праматерь',level:640,rarity:'Бос',color:'#ff414d',atk:218,hp:499,emoji:'🕷️',biome:'Арена босів',b1:'#527a4b',b2:'#1c342b',sigil:'☠',weight:0.5},
 {id:'bulbdog',name:'Бульбдог',level:220,rarity:'Незвичайна',color:'#20c879',atk:55,hp:170,emoji:'🐶',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♧',weight:16},
 {id:'carbonemys',name:'Карбонемис',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:35,hp:180,emoji:'🐢',biome:'Пляжі',b1:'#6e8b63',b2:'#2c493e',sigil:'◉',weight:30},
 {id:'carcharodontosaurus',name:'Кархародонтозавр',level:580,rarity:'Міфічна',color:'#ffb52e',atk:197,hp:452,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
@@ -837,11 +837,11 @@ function showDamage(card){
 }
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){let hp=c.hp*(c.rarity==='Бос'?200:100);
-return `<article class="card" data-max-hp="${c.hp}" data-current-hp="${c.hp}" onclick="this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking');showDamage(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
+return `<article class="card" data-max-hp="${hp}" data-current-hp="${hp}" onclick="this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking');showDamage(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
 <div class="art"><div class="sigil">${c.sigil}</div>${c.id==='broodmother'?`<img class="creature-image" src="https://raw.githubusercontent.com/oksom735-cpu/ARK-Survivor-Card-Battle/main/Ss_f0ed123c9b3916e8d4af8b77936d7230091a6f48.1920x1080.jpg" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="creature creature-fallback">${c.emoji}</div>`:creatureImages[c.id]?`<img class="creature-image" src="${creatureImages[c.id]}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="creature creature-fallback">${c.emoji}</div>`:`<div class="creature">${c.emoji}</div>`}<div class="biome">${c.biome}</div></div>
                                                       
 <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
-<div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span class="hp-value">❤️ ${c.hp}</span></div>
+<div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span class="hp-value">❤️ ${hp}</span></div>
 ${count?`<div class="muted">Карток: ${count}</div>`:''}</div></article>`;
 }
 
