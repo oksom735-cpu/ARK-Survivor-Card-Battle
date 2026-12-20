@@ -715,7 +715,7 @@ document.getElementById('packMessage').textContent='Отримано +15 бур�
 }
 
 const creatureImages={
-};function card(c,count=0){
+rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){
 return `<article class="card" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
 <div class="art"><div class="sigil">${c.sigil}</div>${creatureImages[c.id]?`<img class="creature-image" src="${creatureImages[c.id]}" alt="${c.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="creature creature-fallback">${c.emoji}</div>`:`<div class="creature">${c.emoji}</div>`}<div class="biome">${c.biome}</div></div>
 <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
