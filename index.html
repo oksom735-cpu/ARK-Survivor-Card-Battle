@@ -777,7 +777,7 @@ document.getElementById('packMessage').textContent='Отримано +15 бур�
 function showDamage(card){
 let n=document.createElement('div');
 n.className='damage-number';
-n.textContent='-250';
+n.textContent='-'+(Math.floor(Math.random()*401)+100);
 n.style.left='50%';
 n.style.top='35%';
 n.style.marginLeft='-25px';
