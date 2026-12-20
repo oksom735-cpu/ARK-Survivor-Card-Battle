@@ -1,0 +1,21 @@
+name: Inspect ARK Source Code
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract source
+        run: unzip -q ARK_Card_Battle_Cloud_Build_Package.zip -d project
+
+      - name: Upload source code
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARK-Source-Code
+          path: project/
+          retention-days: 1
