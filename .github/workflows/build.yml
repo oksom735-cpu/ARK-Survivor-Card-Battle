@@ -15,7 +15,7 @@ jobs:
           unzip -q ARK_Card_Battle_Cloud_Build_Package.zip -d project
           cp index.html project/app/src/main/assets/index.html
           cp menu-bg.png project/app/src/main/assets/menu-bg.png
-                    python3 - <<'PY'
+          python3 - <<'PY'
           from pathlib import Path
           for p in Path("project").rglob("AndroidManifest.xml"):
               s = p.read_text()
