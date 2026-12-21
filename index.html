@@ -954,7 +954,12 @@ return matchesSearch&&matchesRarity;
 document.getElementById('encyclopediaCount').textContent='Знайдено істот: '+list.length+' із '+creatures.length;
 document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">Нічого не знайдено. Спробуй інший пошук.</div>';
 }
-
+function showMainMenu(){
+document.getElementById('mainMenu').classList.remove('hidden');
+document.querySelector('.stats').classList.add('hidden');
+document.querySelector('nav').classList.add('hidden');
+document.querySelector('main').classList.add('hidden');
+}
 function showTab(t){
 document.getElementById('mainMenu').classList.add('hidden');
 document.querySelector('.stats').classList.remove('hidden');
