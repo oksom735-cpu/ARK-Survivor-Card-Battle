@@ -16,14 +16,14 @@ jobs:
           cp index.html project/app/src/main/assets/index.html
           cp menu-bg.png project/app/src/main/assets/menu-bg.png
           python3 - <<'PY'
-from pathlib import Path
-for p in Path("project").rglob("AndroidManifest.xml"):
-    s = p.read_text()
-    permission = '<uses-permission android:name="android.permission.VIBRATE" />'
-    if permission not in s:
-        s = s.replace('<application', permission + '\n    <application', 1)
-        p.write_text(s)
-PY
+          from pathlib import Path
+          for p in Path("project").rglob("AndroidManifest.xml"):
+          s = p.read_text()
+          permission = '<uses-permission android:name="android.permission.VIBRATE" />'
+          if permission not in s:
+          s = s.replace('<application', permission + '\n    <application', 1)
+          p.write_text(s) 
+  PY
 ls -la project
 
       - name: Set up Java
