@@ -984,17 +984,16 @@ document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.
 function showMainMenu(){
 document.getElementById('mainMenu').classList.remove('hidden');
 document.querySelector('.stats').classList.add('hidden');
-document.querySelector('nav').classList.add('hidden');
 document.querySelector('main').classList.add('hidden');
+document.getElementById('backToMenu').classList.add('hidden');
 }
 function showTab(t){
 document.getElementById('mainMenu').classList.add('hidden');
 document.querySelector('.stats').classList.remove('hidden');
-document.querySelector('nav').classList.remove('hidden');
 document.querySelector('main').classList.remove('hidden');
+document.getElementById('backToMenu').classList.remove('hidden');
 ['collection','shop','encyclopedia'].forEach(x=>{
 document.getElementById(x).classList.toggle('hidden',x!==t);
-document.getElementById(x+'Tab').classList.toggle('active',x===t);
 });
 if(t==='encyclopedia')renderEncyclopedia();
 }
