@@ -25,7 +25,10 @@ jobs:
                   p.write_text(s)
           PY
           ls -la project
-
+      - name: Check Android file picker
+        run: |
+          find project/app/src/main -type f \( -name "MainActivity.java" -o -name "MainActivity.kt" \) -print
+          grep -R -n -E "WebChromeClient|onShowFileChooser|class MainActivity" project/app/src/main || true
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
