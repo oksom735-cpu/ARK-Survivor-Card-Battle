@@ -788,7 +788,12 @@ if(typeof state.packs!=='number')state.packs=0;
 if(typeof state.amber!=='number')state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 
-function save(){localStorage.setItem('arkCardSave',JSON.stringify(state));render()}
+function save(){
+let data=JSON.stringify(state);
+localStorage.setItem('arkCardSaveBackup',data);
+localStorage.setItem('arkCardSave',data);
+render();
+}
 function exportSave(){
  let area=document.createElement('textarea');
  area.value=JSON.stringify(state);
