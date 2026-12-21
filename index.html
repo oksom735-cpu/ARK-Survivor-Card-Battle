@@ -955,6 +955,10 @@ document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.
 }
 
 function showTab(t){
+document.getElementById('mainMenu').classList.add('hidden');
+document.querySelector('.stats').classList.remove('hidden');
+document.querySelector('nav').classList.remove('hidden');
+document.querySelector('main').classList.remove('hidden');
 ['collection','shop','encyclopedia'].forEach(x=>{
 document.getElementById(x).classList.toggle('hidden',x!==t);
 document.getElementById(x+'Tab').classList.toggle('active',x===t);
