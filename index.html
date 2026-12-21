@@ -820,7 +820,9 @@ function importSave(file){
  let reader=new FileReader();
  reader.onload=function(){
   try{
-   state=JSON.parse(reader.result);
+   let imported=JSON.parse(reader.result);
+   if(!imported||typeof imported!=='object'||!imported.owned||typeof imported.amber!=='number')throw new Error('Invalid save');
+   state=imported;
    save();
    alert('Прогрес відновлено!');
   }catch(e){
