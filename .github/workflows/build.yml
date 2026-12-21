@@ -27,22 +27,55 @@ jobs:
           ls -la project
       - name: Enable Android file picker
         run: |
+          
+      - name: Enable Android file picker and saving
+        run: |
           cat > project/app/src/main/java/com/ark/survivorcardbattle/MainActivity.java <<'EOF'
           package com.ark.survivorcardbattle;
 
           import android.app.Activity;
+          import android.content.ContentValues;
           import android.content.Intent;
           import android.net.Uri;
           import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.webkit.JavascriptInterface;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.Toast;
+          import java.io.OutputStream;
 
           public class MainActivity extends Activity {
               private static final int FILE_CHOOSER_REQUEST = 1001;
               private ValueCallback<Uri[]> filePathCallback;
+
+              public class SaveBridge {
+                  @JavascriptInterface
+                  public void saveBackup(String base64) {
+                      try {
+                          ContentValues values = new ContentValues();
+                          values.put(MediaStore.Downloads.DISPLAY_NAME, "ark-save.json");
+                          values.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                          values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                          Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                          if (uri == null) throw new Exception("Cannot create file");
+                          OutputStream out = getContentResolver().openOutputStream(uri);
+                          if (out == null) throw new Exception("Cannot open file");
+                          out.write(Base64.decode(base64, Base64.DEFAULT));
+                          out.close();
+                          runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                              "Резервну копію збережено в Завантаженнях", Toast.LENGTH_LONG).show());
+                      } catch (Exception e) {
+                          runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                              "Не вдалося зберегти резервну копію", Toast.LENGTH_LONG).show());
+                      }
+                  }
+              }
 
               @Override
               public void onCreate(Bundle savedInstanceState) {
@@ -53,6 +86,7 @@ jobs:
                   s.setJavaScriptEnabled(true);
                   s.setDomStorageEnabled(true);
                   s.setAllowFileAccess(true);
+                  w.addJavascriptInterface(new SaveBridge(), "AndroidSave");
                   w.setWebViewClient(new WebViewClient());
                   w.setWebChromeClient(new WebChromeClient() {
                       @Override
@@ -95,6 +129,7 @@ jobs:
               }
           }
           EOF
+          
       - name: Check Android file picker
         run: |
           find project/app/src/main -type f \( -name "MainActivity.java" -o -name "MainActivity.kt" \) -print
