@@ -781,7 +781,12 @@ const creatures=[
 ];
 
 let state;
-try{state=JSON.parse(localStorage.getItem('arkCardSave')||'null')}catch(e){state=null}
+try{
+state=JSON.parse(localStorage.getItem('arkCardSave')||'null');
+if(!state)state=JSON.parse(localStorage.getItem('arkCardSaveBackup')||'null');
+}catch(e){
+try{state=JSON.parse(localStorage.getItem('arkCardSaveBackup')||'null')}catch(e2){state=null}
+}
 if(!state||typeof state!=='object')state={owned:{},packs:0,amber:100,lastDailyReward:''};
 if(!state.owned)state.owned={};
 if(typeof state.packs!=='number')state.packs=0;
