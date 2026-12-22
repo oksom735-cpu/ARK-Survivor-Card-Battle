@@ -1200,7 +1200,36 @@ setTimeout(()=>{
  crate.classList.add('orbital-open');
  crate.textContent='📦';
  crate.style.boxShadow='0 0 45px #299cff,0 0 90px #299cff';
-},1500);
+ setTimeout(()=>{
+  const pulled=[];
+  for(let i=0;i<5;i++){
+   let total=creatures.reduce((s,c)=>s+c.weight,0);
+   let r=Math.random()*total;
+   let chosen=creatures[0];
+   for(const c of creatures){
+    r-=c.weight;
+    if(r<=0){chosen=c;break}
+   }
+   if(state.owned[chosen.id]){
+    state.amber+=2;
+   }
+   state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
+   pulled.push(chosen);
+  }
+
+  state.orbitalDropsClaimed++;
+  state.orbitalNextDropAt=Date.now()+8*60*60*1000;
+  orbitalOpening=false;
+  save();
+
+  document.getElementById('orbitalNotification').innerHTML=
+   '<h3>☄️ ДРОП ОТКРЫТ!</h3>'+
+   '<div class="cards">'+
+   pulled.map(c=>card(c,state.owned[c.id])).join('')+
+   '</div>';
+
+  updateOrbitalTimer();
+ },14000);
 }
 
 function claimDailyReward(){
