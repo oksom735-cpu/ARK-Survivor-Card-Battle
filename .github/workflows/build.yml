@@ -19,7 +19,7 @@ jobs:
           cp encyclopedia-bg.png project/app/src/main/assets/encyclopedia-bg.png
           cp shop-bg.png project/app/src/main/assets/shop-bg.png
           cp bosses-bg.png project/app/src/main/assets/bosses-bg.png
-
+          cp orbital-bg.png project/app/src/main/assets/orbital-bg.png
       - name: Configure permanent signing
         run: |
           cat > project/app/build.gradle <<'EOF'
