@@ -1070,6 +1070,8 @@ document.querySelector('.stats').classList.remove('hidden');
 document.querySelector('main').classList.remove('hidden');
 document.getElementById('backToMenu').classList.remove('hidden');
 ['collection','shop','encyclopedia'].forEach(x=>{
+document.body.classList.toggle('shop-screen',t==='shop');
+document.body.classList.toggle('encyclopedia-screen',t==='encyclopedia');
 document.getElementById(x).classList.toggle('hidden',x!==t);
 });
 if(t==='encyclopedia')renderEncyclopedia();
