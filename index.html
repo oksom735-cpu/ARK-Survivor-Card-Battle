@@ -365,12 +365,12 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
  50%{transform:scale(1.2);filter:brightness(3)}
  100%{transform:scale(1.1);filter:brightness(1.5)}
 }
-.orbital-common{animation:orbitalCommon .8s ease-out}
-.orbital-uncommon{animation:orbitalUncommon 1s ease-out}
-.orbital-epic{animation:orbitalEpic 1.2s ease-out}
-.orbital-legendary{animation:orbitalLegendary 1.5s ease-out}
-.orbital-mythic{animation:orbitalMythic 1.8s ease-out}
-.orbital-boss{animation:orbitalBoss 2s ease-out}
+.orbital-common{animation:orbitalOpen .8s ease-out,orbitalCommon .8s ease-out}
+.orbital-uncommon{animation:orbitalOpen .8s ease-out,orbitalUncommon 1s ease-out}
+.orbital-epic{animation:orbitalOpen .8s ease-out,orbitalEpic 1.2s ease-out}
+.orbital-legendary{animation:orbitalOpen .8s ease-out,orbitalLegendary 1.5s ease-out}
+.orbital-mythic{animation:orbitalOpen .8s ease-out,orbitalMythic 1.8s ease-out}
+.orbital-boss{animation:orbitalOpen .8s ease-out,orbitalBoss 2s ease-out}
 
 @keyframes orbitalCommon{
  50%{filter:brightness(1.3)}
