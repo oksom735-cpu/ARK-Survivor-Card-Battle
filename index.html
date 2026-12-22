@@ -906,6 +906,7 @@ if(!state.owned)state.owned={};
 if(typeof state.packs!=='number')state.packs=0;
 if(typeof state.amber!=='number')state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
+if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
 
 function save(){
 let data=JSON.stringify(state);
