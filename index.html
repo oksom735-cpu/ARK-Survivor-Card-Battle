@@ -1085,6 +1085,10 @@ function showTab(t){
  });
 
  if(t==='encyclopedia')renderEncyclopedia();
+if(t==='bosses'){
+  let bosses=creatures.filter(c=>c.rarity==='Бос');
+  document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
+}
 }
 
 render();
