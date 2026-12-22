@@ -1230,7 +1230,7 @@ document.getElementById('openPackButton').disabled=state.amber<25;
   const claimed=i<state.dailyRewardDay;
   const special=[6,12,17,23,29].includes(i);
   const prize=special?(i===29?'300 🟠 + 2 📦':reward+' 📦'):reward+' 🟠';
-  return `<div class="daily-day ${claimed?'claimed':''} ${special?'special':''}">
+  return `<div class="daily-day ${claimed?'claimed':''} ${special?'special':''}" onclick="showDailyDay(${i})" style="cursor:pointer">
    <b>День ${i+1}</b><small>${claimed?'✅ Отримано':prize}</small>
   </div>`;
  }).join('');
