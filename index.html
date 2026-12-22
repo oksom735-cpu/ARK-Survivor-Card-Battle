@@ -1185,7 +1185,7 @@ try{state=JSON.parse(localStorage.getItem('arkCardSaveBackup')||'null')}catch(e2
 if(!state||typeof state!=='object')state={owned:{},packs:0,amber:100,lastDailyReward:''};
 if(!state.owned)state.owned={};
 if(typeof state.packs!=='number')state.packs=0;
-if(typeof state.amber!=='number')state.amber=100;
+if(!Number.isFinite(state.amber))state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 if(typeof state.dailyRewardDay!=='number')state.dailyRewardDay=0;
 if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
