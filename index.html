@@ -1214,7 +1214,6 @@ document.getElementById('cardCount').textContent=Object.values(state.owned).redu
 document.getElementById('progressText').textContent=`Знайдено ${owned.length} із ${creatures.length} істот`;
 document.getElementById('collectionCards').innerHTML=creatures.filter(c=>(state.owned[c.id]||0)>0).map(c=>card(c,state.owned[c.id])).join('')||'<div class="notice">Колекція поки порожня. Відкрий перший пакунок!</div>';
 document.getElementById('openPackButton').disabled=state.amber<25;
-function claimDailyReward(){
  const rewards=[
   10,15,20,25,30,35,1,40,45,50,
   55,60,1,65,70,75,80,1,85,90,
