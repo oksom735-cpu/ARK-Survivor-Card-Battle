@@ -1243,7 +1243,8 @@ setTimeout(()=>{
   save();
 
   document.getElementById('orbitalNotification').innerHTML=
-   '<h3>☄️ ДРОП ОТКРЫТ!</h3>'+
+   '<h3 style="color:'+dropType.color+';text-shadow:0 0 12px '+dropType.color+'">☄️ '+dropType.name+' ДРОП ОТКРЫТ!</h3>'+
+'<p style="color:'+dropType.color+'">Редкость карт: '+dropType.rarities.join(' / ')+'</p>'+
    '<div class="cards">'+
    pulled.map(c=>card(c,state.owned[c.id])).join('')+
    '</div>';
