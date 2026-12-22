@@ -1108,6 +1108,13 @@ let matchesRarity=currentEncyclopediaRarity==='Бос'?bossIds.includes(c.id)||c
  document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
  document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">У цьому розділі поки немає карток.</div>';
 }
+function showMainMenu(){
+ document.getElementById('mainMenu').classList.remove('hidden');
+ document.querySelector('.stats').classList.add('hidden');
+ document.querySelector('main').classList.add('hidden');
+ document.getElementById('backToMenu').classList.add('hidden');
+ document.body.classList.remove('shop-screen','encyclopedia-screen','play-screen','bosses-screen');
+}
 function showBossHistory(){
  let box=document.getElementById('bossHistory');
  let total=0;
