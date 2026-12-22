@@ -1106,7 +1106,7 @@ pulled.push(chosen);
 }
 save();
 document.getElementById('packMessage').textContent='Пакунок відкрито! Дублікати обміняно на 2 бурштину.';
-document.getElementById('results').innerHTML='<div class="result"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
+document.getElementById('results').innerHTML='<div class="result revealing"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
 }
 
 let currentEncyclopediaRarity = '';
