@@ -1198,7 +1198,9 @@ function openOrbitalDrop(){
 
  const crate=document.createElement('div');
  crate.className='orbital-crate orbital-fall';
- crate.textContent='☄️';
+ const dropType=orbitalDropTypes[Math.floor(Math.random()*orbitalDropTypes.length)];
+crate.textContent=dropType.emoji;
+crate.style.setProperty('--drop-color',dropType.color);
  crate.style.setProperty('--drop-color','#299cff');
 
  document.getElementById('orbitalNotification').classList.remove('hidden');
