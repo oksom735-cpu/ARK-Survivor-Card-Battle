@@ -1094,13 +1094,18 @@ document.body.classList.toggle('bosses-screen',t==='bosses');
 
  if(t==='encyclopedia')renderEncyclopedia();
 if(t==='bosses'){
-  let bossIds=[
-    'broodmother','moeder','dragon_boss','megapithecus',
-    'overseer','manticore','king_titan','rockwell',
-    'rockwell_prime','master_controller','ice_titan',
-    'forest_titan','desert_titan','fenrisulfr','beyla',
-    'steinbjorn','hati_skoll','dinopithecus_king'
-  ];
+     let bossIds=[
+     'broodmother','moeder','dragon_boss','megapithecus',
+     'overseer','manticore','king_titan','rockwell',
+     'rockwell_prime','master_controller','ice_titan',
+     'forest_titan','desert_titan','fenrisulfr','beyla',
+     'steinbjorn','hati_skoll','dinopithecus_king',
+     'ice_titan_king','forest_titan_king','desert_titan_king',
+     'king_titan_emperor','titan_raptor','titan_rex','titan_spino',
+     'titan_giga','titan_wyvern','titan_griffin','titan_mammoth',
+     'titan_megalodon','titan_therizino','titan_dragon',
+     'primal_king_titan','titan_king_colossus'
+   ];
   let bosses=creatures.filter(c=>bossIds.includes(c.id));
   document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
 }
