@@ -235,6 +235,22 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .result.revealing .card:nth-child(3){animation-delay:.3s}
 .result.revealing .card:nth-child(4){animation-delay:.45s}
 .result.revealing .card:nth-child(5){animation-delay:.6s}
+@keyframes legendaryShine{
+  0%{transform:translateX(-150%) rotate(25deg)}
+  100%{transform:translateX(150%) rotate(25deg)}
+}
+.card.legendary{
+  border-color:#ffd700;
+  box-shadow:0 0 15px #ffd700,0 0 30px #ffae00;
+}
+.card.legendary::after{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:linear-gradient(90deg,transparent,#ffffff88,transparent);
+  animation:legendaryShine 2s ease-in-out infinite;
+  pointer-events:none;
+}
 </style>
 </head>
 <body>
