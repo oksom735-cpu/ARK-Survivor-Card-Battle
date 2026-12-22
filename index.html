@@ -1201,7 +1201,6 @@ function openOrbitalDrop(){
  const dropType=orbitalDropTypes[Math.floor(Math.random()*orbitalDropTypes.length)];
 crate.textContent=dropType.emoji;
 crate.style.setProperty('--drop-color',dropType.color);
- crate.style.setProperty('--drop-color','#299cff');
 
  document.getElementById('orbitalNotification').classList.remove('hidden');
  document.getElementById('orbitalNotification').innerHTML='';
