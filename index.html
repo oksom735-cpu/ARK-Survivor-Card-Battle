@@ -1168,6 +1168,34 @@ if(claimButton)claimButton.classList.add('hidden');
  let sec=Math.floor((left%60000)/1000);
  timer.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
 }
+let orbitalOpening=false;
+
+function openOrbitalDrop(){
+ if(orbitalOpening)return;
+
+ if(state.orbitalDropsClaimed>=3){
+  alert('Лимит дропов на сегодня исчерпан!');
+  return;
+ }
+
+ if(Date.now()<state.orbitalNextDropAt){
+  alert('Дроп ещё не готов!');
+  return;
+ }
+
+ orbitalOpening=true;
+ const button=document.getElementById('claimOrbitalDropButton');
+ if(button)button.classList.add('hidden');
+
+ const crate=document.createElement('div');
+ crate.className='orbital-crate orbital-fall';
+ crate.textContent='☄️';
+ crate.style.setProperty('--drop-color','#299cff');
+
+ document.getElementById('orbitalNotification').classList.remove('hidden');
+ document.getElementById('orbitalNotification').innerHTML='';
+ document.getElementById('orbitalNotification').appendChild(crate);
+}
 
 function claimDailyReward(){
  if(state.lastDailyReward===todayKey()){
