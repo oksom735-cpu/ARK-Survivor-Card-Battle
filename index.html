@@ -1142,6 +1142,8 @@ document.body.classList.toggle('bosses-screen',t==='bosses');
 
  if(t==='encyclopedia')renderEncyclopedia();
 if(t==='bosses'){
+ document.getElementById('bossHistory').classList.add('hidden');
+document.getElementById('bossCards').classList.remove('hidden');
      let bossIds=[
      'broodmother','moeder','dragon_boss','megapithecus',
      'overseer','manticore','king_titan','rockwell',
