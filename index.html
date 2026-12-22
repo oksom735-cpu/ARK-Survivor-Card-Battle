@@ -1034,7 +1034,16 @@ function backToEncyclopediaSections(){
 function renderEncyclopedia(){
  let q=(document.getElementById('encyclopediaSearch').value||'').trim().toLocaleLowerCase();
  let list=creatures.filter(c=>{
-  let matchesRarity=c.rarity===currentEncyclopediaRarity;
+  let rarityMap={
+ 'Звичайна':['Звичайна'],
+ 'Незвичайна':['Незвичайна'],
+ 'Епічна':['Епічна','Эпическая'],
+ 'Легендарна':['Легендарна','Легендарная'],
+ 'Міфічна':['Міфічна','Мифическая'],
+ 'Бос':['Бос'],
+ 'Рідкісна':['Рідкісна']
+};
+let matchesRarity=rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
   let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
   return matchesRarity&&matchesSearch;
  });
