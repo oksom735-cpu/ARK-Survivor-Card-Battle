@@ -1169,12 +1169,12 @@ if(claimButton)claimButton.classList.add('hidden');
  timer.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
 }
 const orbitalDropTypes=[
- {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarity:'Звичайна'},
- {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarity:'Незвичайна'},
- {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarity:'Епічна'},
- {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarity:'Легендарна'},
- {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarity:'Міфічна'},
- {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarity:'Бос'}
+ {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarities:['Звичайна']},
+ {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarities:['Незвичайна']},
+ {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarities:['Епічна','Эпическая','Рідкісна']},
+ {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarities:['Легендарна','Легендарная']},
+ {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarities:['Міфічна','Мифическая']},
+ {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarities:['Бос']}
 ];
 
 let orbitalOpening=false;
