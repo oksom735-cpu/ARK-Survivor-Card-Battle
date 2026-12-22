@@ -1121,7 +1121,12 @@ if(t==='bosses'){
      'king_titan_emperor','titan_raptor','titan_rex','titan_spino',
      'titan_giga','titan_wyvern','titan_griffin','titan_mammoth',
      'titan_megalodon','titan_therizino','titan_dragon',
-     'primal_king_titan','titan_king_colossus'
+     'primal_king_titan','titan_king_colossus',
+     'magma_golem','abyssal_serpent','obsidian_behemoth','lunar_wyrm',
+     'volcanic_titan','abyss_kraken','frost_wyvern_king','toxic_behemoth',
+     'thunder_colossus','ancient_mammoth_king','ocean_leviathan',
+     'demonic_spider_queen','crystal_titan','mutant_hydra',
+     'darkness_emperor','primordial_destroyer'
    ];
   let bosses=creatures.filter(c=>bossIds.includes(c.id));
   document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
