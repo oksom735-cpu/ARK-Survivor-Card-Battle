@@ -1064,7 +1064,7 @@ function renderEncyclopedia(){
  'Бос':['Бос'],
  'Рідкісна':['Рідкісна']
 };
-let bossIds=['broodmother','moeder','dragon_boss','megapithecus','overseer','manticore','king_titan','rockwell','rockwell_prime','master_controller','ice_titan','forest_titan','desert_titan','fenrisulfr','beyla','steinbjorn','hati_skoll','dinopithecus_king'];
+let bossIds=['broodmother','moeder','dragon_boss','megapithecus','overseer','manticore','king_titan','rockwell','rockwell_prime','master_controller','ice_titan','forest_titan','desert_titan','fenrisulfr','beyla','steinbjorn','hati_skoll','dinopithecus_king','ice_titan_king','forest_titan_king','desert_titan_king','king_titan_emperor','titan_raptor','titan_rex','titan_spino','titan_giga','titan_wyvern','titan_griffin','titan_mammoth','titan_megalodon','titan_therizino','titan_dragon','primal_king_titan','titan_king_colossus'];
 let matchesRarity=currentEncyclopediaRarity==='Бос'?bossIds.includes(c.id)||c.rarity==='Бос':rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
   let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
   return matchesRarity&&matchesSearch;
