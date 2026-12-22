@@ -1108,11 +1108,23 @@ let matchesRarity=currentEncyclopediaRarity==='Бос'?bossIds.includes(c.id)||c
  document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
  document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">У цьому розділі поки немає карток.</div>';
 }
-function showMainMenu(){
-document.getElementById('mainMenu').classList.remove('hidden');
-document.querySelector('.stats').classList.add('hidden');
-document.querySelector('main').classList.add('hidden');
-document.getElementById('backToMenu').classList.add('hidden');
+function showBossHistory(){
+ let box=document.getElementById('bossHistory');
+ let total=0;
+ let list=state.defeatedBosses.map(id=>{
+  let boss=creatures.find(c=>c.id===id);
+  if(!boss)return '';
+  let reward=['primordial_destroyer','darkness_emperor'].includes(id)?1000:boss.level>=660?500:boss.level>=630?250:100;
+  total+=reward;
+  return `<div class="notice">🏆 ${boss.name} — +${reward} 🟠</div>`;
+ }).join('');
+ box.innerHTML=`<div class="section-title">🏆 ИСТОРИЯ ПОБЕД</div><div class="notice">Побеждено боссов: ${state.defeatedBosses.length} · Получено янтаря: ${total} 🟠</div>${list||'<div class="notice">Побед пока нет.</div>'}<button onclick="closeBossHistory()" style="width:100%;margin:10px 0">↩️ НАЗАД К АРЕНЕ</button>`;
+ box.classList.remove('hidden');
+ document.getElementById('bossCards').classList.add('hidden');
+}
+function closeBossHistory(){
+ document.getElementById('bossHistory').classList.add('hidden');
+ document.getElementById('bossCards').classList.remove('hidden');
 }
 function showTab(t){
  document.getElementById('mainMenu').classList.add('hidden');
