@@ -1169,12 +1169,12 @@ if(claimButton)claimButton.classList.add('hidden');
  timer.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
 }
 const orbitalDropTypes=[
- {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarities:['Звичайна'],chance:40},
- {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarities:['Незвичайна'],chance:25},
- {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarities:['Епічна','Эпическая','Рідкісна'],chance:17},
- {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarities:['Легендарна','Легендарная'],chance:10},
- {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarities:['Міфічна','Мифическая'],chance:6},
- {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarities:['Бос'],chance:2}
+ {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarities:['Звичайна'],chance:40,effect:'orbital-common'},
+ {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarities:['Незвичайна'],chance:25,effect:'orbital-uncommon'},
+ {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarities:['Епічна','Эпическая','Рідкісна'],chance:17,effect:'orbital-epic'},
+ {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarities:['Легендарна','Легендарная'],chance:10,effect:'orbital-legendary'},
+ {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarities:['Міфічна','Мифическая'],chance:6,effect:'orbital-mythic'},
+ {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarities:['Бос'],chance:2,effect:'orbital-boss'}
 ];
 
 let orbitalOpening=false;
