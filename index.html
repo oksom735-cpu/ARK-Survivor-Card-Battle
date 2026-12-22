@@ -1079,7 +1079,7 @@ function showTab(t){
  document.body.classList.toggle('encyclopedia-screen',t==='encyclopedia');
  document.body.classList.toggle('play-screen',t==='collection');
 
- ['collection','shop','encyclopedia'].forEach(x=>{
+['collection','shop','encyclopedia','bosses'].forEach(x=>{ 
   document.getElementById(x).classList.toggle('hidden',x!==t);
  });
 
