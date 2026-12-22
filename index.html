@@ -109,38 +109,41 @@ z-index:0;
 #encyclopediaRarity option{background:#10243a;color:white}#encyclopediaCount{margin-bottom:10px}
 footer{text-align:center;color:#7891a8;font-size:10px;padding:18px}
 #collection,#encyclopedia,#shop,#bosses{
- position:relative;
- min-height:calc(100dvh - 150px);
- width:100vw;
-margin-left:calc(50% - 50vw);
- padding:16px 12px 24px;
- background-size:100% auto;
- background-position:center;
- background-repeat:no-repeat;
- border:0;
- border-radius:0;
- overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  min-height:calc(100dvh - 150px);
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  padding:16px 12px 24px;
+  border:0;
+  border-radius:0;
+  overflow:visible;
 }
-#collection{
+#collection::before,#encyclopedia::before,#shop::before,#bosses::before{
+  content:"";
+  position:sticky;
+  top:0;
+  display:block;
+  height:100dvh;
+  margin-top:-16px;
+  margin-bottom:-100dvh;
+  z-index:-1;
+  pointer-events:none;
+  background-size:100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+}
+#collection::before{
   background-image:linear-gradient(#06101d66,#06101d66),url('play-bg.png');
-  background-size:100% auto;
-  background-position:center top;
-  background-repeat:no-repeat;
 }
-#encyclopedia{
+#encyclopedia::before{
   background-image:linear-gradient(#06101d66,#06101d66),url('encyclopedia-bg.png');
-  background-size:100% auto;
-  background-position:center top;
-  background-repeat:no-repeat;
 }
-#shop{
- background-image:linear-gradient(#06101d99,#06101d99),url('shop-bg.png');
+#shop::before{
+  background-image:linear-gradient(#06101d99,#06101d99),url('shop-bg.png');
 }
-#bosses{
- background-image:linear-gradient(#06101d33,#06101d33),url('bosses-bg.png');
- background-size:100% auto;
- background-position:center top;
- background-repeat:no-repeat;
+#bosses::before{
+  background-image:linear-gradient(#06101d33,#06101d33),url('bosses-bg.png');
 }
 #collection button,#encyclopedia button,#shop button{
  background:rgba(12,35,55,0.48);
