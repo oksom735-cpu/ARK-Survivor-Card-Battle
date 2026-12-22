@@ -1006,13 +1006,30 @@ function showDamage(card){
  card.appendChild(n);
  n.addEventListener('animationend',()=>n.remove(),{once:true});
 
- if(currentHp===0){
-  card.classList.add('defeated');
-  let defeated=document.createElement('div');
-  defeated.textContent='ПЕРЕМОЖЕНО';
-  defeated.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ff3333;font-size:20px;font-weight:900;text-shadow:0 0 12px black;z-index:25;pointer-events:none;';
-  card.appendChild(defeated);
- }
+   if(currentHp===0){
+   card.classList.add('defeated');
+   let defeated=document.createElement('div');
+   let bossId=card.dataset.creatureId;
+   let boss=creatures.find(c=>c.id===bossId);
+   if(card.dataset.isBoss==='true'){
+    let reward=['primordial_destroyer','darkness_emperor'].includes(bossId)?1000:boss&&boss.level>=660?500:boss&&boss.level>=630?250:100;
+    if(!state.defeatedBosses.includes(bossId)){
+     state.defeatedBosses.push(bossId);
+     state.amber+=reward;
+     let data=JSON.stringify(state);
+     localStorage.setItem('arkCardSave',data);
+     localStorage.setItem('arkCardSaveBackup',data);
+     document.getElementById('amberCount').textContent=state.amber;
+     defeated.textContent='ПОБЕДА! +'+reward+' 🟠';
+    }else{
+     defeated.textContent='НАГРАДА УЖЕ ПОЛУЧЕНА';
+    }
+   }else{
+    defeated.textContent='ПЕРЕМОЖЕНО';
+   }
+   defeated.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ffd700;font-size:16px;font-weight:900;text-shadow:0 0 12px black;z-index:25;pointer-events:none;text-align:center;width:90%;';
+   card.appendChild(defeated);
+   }
 }
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){let hp=c.hp*(c.rarity==='Бос'?200:100);
