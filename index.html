@@ -267,6 +267,14 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
   animation:mythicShine 2s ease-in-out infinite;
   pointer-events:none;
 }
+@keyframes epicPulse{
+  0%,100%{box-shadow:0 0 8px #2196f3}
+  50%{box-shadow:0 0 25px #00bfff,0 0 40px #2196f3}
+}
+.card.epic{
+  border-color:#2196f3;
+  animation:epicPulse 2s ease-in-out infinite;
+}
 </style>
 </head>
 <body>
