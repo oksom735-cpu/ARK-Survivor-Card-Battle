@@ -1213,13 +1213,15 @@ setTimeout(()=>{
  setTimeout(()=>{
   const pulled=[];
   for(let i=0;i<5;i++){
-   let total=creatures.reduce((s,c)=>s+c.weight,0);
-   let r=Math.random()*total;
-   let chosen=creatures[0];
-   for(const c of creatures){
-    r-=c.weight;
-    if(r<=0){chosen=c;break}
-   }
+ const pool=creatures.filter(c=>dropType.rarities.includes(c.rarity));
+ const available=pool.length?pool:creatures;
+ let total=available.reduce((s,c)=>s+c.weight,0);
+ let r=Math.random()*total;
+ let chosen=available[0];
+ for(const c of available){
+  r-=c.weight;
+  if(r<=0){chosen=c;break}
+ }
    if(state.owned[chosen.id]){
     state.amber+=2;
    }
