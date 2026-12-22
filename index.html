@@ -308,6 +308,34 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
     box-shadow:0 0 12px #ff2222,0 0 25px #aa0000;
   }
 }
+.daily-calendar{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+  margin-top:16px;
+}
+.daily-day{
+  min-height:66px;
+  padding:7px 3px;
+  border:1px solid #32618a;
+  border-radius:10px;
+  background:#10243a;
+  text-align:center;
+  font-size:12px;
+}
+.daily-day.claimed{
+  border-color:#4caf50;
+  background:#153a2b;
+}
+.daily-day.special{
+  border-color:#d6a33e;
+  box-shadow:0 0 8px #d6a33e55;
+}
+.daily-day small{
+  display:block;
+  color:#9eb2c8;
+  margin-top:4px;
+}
 </style>
 </head>
 <body>
