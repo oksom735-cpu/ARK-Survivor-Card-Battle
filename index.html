@@ -1116,7 +1116,8 @@ function updateOrbitalTimer(){
  const timer=document.getElementById('orbitalTimer');
  const status=document.getElementById('orbitalStatus');
  if(!timer||!status)return;
-
+const claimButton=document.getElementById('claimOrbitalDropButton');
+if(claimButton)claimButton.classList.add('hidden');
  let target=state.orbitalNextDropAt;
  if(state.orbitalDropsClaimed>=3){
   let midnight=new Date();
@@ -1125,6 +1126,7 @@ function updateOrbitalTimer(){
   status.textContent='Лимит на сегодня исчерпан: 0 из 3 осталось.';
  }else if(now>=target){
   timer.textContent='ДРОП ГОТОВ!';
+  if(claimButton&&state.orbitalDropsClaimed<3)claimButton.classList.remove('hidden');
   status.textContent='Осталось сегодня: '+(3-state.orbitalDropsClaimed)+' из 3.';
   return;
  }else{
