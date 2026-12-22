@@ -1168,6 +1168,15 @@ if(claimButton)claimButton.classList.add('hidden');
  let sec=Math.floor((left%60000)/1000);
  timer.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
 }
+const orbitalDropTypes=[
+ {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarity:'Звичайна'},
+ {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarity:'Незвичайна'},
+ {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarity:'Епічна'},
+ {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarity:'Легендарна'},
+ {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarity:'Міфічна'},
+ {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarity:'Бос'}
+];
+
 let orbitalOpening=false;
 
 function openOrbitalDrop(){
