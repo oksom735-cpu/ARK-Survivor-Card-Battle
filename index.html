@@ -1079,7 +1079,7 @@ function showTab(t){
  document.body.classList.toggle('shop-screen',t==='shop');
  document.body.classList.toggle('encyclopedia-screen',t==='encyclopedia');
  document.body.classList.toggle('play-screen',t==='collection');
-
+document.body.classList.toggle('bosses-screen',t==='bosses');
 ['collection','shop','encyclopedia','bosses'].forEach(x=>{ 
   document.getElementById(x).classList.toggle('hidden',x!==t);
  });
