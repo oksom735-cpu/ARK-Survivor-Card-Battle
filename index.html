@@ -1243,6 +1243,7 @@ crate.style.setProperty('--drop-color',dropType.color);
 setTimeout(()=>{
  crate.classList.remove('orbital-fall');
  crate.classList.add('orbital-open');
+ crate.classList.add(dropType.effect);
  crate.textContent='📦';
  crate.style.boxShadow='0 0 45px '+dropType.color+',0 0 90px '+dropType.color;
  setTimeout(()=>{
