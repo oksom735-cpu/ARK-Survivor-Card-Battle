@@ -1111,11 +1111,12 @@ function claimDailyReward(){
  ];
  const day=state.dailyRewardDay;
  const reward=rewards[day];
- if(day===6||day===12||day===17||day===23){
-  state.packs+=reward;
- }else{
-  state.amber+=reward;
- }
+  if(day===6||day===12||day===17||day===23){
+   state.packs+=reward;
+  }else{
+   state.amber+=reward;
+   if(day===29)state.packs+=2;
+  }
  state.dailyRewardDay++;
  state.lastDailyReward=todayKey();
  save();
