@@ -18,7 +18,7 @@ jobs:
           cp play-bg.png project/app/src/main/assets/play-bg.png
           cp encyclopedia-bg.png project/app/src/main/assets/encyclopedia-bg.png
           cp shop-bg.png project/app/src/main/assets/shop-bg.png
-                    cp bosses-bg.png project/app/src/main/assets/bosses-bg.png
+          cp bosses-bg.png project/app/src/main/assets/bosses-bg.png
           python3 - <<'PY'
           from pathlib import Path
           for p in Path("project").rglob("AndroidManifest.xml"):
