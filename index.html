@@ -251,6 +251,22 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
   animation:legendaryShine 2s ease-in-out infinite;
   pointer-events:none;
 }
+@keyframes mythicShine{
+  0%,100%{opacity:.15;transform:scale(.9)}
+  50%{opacity:.55;transform:scale(1.08)}
+}
+.card.mythic{
+  border-color:#d946ef;
+  box-shadow:0 0 15px #d946ef,0 0 30px #ff1744;
+}
+.card.mythic::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,#d946ef55,transparent 70%);
+  animation:mythicShine 2s ease-in-out infinite;
+  pointer-events:none;
+}
 </style>
 </head>
 <body>
