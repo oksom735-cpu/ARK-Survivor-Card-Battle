@@ -19,19 +19,49 @@ jobs:
           cp encyclopedia-bg.png project/app/src/main/assets/encyclopedia-bg.png
           cp shop-bg.png project/app/src/main/assets/shop-bg.png
           cp bosses-bg.png project/app/src/main/assets/bosses-bg.png
-          python3 - <<'PY'
-          from pathlib import Path
-          for p in Path("project").rglob("AndroidManifest.xml"):
-              s = p.read_text()
-              permission = '<uses-permission android:name="android.permission.VIBRATE" />'
-              if permission not in s:
-                  s = s.replace('<application', permission + '\n    <application', 1)
-                  p.write_text(s)
-          PY
-          ls -la project
-      - name: Enable Android file picker
+
+      - name: Configure permanent signing
         run: |
-          
+          cat > project/app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+
+          android {
+              namespace 'com.ark.survivorcardbattle'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.ark.survivorcardbattle'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 2
+                  versionName '0.2'
+              }
+
+              signingConfigs {
+                  release {
+                      storeFile file('release-key.jks')
+                      storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                      keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                      keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                  }
+              }
+
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                  }
+              }
+          }
+          EOF
+
+      - name: Decode permanent key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > project/app/release-key.jks
+          test -s project/app/release-key.jks
+
       - name: Enable Android file picker and saving
         run: |
           cat > project/app/src/main/java/com/ark/survivorcardbattle/MainActivity.java <<'EOF'
@@ -133,11 +163,7 @@ jobs:
               }
           }
           EOF
-          
-      - name: Check Android file picker
-        run: |
-          find project/app/src/main -type f \( -name "MainActivity.java" -o -name "MainActivity.kt" \) -print
-          grep -R -n -E "WebChromeClient|onShowFileChooser|class MainActivity" project/app/src/main || true
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -154,12 +180,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
+      - name: Build signed APK
         working-directory: project
-        run: gradle assembleDebug
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle assembleRelease
 
-      - name: Upload APK
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: ARK-Survivor-Card-Battle
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          name: ARK-Survivor-Card-Battle-signed
+          path: project/app/build/outputs/apk/release/app-release.apk
+          
