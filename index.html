@@ -1198,7 +1198,15 @@ function openOrbitalDrop(){
 
  const crate=document.createElement('div');
  crate.className='orbital-crate orbital-fall';
- const dropType=orbitalDropTypes[Math.floor(Math.random()*orbitalDropTypes.length)];
+ let dropRoll=Math.random()*100;
+let dropType=orbitalDropTypes[0];
+for(const type of orbitalDropTypes){
+ dropRoll-=type.chance;
+ if(dropRoll<0){
+  dropType=type;
+  break;
+ }
+}
 crate.textContent=dropType.emoji;
 crate.style.setProperty('--drop-color',dropType.color);
 
