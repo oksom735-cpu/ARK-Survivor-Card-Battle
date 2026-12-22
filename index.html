@@ -1235,6 +1235,16 @@ document.getElementById('openPackButton').disabled=state.amber<25;
   </div>`;
  }).join('');
 }
+function showDailyDay(index){
+ const rewards=[10,15,20,25,30,35,1,40,45,50,55,60,1,65,70,75,80,1,85,90,95,100,1,110,120,130,140,150,2,300];
+ const special=[6,12,17,23,29].includes(index);
+ const prize=special?(index===29?'300 🟠 + 2 📦':rewards[index]+' 📦'):rewards[index]+' 🟠';
+ let message='День '+(index+1)+': '+prize;
+ if(index<state.dailyRewardDay)message+=' — уже отримано!';
+ else if(index===state.dailyRewardDay)message+=' — наступна нагорода!';
+ else message+=' — ще закрито.';
+ document.getElementById('packMessage').textContent=message;
+}
 function openPack(){
 if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
 state.amber-=25;state.packs++;
