@@ -90,24 +90,24 @@ z-index:0;
 footer{text-align:center;color:#7891a8;font-size:10px;padding:18px}
 #collection,#encyclopedia,#shop{
  position:relative;
- min-height:75vh;
+ min-height:calc(100vh - 150px);
+ width:100%;
  padding:16px 12px 24px;
- background-size:contain;
+ background-size:100% 100%;
  background-position:center;
  background-repeat:no-repeat;
- border:1px solid #32618a;
- border-radius:16px;
+ border:0;
+ border-radius:0;
  overflow:hidden;
 }
 #collection{
- background-image:linear-gradient(#06101dcc,#06101dcc),url('play-bg.png');
+ background-image:linear-gradient(#06101d99,#06101d99),url('play-bg.png');
 }
 #encyclopedia{
  background-image:linear-gradient(#06101d66,#06101d66),url('encyclopedia-bg.png');
 }
 #shop{
- background-image:linear-gradient(#06101dcc,#06101dcc),url('shop-bg.png');
-background-size:100% 100%;
+ background-image:linear-gradient(#06101d99,#06101d99),url('shop-bg.png');
 }
 #collection button,#encyclopedia button,#shop button{
  background:rgba(12,35,55,0.48);
