@@ -1215,36 +1215,27 @@ document.getElementById('progressText').textContent=`Знайдено ${owned.le
 document.getElementById('collectionCards').innerHTML=creatures.filter(c=>(state.owned[c.id]||0)>0).map(c=>card(c,state.owned[c.id])).join('')||'<div class="notice">Колекція поки порожня. Відкрий перший пакунок!</div>';
 document.getElementById('openPackButton').disabled=state.amber<25;
 function claimDailyReward(){
- if(state.lastDailyReward===todayKey()){
-  document.getElementById('packMessage').textContent='Сьогодні нагороду вже отримано!';
-  return;
- }
- if(state.dailyRewardDay>=30){
-  document.getElementById('packMessage').textContent='Усі 30 нагород отримано!';
-  return;
- }
  const rewards=[
-  10,15,20,25,30,
-  35,1,40,45,50,
-  55,60,1,65,70,
-  75,80,1,85,90,
-  95,100,1,110,120,
-  130,140,150,2,300
+  10,15,20,25,30,35,1,40,45,50,
+  55,60,1,65,70,75,80,1,85,90,
+  95,100,1,110,120,130,140,150,2,300
  ];
- const day=state.dailyRewardDay;
- const reward=rewards[day];
- if(day===6||day===12||day===17||day===23){
-  state.packs+=reward;
- }else{
-  state.amber+=reward;
- }
- state.dailyRewardDay++;
- state.lastDailyReward=todayKey();
- save();
- document.getElementById('packMessage').textContent=
-  'Нагорода за день '+state.dailyRewardDay+' отримана!';
+ document.getElementById('dailyStatus').textContent=
+  'Прогрес нагород: '+state.dailyRewardDay+'/30 днів';
+ document.getElementById('dailyRewardButton').disabled=
+  state.lastDailyReward===todayKey()||state.dailyRewardDay>=30;
+ document.getElementById('dailyRewardButton').textContent=
+  state.dailyRewardDay>=30?'🏆 УСІ НАГОРОДИ ОТРИМАНО':
+  state.lastDailyReward===todayKey()?'✅ НАГОРОДУ ОТРИМАНО':'🎁 ЗАБРАТИ НАГОРОДУ';
+ document.getElementById('dailyCalendar').innerHTML=rewards.map((reward,i)=>{
+  const claimed=i<state.dailyRewardDay;
+  const special=[6,12,17,23,29].includes(i);
+  const prize=special?(i===29?'300 🟠 + 2 📦':reward+' 📦'):reward+' 🟠';
+  return `<div class="daily-day ${claimed?'claimed':''} ${special?'special':''}">
+   <b>День ${i+1}</b><small>${claimed?'✅ Отримано':prize}</small>
+  </div>`;
+ }).join('');
 }
-
 function openPack(){
 if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
 state.amber-=25;state.packs++;
