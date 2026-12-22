@@ -1101,6 +1101,41 @@ function importSave(file){
  reader.readAsText(file);
 }
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function updateOrbitalTimer(){
+ const now=Date.now();
+ const today=todayKey();
+
+ if(state.orbitalDropsDay!==today){
+  state.orbitalDropsDay=today;
+  state.orbitalDropsClaimed=0;
+  localStorage.setItem('arkCardSave',JSON.stringify(state));
+  localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
+ }
+
+ const timer=document.getElementById('orbitalTimer');
+ const status=document.getElementById('orbitalStatus');
+ if(!timer||!status)return;
+
+ let target=state.orbitalNextDropAt;
+ if(state.orbitalDropsClaimed>=3){
+  let midnight=new Date();
+  midnight.setHours(24,0,0,0);
+  target=midnight.getTime();
+  status.textContent='Лимит на сегодня исчерпан: 0 из 3 осталось.';
+ }else if(now>=target){
+  timer.textContent='ДРОП ГОТОВ!';
+  status.textContent='Осталось сегодня: '+(3-state.orbitalDropsClaimed)+' из 3.';
+  return;
+ }else{
+  status.textContent='Осталось сегодня: '+(3-state.orbitalDropsClaimed)+' из 3.';
+ }
+
+ let left=Math.max(0,target-now);
+ let h=Math.floor(left/3600000);
+ let m=Math.floor((left%3600000)/60000);
+ let sec=Math.floor((left%60000)/1000);
+ timer.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
 
 function claimDailyReward(){
  if(state.lastDailyReward===todayKey()){
