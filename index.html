@@ -149,40 +149,12 @@ z-index:0;
 footer{text-align:center;color:#7891a8;font-size:10px;padding:18px}
 #collection,#encyclopedia,#shop,#bosses{
   position:relative;
-  isolation:isolate;
   min-height:calc(100dvh - 150px);
-  width:100vw;
-  margin-left:calc(50% - 50vw);
+  width:100%;
   padding:16px 12px 24px;
   border:0;
   border-radius:0;
-  overflow:visible;
-}
-#collection::before,#encyclopedia::before,#shop::before,#bosses::before{
-  content:"";
-  position:sticky;
-  top:0;
-  display:block;
-  height:100dvh;
-  margin-top:-16px;
-  margin-bottom:-100dvh;
-  z-index:-1;
-  pointer-events:none;
-  background-size:100% auto;
-  background-position:center top;
-  background-repeat:no-repeat;
-}
-#collection::before{
-  background-image:linear-gradient(#06101d66,#06101d66),url('play-bg.png');
-}
-#encyclopedia::before{
-  background-image:linear-gradient(#06101d66,#06101d66),url('encyclopedia-bg.png');
-}
-#shop::before{
-  background-image:linear-gradient(#06101d99,#06101d99),url('shop-bg.png');
-}
-#bosses::before{
-  background-image:linear-gradient(#06101d33,#06101d33),url('bosses-bg.png');
+  background:transparent;
 }
 #collection button,#encyclopedia button,#shop button{
  background:rgba(12,35,55,0.48);
