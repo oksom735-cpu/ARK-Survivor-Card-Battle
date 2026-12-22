@@ -1015,16 +1015,31 @@ document.getElementById('packMessage').textContent='Пакунок відкри�
 document.getElementById('results').innerHTML='<div class="result"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
 }
 
+let currentEncyclopediaRarity = '';
+
+function openEncyclopediaSection(rarity){
+ currentEncyclopediaRarity=rarity;
+ document.getElementById('encyclopediaSections').classList.add('hidden');
+ document.getElementById('encyclopediaList').classList.remove('hidden');
+ document.getElementById('encyclopediaSectionTitle').textContent='📖 '+rarity.toUpperCase();
+ document.getElementById('encyclopediaSearch').value='';
+ renderEncyclopedia();
+}
+
+function backToEncyclopediaSections(){
+ document.getElementById('encyclopediaList').classList.add('hidden');
+ document.getElementById('encyclopediaSections').classList.remove('hidden');
+}
+
 function renderEncyclopedia(){
-let q=(document.getElementById('encyclopediaSearch').value||'').trim().toLocaleLowerCase();
-let rarity=document.getElementById('encyclopediaRarity').value;
-let list=creatures.filter(c=>{
-let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
-let matchesRarity=!rarity||c.rarity===rarity;
-return matchesSearch&&matchesRarity;
-});
-document.getElementById('encyclopediaCount').textContent='Знайдено істот: '+list.length+' із '+creatures.length;
-document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">Нічого не знайдено. Спробуй інший пошук.</div>';
+ let q=(document.getElementById('encyclopediaSearch').value||'').trim().toLocaleLowerCase();
+ let list=creatures.filter(c=>{
+  let matchesRarity=c.rarity===currentEncyclopediaRarity;
+  let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
+  return matchesRarity&&matchesSearch;
+ });
+ document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
+ document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">У цьому розділі поки немає карток.</div>';
 }
 function showMainMenu(){
 document.getElementById('mainMenu').classList.remove('hidden');
