@@ -1295,7 +1295,12 @@ setTimeout(()=>{
  crate.classList.remove('orbital-fall');
  crate.classList.add('orbital-open');
  crate.classList.add(dropType.effect);
- crate.textContent='📦';
+ crate.textContent='';
+const panels=document.createElement('div');
+panels.className='orbital-panels';
+panels.innerHTML='<span></span><span></span><span></span><span></span>';
+crate.appendChild(panels);
+setTimeout(()=>panels.classList.add('open'),100);
  crate.style.boxShadow='0 0 45px '+dropType.color+',0 0 90px '+dropType.color;
  setTimeout(()=>{
   const pulled=[];
