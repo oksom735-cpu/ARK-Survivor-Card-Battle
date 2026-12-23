@@ -1744,7 +1744,7 @@ function renderBattleTeam(){
  creatures.filter(c=>(state.owned[c.id]||0)>0&&!state.battleTeam.includes(c.id))
  .map(c=>`<div class="card">
   <div class="name">${c.name}</div>
-  <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
+  <div>❤️ ${c.hp*(c.rarity==='Бос'?200:100)} · ⚔️ ${c.atk}</div>
   <button onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>ДОБАВИТЬ</button>
  </div>`).join('')||'<div class="notice">Нет доступных существ.</div>';
   document.getElementById('battleEnemyList').innerHTML=
