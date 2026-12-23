@@ -1383,6 +1383,11 @@ function claimDailyReward(){
  const day=state.dailyRewardDay;
  const reward=rewards[day];
   if(day===6||day===12||day===17||day===23){
+  if(!Number.isFinite(reward)){
+  document.getElementById('packMessage').textContent='Ошибка награды. Попробуй перезапустить игру.';
+  return;
+}
+if(!Number.isFinite(state.amber))state.amber=100;
    state.packs+=reward;
   }else{
    state.amber+=reward;
