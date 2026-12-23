@@ -1797,7 +1797,15 @@ function startBattle(){
  save();
  renderBattleTeam();
  document.getElementById('battleLog').textContent='⚔️ Битва почалась! Ваш хід.';
- document.getElementById('battleArena').classList.remove('hidden');
+ document.getElementById('battleEnemyField').innerHTML=
+ '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+
+ document.getElementById('battlePlayerField').innerHTML=
+ state.battleTeam.map(id=>{
+  let c=creatures.find(x=>x.id===id);
+  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(c.hp*(c.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
+ }).join('');
+document.getElementById('battleArena').classList.remove('hidden');
 }
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
