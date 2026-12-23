@@ -1831,17 +1831,13 @@ function playerAttack(){
  document.getElementById('battleLog').textContent=
  fighter.name+' наносит '+damage+' урона!';
 
- if(state.battleEnemyHp<=0){
-  document.getElementById('battleLog').textContent='🏆 Победа! Босс повержен!';
-  state.battleStarted=false;
- }else{
+   if(state.battleEnemyHp<=0){
+   finishBossBattle(enemy);
+   return;
+  }
   state.battleTurn='enemy';
   save();
   enemyAttack();
-  return;
- }
- save();
-}
 function playerDefend(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
