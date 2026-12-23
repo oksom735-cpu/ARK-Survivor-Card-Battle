@@ -92,25 +92,51 @@ jobs:
 
               public class SaveBridge {
                   @JavascriptInterface
+                                    @JavascriptInterface
                   public void saveBackup(String base64) {
                       try {
-                          ContentValues values = new ContentValues();
-                          values.put(MediaStore.Downloads.DISPLAY_NAME, "ark-save.json");
-                          values.put(MediaStore.Downloads.MIME_TYPE, "application/json");
-                          values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
-                          Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                          String fileName = "ark-save.json";
+                          String relativePath = Environment.DIRECTORY_DOWNLOADS + "/";
+                          Uri collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+                          Uri uri = null;
+
+                          String[] projection = {MediaStore.Downloads._ID};
+                          String selection = MediaStore.Downloads.DISPLAY_NAME + "=? AND "
+                                  + MediaStore.Downloads.RELATIVE_PATH + "=?";
+                          String[] selectionArgs = {fileName, relativePath};
+
+                          try (Cursor cursor = getContentResolver().query(
+                                  collection, projection, selection, selectionArgs,
+                                  MediaStore.Downloads.DATE_ADDED + " DESC")) {
+                              if (cursor != null && cursor.moveToFirst()) {
+                                  long id = cursor.getLong(cursor.getColumnIndexOrThrow(
+                                          MediaStore.Downloads._ID));
+                                  uri = Uri.withAppendedPath(collection, String.valueOf(id));
+                              }
+                          }
+
+                          if (uri == null) {
+                              ContentValues values = new ContentValues();
+                              values.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
+                              values.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                              values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                              uri = getContentResolver().insert(collection, values);
+                          }
+
                           if (uri == null) throw new Exception("Cannot create file");
-                          OutputStream out = getContentResolver().openOutputStream(uri);
-                          if (out == null) throw new Exception("Cannot open file");
-                          out.write(Base64.decode(base64, Base64.DEFAULT));
-                          out.close();
+
+                          try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                              if (out == null) throw new Exception("Cannot open file");
+                              out.write(Base64.decode(base64, Base64.DEFAULT));
+                          }
+
                           runOnUiThread(() -> Toast.makeText(MainActivity.this,
                               "Резервну копію збережено в Завантаженнях", Toast.LENGTH_LONG).show());
                       } catch (Exception e) {
                           runOnUiThread(() -> Toast.makeText(MainActivity.this,
                               "Не вдалося зберегти резервну копію", Toast.LENGTH_LONG).show());
                       }
-                  }
+          }
               }
 
               @Override
