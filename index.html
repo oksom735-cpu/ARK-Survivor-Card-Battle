@@ -1705,6 +1705,25 @@ function renderBattleTeam(){
   <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
   <button onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>ДОБАВИТЬ</button>
  </div>`).join('')||'<div class="notice">Нет доступных существ.</div>';
+  document.getElementById('battleEnemyList').innerHTML=
+ creatures.filter(c=>c.rarity==='Бос').map(c=>`
+  <div class="card ${state.battleEnemy===c.id?'boss':''}">
+   <div class="art" style="--biome1:${c.b1};--biome2:${c.b2};--rarity:${c.color}">
+    <div class="creature">${c.emoji}</div>
+   </div>
+   <div class="info">
+    <div class="name">${c.name}</div>
+    <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
+    <button onclick="selectBattleEnemy('${c.id}')">
+     ${state.battleEnemy===c.id?'ВИБРАНО':'ОБРАТИ'}
+    </button>
+   </div>
+  </div>`).join('');
+
+ let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ document.getElementById('battleEnemyInfo').textContent=
+ enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+enemy.hp+' · ⚔️ '+enemy.atk:
+ 'Оберіть супротивника для битви.';
 }
 
 function toggleBattleTeam(id){
