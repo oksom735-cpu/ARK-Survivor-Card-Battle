@@ -1259,6 +1259,12 @@ if(claimButton)claimButton.classList.add('hidden');
   status.textContent='Лимит на сегодня исчерпан: 0 из 3 осталось.';
  }else if(now>=target){
   timer.textContent='ДРОП ГОТОВ!';
+  if(!orbitalReadyNotified){
+ orbitalReadyNotified=true;
+ const notice=document.getElementById('orbitalNotification');
+ notice.classList.remove('hidden');
+ notice.innerHTML='🔔 ОРБІТАЛЬНЫЙ ДРОП ГОТОВ! Можно забрать награду.';
+  }
   if(claimButton&&state.orbitalDropsClaimed<3)claimButton.classList.remove('hidden');
   status.textContent='Осталось сегодня: '+(3-state.orbitalDropsClaimed)+' из 3.';
   return;
