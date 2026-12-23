@@ -1284,8 +1284,8 @@ if(claimButton)claimButton.classList.add('hidden');
  orbitalReadyNotified=true;
  const toast=document.getElementById('orbitalReadyToast');
  if(toast)toast.classList.remove('hidden');
-  }
-  playOrbitalReadySound();
+ playOrbitalReadySound();
+ }
   if(claimButton&&state.orbitalDropsClaimed<3)claimButton.classList.remove('hidden');
   status.textContent='Осталось сегодня: '+(3-state.orbitalDropsClaimed)+' из 3.';
   return;
