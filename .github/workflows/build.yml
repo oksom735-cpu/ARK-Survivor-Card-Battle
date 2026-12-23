@@ -94,6 +94,7 @@ jobs:
               public class SaveBridge {
                   @JavascriptInterface
                   
+                                    @JavascriptInterface
                   public void saveBackup(String base64) {
                       try {
                           String fileName = "ark-save.json";
@@ -137,8 +138,45 @@ jobs:
                           runOnUiThread(() -> Toast.makeText(MainActivity.this,
                               "Не вдалося зберегти резервну копію", Toast.LENGTH_LONG).show());
                       }
+                  }
+
+                  @JavascriptInterface
+                  public String loadBackup() {
+                      try {
+                          Uri collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
+                          String selection = MediaStore.Downloads.DISPLAY_NAME + "=? AND "
+                                  + MediaStore.Downloads.RELATIVE_PATH + "=?";
+                          String[] args = {"ark-save.json", Environment.DIRECTORY_DOWNLOADS + "/"};
+
+                          try (Cursor cursor = getContentResolver().query(
+                                  collection,
+                                  new String[]{MediaStore.Downloads._ID},
+                                  selection,
+                                  args,
+                                  MediaStore.Downloads.DATE_ADDED + " DESC")) {
+
+                              if (cursor == null || !cursor.moveToFirst()) return "";
+
+                              long id = cursor.getLong(cursor.getColumnIndexOrThrow(
+                                      MediaStore.Downloads._ID));
+                              Uri uri = Uri.withAppendedPath(collection, String.valueOf(id));
+
+                              try (InputStream in = getContentResolver().openInputStream(uri);
+                                   ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
+                                  if (in == null) return "";
+                                  byte[] data = new byte[4096];
+                                  int n;
+                                  while ((n = in.read(data)) != -1) {
+                                      buffer.write(data, 0, n);
+                                  }
+                                  return buffer.toString("UTF-8");
+                              }
+                          }
+                      } catch (Exception e) {
+                          return "";
+                      }
+                  }
           }
-              }
 
               @Override
               public void onCreate(Bundle savedInstanceState) {
