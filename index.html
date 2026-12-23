@@ -1259,6 +1259,11 @@ if(!state||typeof state!=='object')state={owned:{},packs:0,amber:100,lastDailyRe
 if(!state.owned)state.owned={};
 if(!Array.isArray(state.battleTeam))state.battleTeam=[];
 if(typeof state.battleEnemy!=='string')state.battleEnemy='';
+if(typeof state.battleStarted!=='boolean')state.battleStarted=false;
+if(typeof state.battleTurn!=='string')state.battleTurn='player';
+if(!state.battlePlayerHp||typeof state.battlePlayerHp!=='object')state.battlePlayerHp={};
+if(typeof state.battleEnemyHp!=='number')state.battleEnemyHp=0;
+if(typeof state.battleDefending!=='boolean')state.battleDefending=false;
 if(typeof state.packs!=='number')state.packs=0;
 if(!Number.isFinite(state.amber))state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
