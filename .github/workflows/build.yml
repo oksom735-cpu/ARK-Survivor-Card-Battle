@@ -30,8 +30,8 @@ jobs:
           cp icon-512.png project/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           cp icon-512.png project/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           cp icon-512.png project/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-             - name: Set app launcher icon
-         run: |
+      - name: Set app launcher icon
+        run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
 
