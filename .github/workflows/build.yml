@@ -92,7 +92,7 @@ jobs:
 
               public class SaveBridge {
                   @JavascriptInterface
-                                    @JavascriptInterface
+                  
                   public void saveBackup(String base64) {
                       try {
                           String fileName = "ark-save.json";
