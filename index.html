@@ -1253,6 +1253,26 @@ function importSave(file){
  };
  reader.readAsText(file);
 }
+function restoreSave(){
+ if(window.AndroidSave&&AndroidSave.loadBackup){
+  try{
+   let data=AndroidSave.loadBackup();
+   if(!data){
+    alert('Резервная копия не найдена в Загрузках!');
+    return;
+   }
+   let imported=JSON.parse(data);
+   if(!imported||typeof imported!=='object'||!imported.owned||typeof imported.amber!=='number')throw new Error('Invalid save');
+   state=imported;
+   save();
+   alert('Прогресс восстановлен!');
+  }catch(e){
+   alert('Ошибка резервной копии!');
+  }
+ }else{
+  document.getElementById('saveFile').click();
+ }
+}
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 let orbitalReadyNotified=false;
 function updateOrbitalTimer(){
