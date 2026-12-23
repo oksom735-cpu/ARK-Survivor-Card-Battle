@@ -1903,12 +1903,10 @@ function useAbility(){
  document.getElementById('battleLog').textContent=
  '✨ '+fighter.name+' использует способность и наносит '+damage+' урона!';
 
- if(state.battleEnemyHp<=0){
-  state.battleStarted=false;
-  document.getElementById('battleLog').textContent='🏆 Победа! Босс повержен!';
-  save();
-  return;
- }
+   if(state.battleEnemyHp<=0){
+   finishBossBattle(enemy);
+   return;
+   }
 
  state.battleTurn='enemy';
  save();
