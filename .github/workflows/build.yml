@@ -34,17 +34,36 @@ jobs:
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
+          from pathlib import Path
 
-          path = "project/app/src/main/AndroidManifest.xml"
+          path = Path("project/app/src/main/AndroidManifest.xml")
+
+          if not path.exists():
+              raise SystemExit("ERROR: AndroidManifest.xml not found")
+
           tree = ET.parse(path)
           root = tree.getroot()
           ns = "{http://schemas.android.com/apk/res/android}"
 
           app = root.find("application")
+          if app is None:
+              raise SystemExit("ERROR: application tag not found")
+
+          for density in ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]:
+              icon = Path(f"project/app/src/main/res/mipmap-{density}/ic_launcher.png")
+              if not icon.exists():
+                  raise SystemExit(f"ERROR: Icon missing: {icon}")
+
           app.set(ns + "icon", "@mipmap/ic_launcher")
           app.set(ns + "roundIcon", "@mipmap/ic_launcher")
 
           tree.write(path, encoding="utf-8", xml_declaration=True)
+
+          check = ET.parse(path).getroot().find("application")
+          if check.get(ns + "icon") != "@mipmap/ic_launcher":
+              raise SystemExit("ERROR: Launcher icon was not configured")
+
+          print("Launcher icon configured successfully!")
           PY
       - name: Configure permanent signing
         run: |
