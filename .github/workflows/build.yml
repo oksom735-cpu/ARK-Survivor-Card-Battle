@@ -30,22 +30,22 @@ jobs:
           cp icon-512.png project/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           cp icon-512.png project/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           cp icon-512.png project/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-       - name: Set app launcher icon
-  run: |
-    python3 - <<'PY'
-    import xml.etree.ElementTree as ET
+             - name: Set app launcher icon
+         run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
 
-    path = "project/app/src/main/AndroidManifest.xml"
-    tree = ET.parse(path)
-    root = tree.getroot()
-    ns = "{http://schemas.android.com/apk/res/android}"
+          path = "project/app/src/main/AndroidManifest.xml"
+          tree = ET.parse(path)
+          root = tree.getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
 
-    app = root.find("application")
-    app.set(ns + "icon", "@mipmap/ic_launcher")
-    app.set(ns + "roundIcon", "@mipmap/ic_launcher")
+          app = root.find("application")
+          app.set(ns + "icon", "@mipmap/ic_launcher")
+          app.set(ns + "roundIcon", "@mipmap/ic_launcher")
 
-    tree.write(path, encoding="utf-8", xml_declaration=True)
-    PY
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          PY
       - name: Configure permanent signing
         run: |
           cat > project/app/build.gradle <<'EOF'
