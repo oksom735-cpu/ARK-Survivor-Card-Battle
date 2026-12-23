@@ -1824,6 +1824,9 @@ function playerAttack(){
  let damage=fighter.atk;
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
+ document.getElementById('battleEnemyField').innerHTML=
+ '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+
  document.getElementById('battleLog').textContent=
  fighter.name+' наносит '+damage+' урона!';
 
@@ -1832,6 +1835,9 @@ function playerAttack(){
   state.battleStarted=false;
  }else{
   state.battleTurn='enemy';
+  save();
+  enemyAttack();
+  return;
  }
  save();
 }
