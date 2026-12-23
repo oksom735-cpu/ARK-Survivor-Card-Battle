@@ -1735,7 +1735,7 @@ function renderBattleTeam(){
   if(!c)return '';
   return `<div class="card">
    <div class="name">${c.name}</div>
-   <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
+   <div>❤️ ${c.hp*(c.rarity==='Бос'?200:100)} · ⚔️ ${c.atk}</div>
    <button onclick="toggleBattleTeam('${c.id}')">УБРАТЬ</button>
   </div>`;
  }).join('')||'<div class="notice">Команда пока пуста.</div>';
