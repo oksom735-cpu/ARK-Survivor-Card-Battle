@@ -92,7 +92,7 @@ jobs:
               private ValueCallback<Uri[]> filePathCallback;
 
               public class SaveBridge {
-                  @JavascriptInterface
+          
                   
                                     @JavascriptInterface
                   public void saveBackup(String base64) {
