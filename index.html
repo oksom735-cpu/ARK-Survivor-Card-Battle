@@ -1726,6 +1726,14 @@ function renderBattleTeam(){
  'Оберіть супротивника для битви.';
 }
 
+function selectBattleEnemy(id){
+ let enemy=creatures.find(c=>c.id===id);
+ if(!enemy)return;
+
+ state.battleEnemy=id;
+ save();
+ renderBattleTeam();
+}
 function toggleBattleTeam(id){
  if(!(state.owned[id]>0))return;
 
