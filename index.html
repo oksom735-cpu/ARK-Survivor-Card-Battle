@@ -1755,7 +1755,7 @@ function renderBattleTeam(){
    </div>
    <div class="info">
     <div class="name">${c.name}</div>
-    <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
+    <div>❤️ ${c.hp*(c.rarity==='Бос'?200:100)} · ⚔️ ${c.atk}</div>
     <button onclick="selectBattleEnemy('${c.id}')">
      ${state.battleEnemy===c.id?'ВИБРАНО':'ОБРАТИ'}
     </button>
