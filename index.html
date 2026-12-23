@@ -1234,6 +1234,7 @@ function importSave(file){
  reader.readAsText(file);
 }
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+let orbitalReadyNotified=false;
 function updateOrbitalTimer(){
  const now=Date.now();
  const today=todayKey();
