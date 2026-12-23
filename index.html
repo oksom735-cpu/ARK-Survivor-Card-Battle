@@ -1888,6 +1888,33 @@ function enemyAttack(){
  state.battleTurn='player';
  save();
 }
+function useAbility(){
+ if(!state.battleStarted||state.battleTurn!=='player')return;
+
+ let fighter=creatures.find(c=>c.id===state.battleTeam[0]);
+ let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ if(!fighter||!enemy)return;
+
+ let damage=fighter.atk*2;
+ state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
+
+ document.getElementById('battleEnemyField').innerHTML=
+ '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+
+ document.getElementById('battleLog').textContent=
+ '✨ '+fighter.name+' использует способность и наносит '+damage+' урона!';
+
+ if(state.battleEnemyHp<=0){
+  state.battleStarted=false;
+  document.getElementById('battleLog').textContent='🏆 Победа! Босс повержен!';
+  save();
+  return;
+ }
+
+ state.battleTurn='enemy';
+ save();
+ enemyAttack();
+}
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
