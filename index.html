@@ -1259,11 +1259,10 @@ function updateOrbitalTimer(){
  const now=Date.now();
  const today=todayKey();
 
- if(state.orbitalDropsDay!==today){
-  state.orbitalDropsDay=today;
-  state.orbitalDropsClaimed=0;
-  localStorage.setItem('arkCardSave',JSON.stringify(state));
-  localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
+ if(!orbitalReadyNotified){
+ orbitalReadyNotified=true;
+ const toast=document.getElementById('orbitalReadyToast');
+ toast.classList.remove('hidden');
  }
 
  const timer=document.getElementById('orbitalTimer');
