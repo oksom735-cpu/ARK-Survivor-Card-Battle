@@ -1258,7 +1258,14 @@ let orbitalReadyNotified=false;
 function updateOrbitalTimer(){
  const now=Date.now();
  const today=todayKey();
-
+ if(state.orbitalDropsDay!==today){
+ state.orbitalDropsDay=today;
+ state.orbitalDropsClaimed=0;
+ orbitalReadyNotified=false;
+ const toast=document.getElementById('orbitalReadyToast');
+ if(toast)toast.classList.add('hidden');
+ save();
+}
 
  const timer=document.getElementById('orbitalTimer');
  const status=document.getElementById('orbitalStatus');
