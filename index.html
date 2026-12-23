@@ -1187,7 +1187,7 @@ if(!state.owned)state.owned={};
 if(typeof state.packs!=='number')state.packs=0;
 if(!Number.isFinite(state.amber))state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
-if(!Number.isFinite(state.dailyRewardDay)||state.dailyRewardDay<0||state.dailyRewardDay>=30)state.dailyRewardDay=0;
+if(!Number.isInteger(state.dailyRewardDay)||state.dailyRewardDay<0||state.dailyRewardDay>=30)state.dailyRewardDay=0;
 if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
 if(typeof state.orbitalDropsClaimed!=='number')state.orbitalDropsClaimed=0;
 if(typeof state.orbitalDropsDay!=='string')state.orbitalDropsDay=todayKey();
