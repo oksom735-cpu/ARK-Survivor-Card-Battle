@@ -1812,6 +1812,29 @@ function startBattle(){
  }).join('');
 document.getElementById('battleArena').classList.remove('hidden');
 }
+function playerAttack(){
+ if(!state.battleStarted||state.battleTurn!=='player')return;
+
+ let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ if(!enemy)return;
+
+ let fighter=creatures.find(c=>c.id===state.battleTeam[0]);
+ if(!fighter)return;
+
+ let damage=fighter.atk;
+ state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
+
+ document.getElementById('battleLog').textContent=
+ fighter.name+' наносит '+damage+' урона!';
+
+ if(state.battleEnemyHp<=0){
+  document.getElementById('battleLog').textContent='🏆 Победа! Босс повержен!';
+  state.battleStarted=false;
+ }else{
+  state.battleTurn='enemy';
+ }
+ save();
+}
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
