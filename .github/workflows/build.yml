@@ -20,6 +20,16 @@ jobs:
           cp shop-bg.png project/app/src/main/assets/shop-bg.png
           cp bosses-bg.png project/app/src/main/assets/bosses-bg.png
           cp orbital-bg.png project/app/src/main/assets/orbital-bg.png
+          mkdir -p project/app/src/main/res/mipmap-mdpi
+          mkdir -p project/app/src/main/res/mipmap-hdpi
+          mkdir -p project/app/src/main/res/mipmap-xhdpi
+          mkdir -p project/app/src/main/res/mipmap-xxhdpi
+          mkdir -p project/app/src/main/res/mipmap-xxxhdpi
+          cp icon-512.png project/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          cp icon-512.png project/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          cp icon-512.png project/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          cp icon-512.png project/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          cp icon-512.png project/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
       - name: Configure permanent signing
         run: |
           cat > project/app/build.gradle <<'EOF'
