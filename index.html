@@ -1415,6 +1415,7 @@ osc.stop(ctx.currentTime+0.25);
 osc.onended=()=>ctx.close();
 }
 function showDamage(card){
+ if(card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops'))return;
  let currentHp=Number(card.dataset.currentHp);
  if(currentHp<=0)return;
 
