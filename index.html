@@ -1892,7 +1892,8 @@ function enemyAttack(){
 function useAbility(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
- let fighter=creatures.find(c=>c.id===state.battleTeam[0]);
+  let fighterId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
+ let fighter=creatures.find(c=>c.id===fighterId);
  let enemy=creatures.find(c=>c.id===state.battleEnemy);
  if(!fighter||!enemy)return;
 
