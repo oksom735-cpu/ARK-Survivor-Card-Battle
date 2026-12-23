@@ -1818,7 +1818,8 @@ function playerAttack(){
  let enemy=creatures.find(c=>c.id===state.battleEnemy);
  if(!enemy)return;
 
- let fighter=creatures.find(c=>c.id===state.battleTeam[0]);
+ let fighterId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
+ let fighter=creatures.find(c=>c.id===fighterId);
  if(!fighter)return;
 
  let damage=fighter.atk;
