@@ -1764,7 +1764,7 @@ function renderBattleTeam(){
 
  let enemy=creatures.find(c=>c.id===state.battleEnemy);
  document.getElementById('battleEnemyInfo').textContent=
- enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+enemy.hp+' · ⚔️ '+enemy.atk:
+ enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+' · ⚔️ '+enemy.atk:
  'Оберіть супротивника для битви.';
 }
 
