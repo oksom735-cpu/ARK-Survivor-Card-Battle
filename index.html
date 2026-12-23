@@ -1678,6 +1678,48 @@ function closeBossHistory(){
  document.getElementById('bossHistory').classList.add('hidden');
  document.getElementById('bossCards').classList.remove('hidden');
 }
+function renderBattleTeam(){
+ let selected=state.battleTeam.filter(id=>(state.owned[id]||0)>0);
+ state.battleTeam=selected.slice(0,5);
+
+ document.getElementById('battleTeamCount').textContent='Выбрано: '+state.battleTeam.length+'/5';
+
+ document.getElementById('battleTeamCards').innerHTML=
+ state.battleTeam.map(id=>{
+  let c=creatures.find(x=>x.id===id);
+  if(!c)return '';
+  return `<div class="card">
+   <div class="name">${c.name}</div>
+   <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
+   <button onclick="toggleBattleTeam('${c.id}')">УБРАТЬ</button>
+  </div>`;
+ }).join('')||'<div class="notice">Команда пока пуста.</div>';
+
+ document.getElementById('battleAvailableCards').innerHTML=
+ creatures.filter(c=>(state.owned[c.id]||0)>0&&!state.battleTeam.includes(c.id))
+ .map(c=>`<div class="card">
+  <div class="name">${c.name}</div>
+  <div>❤️ ${c.hp} · ⚔️ ${c.atk}</div>
+  <button onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>ДОБАВИТЬ</button>
+ </div>`).join('')||'<div class="notice">Нет доступных существ.</div>';
+}
+
+function toggleBattleTeam(id){
+ if(!(state.owned[id]>0))return;
+
+ if(state.battleTeam.includes(id)){
+  state.battleTeam=state.battleTeam.filter(x=>x!==id);
+ }else{
+  if(state.battleTeam.length>=5){
+   alert('В команде может быть максимум 5 существ!');
+   return;
+  }
+  state.battleTeam.push(id);
+ }
+
+ save();
+ renderBattleTeam();
+}
 function showTab(t){
  document.getElementById('mainMenu').classList.add('hidden');
  document.querySelector('.stats').classList.remove('hidden');
