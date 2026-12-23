@@ -507,7 +507,7 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 <button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБІТАЛЬНЫЕ ДРОПЫ</button>
 <div class="menu-save">
 <button onclick="exportSave()">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
-<button onclick="document.getElementById('saveFile').click()">📂 ВІДНОВИТИ ПРОГРЕС</button>
+<button onclick="restoreSave()">📂 ВІДНОВИТИ ПРОГРЕС</button>
 </div>
 <input type="file" id="saveFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px" onchange="if(this.files[0])importSave(this.files[0])">
 </div>
