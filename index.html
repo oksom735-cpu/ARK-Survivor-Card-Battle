@@ -1375,6 +1375,9 @@ setTimeout(()=>panels.classList.add('open'),100);
 
   state.orbitalDropsClaimed++;
   state.orbitalNextDropAt=Date.now()+8*60*60*1000;
+  orbitalReadyNotified=false;
+const toast=document.getElementById('orbitalReadyToast');
+if(toast)toast.classList.add('hidden');
   orbitalOpening=false;
   save();
 
