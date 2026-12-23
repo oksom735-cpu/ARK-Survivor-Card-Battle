@@ -1835,6 +1835,53 @@ function playerAttack(){
  }
  save();
 }
+function playerDefend(){
+ if(!state.battleStarted||state.battleTurn!=='player')return;
+
+ state.battleDefending=true;
+ state.battleTurn='enemy';
+ document.getElementById('battleLog').textContent='🛡️ Команда готовится к защите!';
+ enemyAttack();
+}
+
+function enemyAttack(){
+ if(!state.battleStarted)return;
+
+ let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ if(!enemy)return;
+
+ let targetId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
+
+ if(!targetId){
+  state.battleStarted=false;
+  document.getElementById('battleLog').textContent='💀 Поражение! Вся команда повержена.';
+  save();
+  return;
+ }
+
+ let damage=state.battleDefending?Math.ceil(enemy.atk/2):enemy.atk;
+ state.battlePlayerHp[targetId]=Math.max(0,state.battlePlayerHp[targetId]-damage);
+
+ let fighter=creatures.find(c=>c.id===targetId);
+ document.getElementById('battleLog').textContent=
+ '☠️ '+enemy.name+' атакует '+fighter.name+' и наносит '+damage+' урона!';
+
+ state.battleDefending=false;
+
+ document.getElementById('battlePlayerField').innerHTML=
+ state.battleTeam.map(id=>{
+  let c=creatures.find(x=>x.id===id);
+  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(c.hp*(c.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
+ }).join('');
+
+ if(state.battleTeam.every(id=>state.battlePlayerHp[id]<=0)){
+  state.battleStarted=false;
+  document.getElementById('battleLog').textContent+=' 💀 Поражение!';
+ }
+
+ state.battleTurn='player';
+ save();
+}
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
