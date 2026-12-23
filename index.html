@@ -1772,7 +1772,32 @@ function renderBattleTeam(){
  enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+' · ⚔️ '+enemy.atk:
  'Оберіть супротивника для битви.';
 }
+  
+function startBattle(){
+ if(state.battleTeam.length===0){
+  alert('Оберіть хоча б одне істоту!');
+  return;
+ }
+ let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ if(!enemy){
+  alert('Оберіть боса!');
+  return;
+ }
 
+ state.battlePlayerHp={};
+ state.battleTeam.forEach(id=>{
+  let c=creatures.find(x=>x.id===id);
+  if(c)state.battlePlayerHp[id]=c.hp*(c.rarity==='Бос'?200:100);
+ });
+ state.battleEnemyHp=enemy.hp*(enemy.rarity==='Бос'?200:100);
+ state.battleTurn='player';
+ state.battleDefending=false;
+ state.battleStarted=true;
+ save();
+ renderBattleTeam();
+ document.getElementById('battleLog').textContent='⚔️ Битва почалась! Ваш хід.';
+ document.getElementById('battleArena').classList.remove('hidden');
+}
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
