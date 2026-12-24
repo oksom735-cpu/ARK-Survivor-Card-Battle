@@ -379,18 +379,24 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 }
 .orbital-crate{
  width:130px;
+ height:130px;
  position:relative;
  isolation:isolate;
- height:130px;
  margin:25px auto;
  display:flex;
  align-items:center;
  justify-content:center;
  font-size:76px;
- border:3px solid var(--drop-color,#299cff);
- border-radius:22px;
- background:radial-gradient(circle,#315779,#071321 75%);
- box-shadow:0 0 25px var(--drop-color,#299cff);
+ border:3px solid #a9d9f5;
+ border-radius:18px;
+ background:
+ linear-gradient(145deg,#718da3 0%,#263f55 35%,#0b1928 70%,#5d829c 100%);
+ box-shadow:
+ inset 0 0 18px #c8edff88,
+ inset 0 -12px 20px #000b,
+ 0 0 25px var(--drop-color,#299cff),
+ 0 0 45px #168bff66;
+ transition:background .4s,border .4s,box-shadow .4s;
 }
 .orbital-crate::before{
  content:'';
