@@ -1481,13 +1481,7 @@ crate.style.setProperty('--drop-color',dropType.color);
  document.getElementById('orbitalNotification').classList.remove('hidden');
  document.getElementById('orbitalNotification').innerHTML='';
  document.getElementById('orbitalNotification').appendChild(crate);
- crate.style.background='transparent';
- crate.style.border='none';
- crate.style.boxShadow='none';
- crate.style.width='130px';
- crate.style.height='130px';
- crate.style.overflow='visible';
-  setTimeout(()=>{
+ setTimeout(()=>{
   const countdown=document.createElement('div');
   countdown.className='orbital-opening-countdown';
   crate.appendChild(countdown);
