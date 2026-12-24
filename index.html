@@ -1331,11 +1331,11 @@ localStorage.setItem('arkCardSaveBackup',data);
 localStorage.setItem('arkCardSave',data);
 render();
 }
-if(state.orbitalPreviewUnlock4!==true){
-  state.orbitalNextDropAt=Date.now();
-  state.orbitalPreviewUnlock4=true;
-  localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
-  localStorage.setItem('arkCardSave',JSON.stringify(state));
+if(state.orbitalPreviewTest5!==true){
+ state.orbitalNextDropAt=Date.now();
+ state.orbitalPreviewTest5=true;
+ localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
+ localStorage.setItem('arkCardSave',JSON.stringify(state));
 }
 function exportSave(){
  let data=JSON.stringify(state,null,2);
