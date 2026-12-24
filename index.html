@@ -1307,9 +1307,9 @@ localStorage.setItem('arkCardSaveBackup',data);
 localStorage.setItem('arkCardSave',data);
 render();
 }
-if(state.orbitalFirstDropUnlocked!==true){
+if(state.orbitalTestUnlock!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalFirstDropUnlocked=true;
+ state.orbitalTestUnlock=true;
  save();
 }
 function exportSave(){
