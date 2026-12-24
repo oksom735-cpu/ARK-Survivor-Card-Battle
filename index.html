@@ -1334,7 +1334,8 @@ render();
 if(state.orbitalInstantUnlock3!==true){
  state.orbitalNextDropAt=Date.now();
  state.orbitalInstantUnlock3=true;
- save();
+ localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
+ localStorage.setItem('arkCardSave',JSON.stringify(state));
 }
 function exportSave(){
  let data=JSON.stringify(state,null,2);
