@@ -1452,54 +1452,82 @@ crate.style.setProperty('--drop-color',dropType.color);
  document.getElementById('orbitalNotification').classList.remove('hidden');
  document.getElementById('orbitalNotification').innerHTML='';
  document.getElementById('orbitalNotification').appendChild(crate);
-setTimeout(()=>{
- crate.classList.remove('orbital-fall');
- crate.classList.add('orbital-open');
- crate.classList.add(dropType.effect);
- crate.textContent='';
-const panels=document.createElement('div');
-panels.className='orbital-panels';
-panels.innerHTML='<span></span><span></span><span></span><span></span>';
-crate.appendChild(panels);
-setTimeout(()=>panels.classList.add('open'),100);
- crate.style.boxShadow='0 0 45px '+dropType.color+',0 0 90px '+dropType.color;
  setTimeout(()=>{
-  const pulled=[];
-  for(let i=0;i<5;i++){
- const pool=creatures.filter(c=>dropType.rarities.includes(c.rarity));
- const available=pool.length?pool:creatures;
- let total=available.reduce((s,c)=>s+c.weight,0);
- let r=Math.random()*total;
- let chosen=available[0];
- for(const c of available){
-  r-=c.weight;
-  if(r<=0){chosen=c;break}
- }
-   if(state.owned[chosen.id]){
-    state.amber+=2;
+  const countdown=document.createElement('div');
+  countdown.className='orbital-opening-countdown';
+  crate.appendChild(countdown);
+
+  let count=3;
+  countdown.textContent=count;
+
+  const countdownInterval=setInterval(()=>{
+   count--;
+
+   if(count>0){
+    countdown.textContent=count;
+    countdown.classList.remove('pulse');
+    void countdown.offsetWidth;
+    countdown.classList.add('pulse');
+   }else{
+    clearInterval(countdownInterval);
+    countdown.remove();
+
+    crate.classList.remove('orbital-fall');
+    crate.classList.add('orbital-open');
+    crate.classList.add(dropType.effect);
+    crate.textContent='';
+
+    const panels=document.createElement('div');
+    panels.className='orbital-panels';
+    panels.innerHTML='<span></span><span></span><span></span><span></span>';
+    crate.appendChild(panels);
+
+    setTimeout(()=>panels.classList.add('open'),100);
+    crate.style.boxShadow='0 0 45px '+dropType.color+',0 0 90px '+dropType.color;
+
+    setTimeout(()=>{
+     const pulled=[];
+     for(let i=0;i<5;i++){
+      const pool=creatures.filter(c=>dropType.rarities.includes(c.rarity));
+      const available=pool.length?pool:creatures;
+      let total=available.reduce((s,c)=>s+c.weight,0);
+      let r=Math.random()*total;
+      let chosen=available[0];
+
+      for(const c of available){
+       r-=c.weight;
+       if(r<=0){chosen=c;break}
+      }
+
+      if(state.owned[chosen.id]){
+       state.amber+=2;
+      }
+      state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
+      pulled.push(chosen);
+     }
+
+     state.orbitalDropsClaimed++;
+     state.orbitalNextDropAt=Date.now()+8*60*60*1000;
+     orbitalReadyNotified=false;
+
+     const toast=document.getElementById('orbitalReadyToast');
+     if(toast)toast.classList.add('hidden');
+
+     orbitalOpening=false;
+     save();
+
+     document.getElementById('orbitalNotification').innerHTML=
+      '<h3 style="color:'+dropType.color+';text-shadow:0 0 12px '+dropType.color+'">☄️ '+dropType.name+' ДРОП ОТКРЫТ!</h3>'+
+      '<p style="color:'+dropType.color+'">Редкость карт: '+dropType.rarities.join(' / ')+'</p>'+
+      '<div class="cards orbital-reveal">'+
+      pulled.map(c=>card(c,state.owned[c.id])).join('')+
+      '</div>';
+
+     updateOrbitalTimer();
+    },2200);
    }
-   state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
-   pulled.push(chosen);
-  }
-
-  state.orbitalDropsClaimed++;
-  state.orbitalNextDropAt=Date.now()+8*60*60*1000;
-  orbitalReadyNotified=false;
-const toast=document.getElementById('orbitalReadyToast');
-if(toast)toast.classList.add('hidden');
-  orbitalOpening=false;
-  save();
-
-  document.getElementById('orbitalNotification').innerHTML=
-   '<h3 style="color:'+dropType.color+';text-shadow:0 0 12px '+dropType.color+'">☄️ '+dropType.name+' ДРОП ОТКРЫТ!</h3>'+
-'<p style="color:'+dropType.color+'">Редкость карт: '+dropType.rarities.join(' / ')+'</p>'+
-   '<div class="cards orbital-reveal">'+
-   pulled.map(c=>card(c,state.owned[c.id])).join('')+
-   '</div>';
-
-  updateOrbitalTimer();
- },14000);
-},1500);
+  },1000);
+ },1500);
 }
 
 function claimDailyReward(){
