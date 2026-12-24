@@ -1363,11 +1363,11 @@ function importSave(file){
    let imported=JSON.parse(reader.result);
    if(!imported||typeof imported!=='object'||!imported.owned||typeof imported.amber!=='number')throw new Error('Invalid save');
    state=imported;
-   save();
-   if(state.orbitalPreviewUnlock4!==true){
+if(state.orbitalPreviewUnlock4!==true){
  state.orbitalNextDropAt=Date.now();
  state.orbitalPreviewUnlock4=true;
-   }
+}
+save();
    alert('Прогрес відновлено!');
   }catch(e){
    alert('Помилка резервної копії!');
