@@ -1512,7 +1512,10 @@ crate.style.setProperty('--drop-color',dropType.color);
     crate.appendChild(panels);
 
     setTimeout(()=>panels.classList.add('open'),100);
-    crate.style.boxShadow='0 0 45px '+dropType.color+',0 0 90px '+dropType.color;
+    crate.style.background='transparent';
+    crate.style.border='none';
+    crate.style.boxShadow='none';
+    crate.style.overflow='visible';
 
     setTimeout(()=>{
      const pulled=[];
