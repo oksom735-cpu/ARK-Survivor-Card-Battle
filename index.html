@@ -1331,9 +1331,9 @@ localStorage.setItem('arkCardSaveBackup',data);
 localStorage.setItem('arkCardSave',data);
 render();
 }
-if(state.orbitalInstantUnlock2!==true){
+if(state.orbitalInstantUnlock3!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalInstantUnlock2=true;
+ state.orbitalInstantUnlock3=true;
  save();
 }
 function exportSave(){
@@ -1531,11 +1531,11 @@ crate.style.setProperty('--drop-color',dropType.color);
        if(r<=0){chosen=c;break}
       }
 
-      if(state.orbitalInstantUnlock3!==true){
- state.orbitalNextDropAt=Date.now();
- state.orbitalInstantUnlock3=true;
- save();
+            if(state.owned[chosen.id]){
+       state.amber+=2;
       }
+      state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
+      pulled.push(chosen);
 
      state.orbitalDropsClaimed++;
      state.orbitalNextDropAt=Date.now()+8*60*60*1000;
