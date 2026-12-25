@@ -477,6 +477,11 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .orbital-open{
  animation:orbitalOpen .8s ease-out forwards;
 }
+.orbital-open::before,
+.orbital-open::after{
+ display:none !important;
+ content:none !important;
+}
 @keyframes orbitalOpen{
  0%{transform:scale(1);filter:brightness(1)}
  50%{transform:scale(1.2);filter:brightness(3)}
