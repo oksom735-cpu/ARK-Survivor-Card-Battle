@@ -1333,7 +1333,7 @@ render();
 }
 if(state.orbitalPreviewTest6!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalPreviewTest5=true;
+ state.orbitalPreviewTest6=true;
  localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
  localStorage.setItem('arkCardSave',JSON.stringify(state));
 }
@@ -1365,7 +1365,7 @@ function importSave(file){
    state=imported;
 if(state.orbitalPreviewTest6!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalPreviewTest5=true;
+ state.orbitalPreviewTest6=true;
 }
 save();
    alert('Прогрес відновлено!');
@@ -1388,7 +1388,7 @@ function restoreSave(){
    state=imported;
 if(state.orbitalPreviewTest6!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalPreviewTest5=true;
+ state.orbitalPreviewTest6=true;
 }
 save();
    alert('Прогресс восстановлен!');
