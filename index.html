@@ -1520,11 +1520,25 @@ crate.style.setProperty('--drop-color',dropType.color);
     panels.innerHTML='<span></span><span></span><span></span><span></span>';
     crate.appendChild(panels);
 
-    setTimeout(()=>panels.classList.add('open'),100);
-    crate.style.background='transparent';
-    crate.style.border='none';
-    crate.style.boxShadow='none';
-    crate.style.overflow='visible';
+   setTimeout(()=>{
+ panels.querySelectorAll('span').forEach((panel,i)=>{
+  panel.style.transition='transform .9s ease, opacity .9s ease';
+  panel.style.transform=[
+   'translate(-85px,-75px) rotate(-65deg)',
+   'translate(85px,-75px) rotate(65deg)',
+   'translate(-85px,75px) rotate(65deg)',
+   'translate(85px,75px) rotate(-65deg)'
+  ][i];
+  panel.style.opacity='0';
+ });
+},100);
+
+crate.style.background='transparent';
+crate.style.backgroundImage='none';
+crate.style.border='none';
+crate.style.boxShadow='none';
+crate.style.borderRadius='0';
+crate.style.overflow='visible';
 
     setTimeout(()=>{
      const pulled=[];
