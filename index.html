@@ -366,11 +366,11 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .boss-history-name small{display:block;margin-top:3px;color:#8fa9bd;font-size:9px;font-weight:600}
 .boss-history-row strong{color:#ffd66b;font-size:12px;white-space:nowrap}
 .bosses-screen #bossCards .card.boss{border:2px solid #ff4545;border-radius:17px;background:linear-gradient(155deg,#101e31 0%,#07111f 72%,#24101a 100%);box-shadow:0 0 14px #ff242455,inset 0 0 22px #ff242411;animation:none}
-/* Однакова виразна підсвітка для босів усіх рідкостей */
-.bosses-screen #bossCards .card.boss.legendary{border-color:#ffd700;box-shadow:0 0 15px #ffd700,0 0 30px #ffae00,inset 0 0 18px #ffd70022}
-.bosses-screen #bossCards .card.boss.mythic{border-color:#d946ef;box-shadow:0 0 15px #d946ef,0 0 30px #ff1744,inset 0 0 18px #d946ef22}
-.bosses-screen #bossCards .card.boss.epic{border-color:#ff4545;box-shadow:0 0 15px #ff2222,0 0 30px #aa0000,inset 0 0 18px #ff222222}
-.bosses-screen #bossCards .card.boss:not(.legendary):not(.mythic):not(.epic){border-color:#ff4545;box-shadow:0 0 13px #ff2424aa,0 0 25px #aa000088,inset 0 0 18px #ff242422}
+/* Повертаємо початкову червону рамку; підсвітка якості залишається м'якою */
+.bosses-screen #bossCards .card.boss{border:2px solid #ff4545;box-shadow:0 0 14px #ff242455,inset 0 0 22px #ff242411}
+.bosses-screen #bossCards .card.boss.legendary{box-shadow:0 0 12px #ffd70055,inset 0 0 18px #ffd70011}
+.bosses-screen #bossCards .card.boss.mythic{box-shadow:0 0 12px #d946ef55,inset 0 0 18px #d946ef11}
+.bosses-screen #bossCards .card.boss.epic{box-shadow:0 0 12px #ff454555,inset 0 0 18px #ff454511}
 .bosses-screen #bossCards .card.boss::before{content:"☠  БОСС АРЕНЫ";display:block;padding:7px 10px;color:#ffd9d9;background:linear-gradient(90deg,#6e101c,#25101a);border-bottom:1px solid #ff454566;font-size:10px;font-weight:900;letter-spacing:1.2px}
 .bosses-screen #bossCards .card.boss .info{padding:10px}
 .bosses-screen #bossCards .card.boss .name{font-size:16px;color:#fff;text-shadow:0 0 9px #ff454566}
