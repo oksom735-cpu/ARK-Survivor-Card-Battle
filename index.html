@@ -1350,9 +1350,9 @@ localStorage.setItem('arkCardSaveBackup',data);
 localStorage.setItem('arkCardSave',data);
 render();
 }
-if(state.orbitalPreviewTest7!==true){
+if(state.orbitalPreviewTest8!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalPreviewTest7=true;
+ state.orbitalPreviewTest8=true;
  localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
  localStorage.setItem('arkCardSave',JSON.stringify(state));
 }
@@ -1382,9 +1382,9 @@ function importSave(file){
    let imported=JSON.parse(reader.result);
    if(!imported||typeof imported!=='object'||!imported.owned||typeof imported.amber!=='number')throw new Error('Invalid save');
    state=imported;
-if(state.orbitalPreviewTest7!==true){
+if(state.orbitalPreviewTest8!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalPreviewTest7=true;
+ state.orbitalPreviewTest8=true;
 }
 save();
    alert('Прогрес відновлено!');
@@ -1405,9 +1405,9 @@ function restoreSave(){
    let imported=JSON.parse(data);
    if(!imported||typeof imported!=='object'||!imported.owned||typeof imported.amber!=='number')throw new Error('Invalid save');
    state=imported;
-if(state.orbitalPreviewTest7!==true){
+if(state.orbitalPreviewTest8!==true){
  state.orbitalNextDropAt=Date.now();
- state.orbitalPreviewTest7=true;
+ state.orbitalPreviewTest8=true;
 }
 save();
    alert('Прогресс восстановлен!');
