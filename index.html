@@ -371,6 +371,18 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .bosses-screen #bossCards .card.boss.legendary{box-shadow:0 0 12px #ffd70055,inset 0 0 18px #ffd70011}
 .bosses-screen #bossCards .card.boss.mythic{box-shadow:0 0 12px #d946ef55,inset 0 0 18px #d946ef11}
 .bosses-screen #bossCards .card.boss.epic{box-shadow:0 0 12px #ff454555,inset 0 0 18px #ff454511}
+/* Однаковий рухомий перелив для босів будь-якої рідкості */
+.bosses-screen #bossCards .card.boss{position:relative;overflow:hidden}
+.bosses-screen #bossCards .card.boss::after{
+ content:"";
+ position:absolute;
+ inset:-50%;
+ background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+ transform:translateX(-150%) rotate(25deg);
+ animation:legendaryShine 2.8s ease-in-out infinite;
+ pointer-events:none;
+ z-index:2;
+}
 .bosses-screen #bossCards .card.boss::before{content:"☠  БОСС АРЕНЫ";display:block;padding:7px 10px;color:#ffd9d9;background:linear-gradient(90deg,#6e101c,#25101a);border-bottom:1px solid #ff454566;font-size:10px;font-weight:900;letter-spacing:1.2px}
 .bosses-screen #bossCards .card.boss .info{padding:10px}
 .bosses-screen #bossCards .card.boss .name{font-size:16px;color:#fff;text-shadow:0 0 9px #ff454566}
