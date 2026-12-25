@@ -1806,7 +1806,6 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
  return `<article class="card ${rarityClass} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="if(navigator.vibrate)navigator.vibrate(35);this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking');showDamage(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
- ${isBoss?'<div class="boss-card-label">☠ БОСС АРЕНЫ</div>':''}
  <div class="card-hero"><span class="card-emoji">${c.emoji||"🦖"}</span><span class="card-biome">${c.biome||'ARK'}</span></div>
  <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
  <div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span class="hp-value">❤️ ${hp}</span></div>
