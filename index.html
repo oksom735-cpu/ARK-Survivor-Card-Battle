@@ -350,6 +350,21 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
   }
 }
 /* Boss arena card redesign */
+.boss-history-panel{margin:12px 0;padding:14px;border:1px solid #d5a83e;border-radius:16px;background:linear-gradient(155deg,#172b40,#081421 78%,#241b0d);box-shadow:0 0 18px #d5a83e22}
+.boss-history-title{text-align:center;color:#ffe39a;font-size:16px;font-weight:1000;letter-spacing:1px;margin-bottom:12px}
+.boss-history-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.boss-history-stats>div{padding:12px 7px;text-align:center;border:1px solid #bd923e66;border-radius:11px;background:#080f1bcc}
+.boss-history-stats strong{display:block;color:#ffd66b;font-size:20px}
+.boss-history-stats small{display:block;margin-top:4px;color:#c4d2df;font-size:9px;font-weight:900}
+.boss-history-progress{height:9px;margin-top:13px;border-radius:20px;overflow:hidden;background:#080d15;border:1px solid #bd923e88}
+.boss-history-progress>div{height:100%;border-radius:20px;background:linear-gradient(90deg,#a56b16,#ffdf75);box-shadow:0 0 9px #ffcf4d;transition:width .3s}
+.boss-history-percent{text-align:right;margin-top:5px;color:#f4d58c;font-size:11px;font-weight:800}
+.boss-history-list-title{margin-top:16px;padding-bottom:7px;border-bottom:1px solid #bd923e66;color:#ffe39a;font-size:12px;font-weight:900;letter-spacing:.8px}
+.boss-history-row{display:flex;align-items:center;gap:9px;margin-top:8px;padding:10px;border-radius:10px;background:#0b1928;border:1px solid #35516a}
+.boss-history-trophy{font-size:20px}
+.boss-history-name{flex:1;min-width:0;color:#eef6ff;font-size:12px;font-weight:800}
+.boss-history-name small{display:block;margin-top:3px;color:#8fa9bd;font-size:9px;font-weight:600}
+.boss-history-row strong{color:#ffd66b;font-size:12px;white-space:nowrap}
 .bosses-screen #bossCards .card.boss{border:2px solid #ff4545;border-radius:17px;background:linear-gradient(155deg,#101e31 0%,#07111f 72%,#24101a 100%);box-shadow:0 0 14px #ff242455,inset 0 0 22px #ff242411;animation:none}
 .bosses-screen #bossCards .card.boss::before{content:"☠  БОСС АРЕНЫ";display:block;padding:7px 10px;color:#ffd9d9;background:linear-gradient(90deg,#6e101c,#25101a);border-bottom:1px solid #ff454566;font-size:10px;font-weight:900;letter-spacing:1.2px}
 .bosses-screen #bossCards .card.boss .info{padding:10px}
@@ -1858,17 +1873,21 @@ function showMainMenu(){
  document.getElementById('backToMenu').classList.add('hidden');
  document.body.classList.remove('shop-screen','encyclopedia-screen','play-screen','bosses-screen','orbital-screen');
 }
+function bossRewardAmount(boss){
+ return ['primordial_destroyer','darkness_emperor'].includes(boss.id)?1000:boss.level>=660?500:boss.level>=630?250:100;
+}
 function showBossHistory(){
  let box=document.getElementById('bossHistory');
- let total=0;
- let list=state.defeatedBosses.map(id=>{
-  let boss=creatures.find(c=>c.id===id);
-  if(!boss)return '';
-  let reward=['primordial_destroyer','darkness_emperor'].includes(id)?1000:boss.level>=660?500:boss.level>=630?250:100;
-  total+=reward;
-  return `<div class="notice">🏆 ${boss.name} — +${reward} 🟠</div>`;
+ let defeatedIds=[...new Set(state.defeatedBosses||[])];
+ let defeated=defeatedIds.map(id=>creatures.find(c=>c.id===id)).filter(c=>c&&isBossCreature(c));
+ let allBosses=creatures.filter(isBossCreature);
+ let total=defeated.reduce((sum,boss)=>sum+bossRewardAmount(boss),0);
+ let progress=allBosses.length?Math.round(defeated.length/allBosses.length*100):0;
+ let list=defeated.map(boss=>{
+  let reward=bossRewardAmount(boss);
+  return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} 🟠</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="section-title">🏆 ИСТОРИЯ ПОБЕД</div><div class="notice">Побеждено боссов: ${state.defeatedBosses.length} · Получено янтаря: ${total} 🟠</div>${list||'<div class="notice">Побед пока нет.</div>'}<button onclick="closeBossHistory()" style="width:100%;margin:10px 0">↩️ НАЗАД К АРЕНЕ</button>`;
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>ЯНТАРЯ ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}<button onclick="closeBossHistory()" style="width:100%;margin:12px 0">↩️ НАЗАД К АРЕНЕ</button></div>`;
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
