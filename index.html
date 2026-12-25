@@ -1731,12 +1731,15 @@ function showDamage(card){
    card.appendChild(defeated);
    }
 }
+const BOSS_IDS = new Set(["broodmother","moeder","dragon_boss","megapithecus","overseer","manticore","king_titan","rockwell","rockwell_prime","master_controller","ice_titan","forest_titan","desert_titan","fenrisulfr","beyla","steinbjorn","hati_skoll","dinopithecus_king","ice_titan_king","forest_titan_king","desert_titan_king","king_titan_emperor","titan_raptor","titan_rex","titan_spino","titan_giga","titan_wyvern","titan_griffin","titan_mammoth","titan_megalodon","titan_therizino","titan_dragon","primal_king_titan","titan_king_colossus","magma_golem","abyssal_serpent","obsidian_behemoth","lunar_wyrm","volcanic_titan","abyss_kraken","frost_wyvern_king","toxic_behemoth","thunder_colossus","ancient_mammoth_king","ocean_leviathan","demonic_spider_queen","crystal_titan","mutant_hydra","darkness_emperor","primordial_destroyer"]);
+function isBossCreature(c){return !!c&&(c.rarity==='Бос'||BOSS_IDS.has(c.id));}
+function creatureMaxHp(c){return c.hp*(isBossCreature(c)?200:100);}
 const creatureImages={
-rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){let hp=c.hp*(c.rarity==='Бос'?200:100);
-return `<article class="card ${['Легендарна','Легендарная'].includes(c.rarity)?'legendary':''} ${c.rarity==='Міфічна'?'mythic':''} ${['Епічна','Эпическая'].includes(c.rarity)?'epic':''} ${c.rarity==='Бос'||['broodmother','moeder','dragon_boss','megapithecus','overseer','manticore','king_titan','rockwell','rockwell_prime','master_controller','ice_titan','forest_titan','desert_titan','fenrisulfr','beyla','steinbjorn','hati_skoll','dinopithecus_king','ice_titan_king','forest_titan_king','desert_titan_king','king_titan_emperor','titan_raptor','titan_rex','titan_spino','titan_giga','titan_wyvern','titan_griffin','titan_mammoth','titan_megalodon','titan_therizino','titan_dragon','primal_king_titan','titan_king_colossus'].includes(c.id)?'boss':''}" data-creature-id="${c.id}" data-is-boss="${c.rarity==='Бос'||['broodmother','moeder','dragon_boss','megapithecus','overseer','manticore','king_titan','rockwell','rockwell_prime','master_controller','ice_titan','forest_titan','desert_titan','fenrisulfr','beyla','steinbjorn','hati_skoll','dinopithecus_king','ice_titan_king','forest_titan_king','desert_titan_king','king_titan_emperor','titan_raptor','titan_rex','titan_spino','titan_giga','titan_wyvern','titan_griffin','titan_mammoth','titan_megalodon','titan_therizino','titan_dragon','primal_king_titan','titan_king_colossus'].includes(c.id)}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="if(navigator.vibrate)navigator.vibrate(35);this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking');showDamage(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
+rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){let isBoss=isBossCreature(c);let hp=creatureMaxHp(c);
+return `<article class="card ${['Легендарна','Легендарная'].includes(c.rarity)?'legendary':''} ${c.rarity==='Міфічна'?'mythic':''} ${['Епічна','Эпическая'].includes(c.rarity)?'epic':''} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="if(navigator.vibrate)navigator.vibrate(35);this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking');showDamage(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
 <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
 <div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span class="hp-value">❤️ ${hp}</span></div>
-${c.rarity==='Бос'||['broodmother','moeder','dragon_boss','megapithecus','overseer','manticore','king_titan','rockwell','rockwell_prime','master_controller','ice_titan','forest_titan','desert_titan','fenrisulfr','beyla','steinbjorn','hati_skoll','dinopithecus_king','ice_titan_king','forest_titan_king','desert_titan_king','king_titan_emperor','titan_raptor','titan_rex','titan_spino','titan_giga','titan_wyvern','titan_griffin','titan_mammoth','titan_megalodon','titan_therizino','titan_dragon','primal_king_titan','titan_king_colossus'].includes(c.id)?`<div class="level">Сложность: ${['primordial_destroyer','darkness_emperor'].includes(c.id)?'Главный босс':c.level>=660?'Мифический':c.level>=630?'Легендарный':'Опасный'} · Награда: ${['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100} 🟠</div>`:''}
+${isBoss?`<div class="level">Сложность: ${['primordial_destroyer','darkness_emperor'].includes(c.id)?'Главный босс':c.level>=660?'Мифический':c.level>=630?'Легендарный':'Опасный'} · Награда: ${['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100} 🟠</div>`:''}
 ${count?`<div class="muted">Карток: ${count}</div>`:''}</div></article>`;
 }
 
@@ -1825,8 +1828,7 @@ function renderEncyclopedia(){
  'Бос':['Бос'],
  'Рідкісна':['Рідкісна']
 };
-let bossIds=['broodmother','moeder','dragon_boss','megapithecus','overseer','manticore','king_titan','rockwell','rockwell_prime','master_controller','ice_titan','forest_titan','desert_titan','fenrisulfr','beyla','steinbjorn','hati_skoll','dinopithecus_king','ice_titan_king','forest_titan_king','desert_titan_king','king_titan_emperor','titan_raptor','titan_rex','titan_spino','titan_giga','titan_wyvern','titan_griffin','titan_mammoth','titan_megalodon','titan_therizino','titan_dragon','primal_king_titan','titan_king_colossus','magma_golem','abyssal_serpent','obsidian_behemoth','lunar_wyrm'];
-let matchesRarity=currentEncyclopediaRarity==='Бос'?bossIds.includes(c.id)||c.rarity==='Бос':rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
+let matchesRarity=currentEncyclopediaRarity==='Бос'?isBossCreature(c):rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
   let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
   return matchesRarity&&matchesSearch;
  });
@@ -1870,7 +1872,7 @@ function renderBattleTeam(){
   if(!c)return '';
   return `<div class="card">
    <div class="name">${c.name}</div>
-   <div>❤️ ${c.hp*(c.rarity==='Бос'?200:100)} · ⚔️ ${c.atk}</div>
+   <div>❤️ ${creatureMaxHp(c)} · ⚔️ ${c.atk}</div>
    <button onclick="toggleBattleTeam('${c.id}')">УБРАТЬ</button>
   </div>`;
  }).join('')||'<div class="notice">Команда пока пуста.</div>';
@@ -1879,18 +1881,18 @@ function renderBattleTeam(){
  creatures.filter(c=>(state.owned[c.id]||0)>0&&!state.battleTeam.includes(c.id))
  .map(c=>`<div class="card">
   <div class="name">${c.name}</div>
-  <div>❤️ ${c.hp*(c.rarity==='Бос'?200:100)} · ⚔️ ${c.atk}</div>
+  <div>❤️ ${creatureMaxHp(c)} · ⚔️ ${c.atk}</div>
   <button onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>ДОБАВИТЬ</button>
  </div>`).join('')||'<div class="notice">Нет доступных существ.</div>';
   document.getElementById('battleEnemyList').innerHTML=
- creatures.filter(c=>c.rarity==='Бос').map(c=>`
+ creatures.filter(isBossCreature).map(c=>`
   <div class="card ${state.battleEnemy===c.id?'boss':''}">
    <div class="art" style="--biome1:${c.b1};--biome2:${c.b2};--rarity:${c.color}">
     <div class="creature">${c.emoji}</div>
    </div>
    <div class="info">
     <div class="name">${c.name}</div>
-    <div>❤️ ${c.hp*(c.rarity==='Бос'?200:100)} · ⚔️ ${c.atk}</div>
+    <div>❤️ ${creatureMaxHp(c)} · ⚔️ ${c.atk}</div>
     <button onclick="selectBattleEnemy('${c.id}')">
      ${state.battleEnemy===c.id?'ВИБРАНО':'ОБРАТИ'}
     </button>
@@ -1899,7 +1901,7 @@ function renderBattleTeam(){
 
  let enemy=creatures.find(c=>c.id===state.battleEnemy);
  document.getElementById('battleEnemyInfo').textContent=
- enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+' · ⚔️ '+enemy.atk:
+ enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+(creatureMaxHp(enemy))+' · ⚔️ '+enemy.atk:
  'Оберіть супротивника для битви.';
 }
   
@@ -1917,9 +1919,9 @@ function startBattle(){
  state.battlePlayerHp={};
  state.battleTeam.forEach(id=>{
   let c=creatures.find(x=>x.id===id);
-  if(c)state.battlePlayerHp[id]=c.hp*(c.rarity==='Бос'?200:100);
+  if(c)state.battlePlayerHp[id]=creatureMaxHp(c);
  });
- state.battleEnemyHp=enemy.hp*(enemy.rarity==='Бос'?200:100);
+ state.battleEnemyHp=creatureMaxHp(enemy);
  state.battleTurn='player';
  state.battleDefending=false;
  state.battleStarted=true;
@@ -1927,12 +1929,12 @@ function startBattle(){
  renderBattleTeam();
  document.getElementById('battleLog').textContent='⚔️ Битва почалась! Ваш хід.';
  document.getElementById('battleEnemyField').innerHTML=
- '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+ '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(creatureMaxHp(enemy))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
 
  document.getElementById('battlePlayerField').innerHTML=
  state.battleTeam.map(id=>{
   let c=creatures.find(x=>x.id===id);
-  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(c.hp*(c.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
+  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(creatureMaxHp(c))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
  }).join('');
 document.getElementById('battleArena').classList.remove('hidden');
 }
@@ -1950,7 +1952,7 @@ function playerAttack(){
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
  document.getElementById('battleEnemyField').innerHTML=
- '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+ '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(creatureMaxHp(enemy))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
 
  document.getElementById('battleLog').textContent=
  fighter.name+' наносит '+damage+' урона!';
@@ -1999,7 +2001,7 @@ function enemyAttack(){
  document.getElementById('battlePlayerField').innerHTML=
  state.battleTeam.map(id=>{
   let c=creatures.find(x=>x.id===id);
-  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(c.hp*(c.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
+  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(creatureMaxHp(c))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
  }).join('');
 
  if(state.battleTeam.every(id=>state.battlePlayerHp[id]<=0)){
@@ -2022,7 +2024,7 @@ function useAbility(){
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
  document.getElementById('battleEnemyField').innerHTML=
- '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(enemy.hp*(enemy.rarity==='Бос'?200:100))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+ '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(creatureMaxHp(enemy))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
 
  document.getElementById('battleLog').textContent=
  '✨ '+fighter.name+' использует способность и наносит '+damage+' урона!';
@@ -2094,24 +2096,7 @@ if(t==='orbitalDrops')updateOrbitalTimer();
 if(t==='bosses'){
  document.getElementById('bossHistory').classList.add('hidden');
 document.getElementById('bossCards').classList.remove('hidden');
-     let bossIds=[
-     'broodmother','moeder','dragon_boss','megapithecus',
-     'overseer','manticore','king_titan','rockwell',
-     'rockwell_prime','master_controller','ice_titan',
-     'forest_titan','desert_titan','fenrisulfr','beyla',
-     'steinbjorn','hati_skoll','dinopithecus_king',
-     'ice_titan_king','forest_titan_king','desert_titan_king',
-     'king_titan_emperor','titan_raptor','titan_rex','titan_spino',
-     'titan_giga','titan_wyvern','titan_griffin','titan_mammoth',
-     'titan_megalodon','titan_therizino','titan_dragon',
-     'primal_king_titan','titan_king_colossus',
-     'magma_golem','abyssal_serpent','obsidian_behemoth','lunar_wyrm',
-     'volcanic_titan','abyss_kraken','frost_wyvern_king','toxic_behemoth',
-     'thunder_colossus','ancient_mammoth_king','ocean_leviathan',
-     'demonic_spider_queen','crystal_titan','mutant_hydra',
-     'darkness_emperor','primordial_destroyer'
-   ];
-  let bosses=creatures.filter(c=>bossIds.includes(c.id));
+     let bosses=creatures.filter(isBossCreature);
   document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
 }
 }
