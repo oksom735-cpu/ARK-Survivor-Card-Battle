@@ -1368,7 +1368,7 @@ function importSave(file){
    let imported=JSON.parse(reader.result);
    if(!imported||typeof imported!=='object'||!imported.owned||typeof imported.amber!=='number')throw new Error('Invalid save');
    state=imported;
-if(state.orbitalPreviewTest6!==true){
+if(state.orbitalPreviewTest7!==true){
  state.orbitalNextDropAt=Date.now();
  state.orbitalPreviewTest7=true;
 }
