@@ -383,6 +383,34 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
  pointer-events:none;
  z-index:2;
 }
+/* Старовинний стиль колекційних карт ARK + перевертання */
+.card{perspective:1100px;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.card:active{transform:none!important}
+.card-flip-inner{position:relative;width:100%;height:100%;min-height:340px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1)}
+.card.flipped .card-flip-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #b98737;border-radius:13px;padding:7px;background:linear-gradient(145deg,#f2d99a,#8b5b27 12%,#4c2c1b 18%,#d5ad62 50%,#70421f 86%,#f0d28c);box-shadow:0 5px 14px #0009,inset 0 0 0 2px #3c2115,inset 0 0 0 5px #d5b36b}
+.card-back{transform:rotateY(180deg)}
+.antique-card-frame{height:100%;min-height:322px;position:relative;display:flex;flex-direction:column;padding:8px;border:2px solid #3c2416;border-radius:7px;background:linear-gradient(145deg,#a8793d,#ead39a 18%,#d7b879 82%,#855328);box-shadow:inset 0 0 0 2px #f2dba1,inset 0 0 0 5px #704322;overflow:hidden}
+.antique-card-heading{text-align:center;padding:7px 3px;color:#f5d994;background:linear-gradient(90deg,#382013,#70431e,#382013);border:1px solid #d6b56c;font-family:Georgia,serif;font-size:11px;font-weight:1000;letter-spacing:1.2px;text-shadow:0 2px 2px #000}
+.antique-card-art{height:170px;position:relative;display:grid;place-items:center;margin:7px 2px;border:5px ridge #79502c;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 35%,var(--biome1),var(--biome2) 68%,#102b38);box-shadow:inset 0 0 18px #0009,0 2px 4px #0008;overflow:hidden}
+.antique-card-sun{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ffffff66,transparent 56%),linear-gradient(0deg,#07101a88,transparent 60%)}
+.antique-card-creature{position:relative;z-index:1;font-size:86px;filter:drop-shadow(0 7px 5px #000b)}
+.antique-card-biome{position:absolute;bottom:5px;left:0;right:0;text-align:center;color:#fff4cf;font: bold 9px Georgia,serif;text-shadow:0 2px 4px #000}
+.antique-card-name{margin:2px 0 0;padding:7px 4px 2px;text-align:center;color:#482b18;font:900 20px Georgia,serif;text-shadow:0 1px #fff1c7}
+.antique-card-type{text-align:center;color:#56351d;font: bold 12px Georgia,serif;margin-top:2px}
+.antique-card-power{text-align:center;color:#482b18;font:900 14px Georgia,serif;margin-top:8px;padding:6px 2px;border-top:1px solid #81582f;border-bottom:1px solid #81582f}
+.antique-card-corners{margin-top:auto;padding-top:5px;text-align:center;color:#70451e;font-size:13px}
+.card-tap-hint{text-align:center;color:#f6e5bd;font-size:8px;font-weight:900;letter-spacing:1px;margin-top:6px;text-shadow:0 1px 3px #000}
+.antique-back-frame{background:linear-gradient(145deg,#f2dfad,#d1ad6b 50%,#f0dba5)}
+.antique-back-title{text-align:center;color:#482b18;font:900 20px Georgia,serif;margin:13px 2px 6px}
+.antique-back-rarity{text-align:center;color:#70451e;font-weight:900;margin-bottom:12px}
+.antique-stat-row{display:flex;justify-content:space-between;gap:8px;padding:8px 5px;border-bottom:1px solid #89623666;color:#50321d;font: bold 12px Georgia,serif}
+.antique-stat-row strong{text-align:right;color:#382113}
+.antique-back-note{margin-top:auto;padding-top:10px;text-align:center;color:#78532c;font:900 9px Georgia,serif;letter-spacing:1px}
+.card.legendary .card-face{border-color:#e8bd39;box-shadow:0 0 12px #e8bd3977,inset 0 0 0 2px #3c2115,inset 0 0 0 5px #f6df8a}
+.card.mythic .card-face{border-color:#b56ad7;box-shadow:0 0 12px #b56ad777,inset 0 0 0 2px #3c2115,inset 0 0 0 5px #d7a0ec}
+.card.boss .card-face{border-color:#c64a3e;box-shadow:0 0 12px #d9473f77,inset 0 0 0 2px #3c2115,inset 0 0 0 5px #e59a7e}
+@media(max-width:600px){.card-flip-inner{min-height:325px}.antique-card-frame{min-height:307px}.antique-card-art{height:150px}.antique-card-creature{font-size:76px}.antique-card-name{font-size:18px}}
 /* Єдиний формат карток істот у колекції та енциклопедії */
 .card-hero{height:116px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,var(--biome1),var(--biome2) 72%,#07111f);border-bottom:1px solid color-mix(in srgb,var(--rarity),transparent 35%)}
 .card-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#ffffff33,transparent 58%),linear-gradient(0deg,#06101c99,transparent 70%)}
@@ -1805,13 +1833,45 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  let isBoss=isBossCreature(c),hp=creatureMaxHp(c);
  let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
- return `<article class="card ${rarityClass} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="if(navigator.vibrate)navigator.vibrate(35);this.classList.remove('attacking');void this.offsetWidth;this.classList.add('attacking');showDamage(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
- <div class="card-hero"><span class="card-emoji">${c.emoji||"🦖"}</span><span class="card-biome">${c.biome||'ARK'}</span></div>
- <div class="info"><div class="name">${c.name}</div><div class="rarity"><i class="dot"></i>${c.rarity}</div>
- <div class="level">Рівень ${c.level}</div><div class="statsline"><span>⚔ ${c.atk}</span><span class="hp-value">❤️ ${hp}</span></div>
- <div class="card-hp-label"><span>❤️ ЗДОРОВЬЕ ${isBoss?'БОССА':'СУЩЕСТВА'}</span><span class="card-hp-value">${hp} / ${hp}</span></div><div class="card-hp-track"><div class="card-hp-fill"></div></div>
- ${isBoss?`<div class="level">Сложность: ${['primordial_destroyer','darkness_emperor'].includes(c.id)?'Главный босс':c.level>=660?'Мифический':c.level>=630?'Легендарный':'Опасный'} · Награда: ${reward} 🟠</div>`:''}
- ${count?`<div class="muted">Карток: ${count}</div>`:''}</div></article>`;
+ return `<article class="card ${rarityClass} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="handleCardTap(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
+ <div class="card-flip-inner">
+  <div class="card-face card-front">
+   <div class="antique-card-frame">
+    <div class="antique-card-heading">${isBoss?'☠ БОСС АРЕНЫ':'ARK · SURVIVOR'}</div>
+    <div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}</span><span class="antique-card-biome">${c.biome||'ARK'}</span></div>
+    <div class="antique-card-name">${c.name}</div>
+    <div class="antique-card-type">${c.rarity} · Рівень ${c.level}</div>
+    <div class="antique-card-power">⚔ ${c.atk}　 ♥ ${hp}</div>
+    <div class="antique-card-corners">✦　　　　　　　　　✦</div>
+   </div>
+   <div class="card-tap-hint">НАТИСНИ, ЩОБ ПЕРЕВЕРНУТИ</div>
+  </div>
+  <div class="card-face card-back">
+   <div class="antique-card-frame antique-back-frame">
+    <div class="antique-card-heading">ARK · ХАРАКТЕРИСТИКИ</div>
+    <div class="antique-back-title">${c.name}</div>
+    <div class="antique-back-rarity">${c.rarity}</div>
+    <div class="antique-stat-row"><span>Рівень</span><strong>${c.level}</strong></div>
+    <div class="antique-stat-row"><span>Атака</span><strong>⚔ ${c.atk}</strong></div>
+    <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
+    <div class="antique-stat-row"><span>Біом</span><strong>${c.biome||'Невідомий'}</strong></div>
+    <div class="antique-stat-row"><span>Тип</span><strong>${isBoss?'Бос':(c.type||c.category||'Істота')}</strong></div>
+    ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} 🟠</strong></div>`:''}
+    ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
+    <div class="antique-back-note">ARK · SURVIVOR CARD BATTLE</div>
+   </div>
+   <div class="card-tap-hint">НАТИСНИ, ЩОБ ПОВЕРНУТИ</div>
+  </div>
+ </div>
+ </article>`;
+}
+function handleCardTap(card){
+ if(card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops')){
+  card.classList.toggle('flipped');
+  if(navigator.vibrate)navigator.vibrate(25);
+  return;
+ }
+ showDamage(card);
 }
 function render(){
 let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
