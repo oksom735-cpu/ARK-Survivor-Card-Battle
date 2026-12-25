@@ -393,7 +393,7 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .card-hp-track{height:8px;margin-top:5px;overflow:hidden;border:1px solid color-mix(in srgb,var(--rarity),white 25%);border-radius:20px;background:#10101b}
 .card-hp-fill{width:100%;height:100%;border-radius:20px;background:linear-gradient(90deg,#a80f27,#ff4545,#ff9b69);box-shadow:0 0 8px #ff4545;transition:width .25s ease}
 .card:not(.boss){position:relative;overflow:hidden}
-.card:not(.boss)::after{content:"";position:absolute;inset:-50%;z-index:3;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:translateX(-150%) rotate(25deg);animation:legendaryShine 2.8s ease-in-out infinite;pointer-events:none}
+.card.legendary::after,.card.mythic::after,.card.boss::after{content:"";position:absolute;inset:-50%;z-index:3;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:translateX(-150%) rotate(25deg);animation:legendaryShine 2.8s ease-in-out infinite;pointer-events:none}
 .card:not(.boss)>*{position:relative;z-index:1}
 .card:not(.boss) .card-hero{z-index:1}
 .card.legendary{border-color:#ffd700;box-shadow:0 0 10px #ffd70066,inset 0 0 14px #ffd70011}
