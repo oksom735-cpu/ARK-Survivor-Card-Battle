@@ -2204,16 +2204,23 @@ window.startBattle=startBattle;
   const button=document.getElementById('startBattleButton');
   if(!button||button.dataset.boundStartBattle==='1')return;
   button.dataset.boundStartBattle='1';
-  document.addEventListener('click',function(event){
+  let lastStart=0;
+  const startFromTouch=function(event){
    const rect=button.getBoundingClientRect();
    const x=event.clientX,y=event.clientY;
    const inside=x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom;
    if(event.target===button||button.contains(event.target)||inside){
-    event.preventDefault();event.stopPropagation();
+    event.preventDefault();
+    event.stopPropagation();
+    const now=Date.now();
+    if(now-lastStart<700)return;
+    lastStart=now;
     if(typeof window.startBattle==='function')window.startBattle();
-    else alert('Функция запуска боя не загрузилась. Перезагрузи игру.');
+    else alert('Ошибка: функция запуска боя не загрузилась.');
    }
-  },true);
+  };
+  document.addEventListener('pointerup',startFromTouch,true);
+  document.addEventListener('click',startFromTouch,true);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindStartBattleButton);
  else bindStartBattleButton();
