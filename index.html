@@ -790,6 +790,7 @@ body.battle-screen::before{
 <button id="bossHistoryButton" type="button" data-boss-history onclick="openBossHistoryFromButton()" onpointerup="openBossHistoryFromButton()" style="display:block;width:100%;min-height:52px;margin:10px 0;position:relative;z-index:99999;isolation:isolate;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
+<button id="bossHistoryBackButton" type="button" class="hidden" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;position:relative;z-index:10000;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
 <div class="cards" id="bossCards"></div>
 </section>
 <section id="battleTeam" class="hidden">
@@ -2042,18 +2043,14 @@ function showBossHistory(){
   let reward=bossRewardAmount(boss);
   return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} 🟠</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>ЯНТАРЯ ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}<button onclick="closeBossHistory();showTab('bosses')" style="width:100%;margin:12px 0">↩️ ВЕРНУТЬСЯ В РАЗДЕЛ БОССЫ</button></div>`;
- const backButton=document.createElement('button');
- backButton.type='button';
- backButton.textContent='↩️ НАЗАД ДО БОСІВ';
- backButton.setAttribute('style','display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;min-height:56px!important;margin:12px 0!important;padding:14px!important;background:#263b50!important;color:#fff!important;border:2px solid #ffd66b!important;border-radius:10px!important;font-size:16px!important;font-weight:bold!important;z-index:10000!important;');
- backButton.onclick=function(){closeBossHistory();showTab('bosses');};
- box.prepend(backButton);
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>ЯНТАРЯ ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}</div>`;
  box.classList.remove('hidden');
+ document.getElementById('bossHistoryBackButton').classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
 function closeBossHistory(){
  document.getElementById('bossHistory').classList.add('hidden');
+ document.getElementById('bossHistoryBackButton').classList.add('hidden');
  document.getElementById('bossCards').classList.remove('hidden');
 }
 function renderBattleTeam(){
@@ -2311,6 +2308,7 @@ if(t==='battleTeam')renderBattleTeam();
 if(t==='orbitalDrops')updateOrbitalTimer();
 if(t==='bosses'){
  document.getElementById('bossHistory').classList.add('hidden');
+ document.getElementById('bossHistoryBackButton').classList.add('hidden');
 document.getElementById('bossCards').classList.remove('hidden');
      let bosses=creatures.filter(isBossCreature);
   document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
