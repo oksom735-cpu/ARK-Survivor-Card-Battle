@@ -429,7 +429,7 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .card.epic{border-color:#2196f3;box-shadow:0 0 10px #2196f366,inset 0 0 14px #2196f311}
 .card.boss .card-hp-track{border-color:#ff737388}
 @media(max-width:600px){.card-hero{height:105px}.card-emoji{font-size:56px}}
-.bosses-screen #bossCards .card.boss::before{content:"☠  БОСС АРЕНЫ";display:block;padding:7px 10px;color:#ffd9d9;background:linear-gradient(90deg,#6e101c,#25101a);border-bottom:1px solid #ff454566;font-size:10px;font-weight:900;letter-spacing:1.2px}
+
 .bosses-screen #bossCards .card.boss .info{padding:10px}
 .bosses-screen #bossCards .card.boss .name{font-size:16px;color:#fff;text-shadow:0 0 9px #ff454566}
 .bosses-screen #bossCards .card.boss .boss-hero{min-height:76px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,var(--biome1),#07111f 75%);border-bottom:1px solid #ff454544}
@@ -680,16 +680,17 @@ body.battle-screen::before{
 .boss-arena-select{display:block;position:relative;z-index:6;flex-shrink:0;width:calc(100% - 12px);margin:5px 6px 7px;padding:10px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#6d1d18,#b33a25);color:#fff3d2;font-weight:900;font-size:11px;}
 
 /* Додатковий простір для повного відображення характеристик карток */
-.card-flip-inner{min-height:370px}
-.antique-card-frame{min-height:352px}
-.card.boss .card-flip-inner{min-height:455px}
-.card.boss .antique-card-frame{min-height:437px}
-.card.boss .antique-stat-row{padding:7px 5px;font-size:12px}
+.card-flip-inner{min-height:350px}
+.antique-card-frame{min-height:332px}
+.card.boss .card-flip-inner{min-height:420px}
+.card.boss .antique-card-frame{min-height:402px}
+.card.boss .antique-stat-row{padding:5px 4px;font-size:11px}
+.boss-arena-select{padding:8px 5px;margin:3px 5px 5px;font-size:10px}
 @media(max-width:600px){
- .card-flip-inner{min-height:370px}
- .antique-card-frame{min-height:352px}
- .card.boss .card-flip-inner{min-height:455px}
- .card.boss .antique-card-frame{min-height:437px}
+ .card-flip-inner{min-height:350px}
+ .antique-card-frame{min-height:332px}
+ .card.boss .card-flip-inner{min-height:420px}
+ .card.boss .antique-card-frame{min-height:402px}
 }
 </style>
 </head>
@@ -771,7 +772,7 @@ body.battle-screen::before{
 </div>
 </section>
 <section id="bosses" class="hidden">
-<button id="bossHistoryButton" type="button" onclick="toggleBossHistory();return false;" style="width:100%;margin:10px 0;position:relative;z-index:5">🏆 ИСТОРИЯ ПОБЕД</button>  
+<button id="bossHistoryButton" type="button" data-boss-history="1" style="width:100%;margin:10px 0;position:relative;z-index:5">🏆 ИСТОРИЯ ПОБЕД</button>  
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
@@ -1853,7 +1854,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  <div class="card-flip-inner">
   <div class="card-face card-front">
    <div class="antique-card-frame">
-    <div class="antique-card-heading">${isBoss?'☠ БОСС АРЕНЫ':'ARK · SURVIVOR'}</div>
+    <div class="antique-card-heading">${isBoss?'☠ ARK · BOSS':'ARK · SURVIVOR'}</div>
     <div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}</span><span class="antique-card-biome">${c.biome||'ARK'}</span></div>
     <div class="antique-card-name">${c.name}</div>
     <div class="antique-card-type">${c.rarity} · Рівень ${c.level}</div>
@@ -1867,7 +1868,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     <div class="antique-card-heading">ARK · ХАРАКТЕРИСТИКИ</div>
     <div class="antique-back-title">${c.name}</div>
     <div class="antique-back-rarity">${c.rarity}</div>
-    ${isBoss?`<button class="boss-arena-select" onclick="event.stopPropagation();selectBossForArena('${c.id}')">⚔️ ВЫБРАТЬ БОССА</button>`:''}
+    ${isBoss?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}">⚔️ ВЫБРАТЬ БОССА</button>`:''}
     <div class="antique-stat-row"><span>Рівень</span><strong>${c.level}</strong></div>
     <div class="antique-stat-row"><span>Атака</span><strong>⚔ ${c.atk}</strong></div>
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
@@ -1992,6 +1993,12 @@ function showMainMenu(){
 function bossRewardAmount(boss){
  return ['primordial_destroyer','darkness_emperor'].includes(boss.id)?1000:boss.level>=660?500:boss.level>=630?250:100;
 }
+document.addEventListener('click',function(e){
+ let historyButton=e.target.closest('#bossHistoryButton');
+ if(historyButton){e.preventDefault();e.stopPropagation();toggleBossHistory();return;}
+ let selectButton=e.target.closest('[data-select-boss]');
+ if(selectButton){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();selectBossForArena(selectButton.getAttribute('data-select-boss'));}
+},true);
 function toggleBossHistory(){
  let box=document.getElementById('bossHistory');
  let cards=document.getElementById('bossCards');
