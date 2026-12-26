@@ -2132,13 +2132,13 @@ function renderBattleTeam(){
  'Оберіть супротивника для битви.';
 }
 function renderBattleFields(){
- let enemy=creatures.find(c=>String(c.id)===String(state.battleEnemy));
+ let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
  const enemyMax=enemy?creatureMaxHp(enemy):1, enemyHp=Math.max(0,Number(state.battleEnemyHp)||0);
  const enemyPct=Math.max(0,Math.min(100,enemyHp/enemyMax*100));
  document.getElementById('battleEnemyField').innerHTML=enemy?
   '<div class="battle-field-label">☠️ БОСС-СУПРОТИВНИК</div><div class="battle-enemy-hero" id="battleEnemyHero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
  document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОЯ КОМАНДА</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
-  let fighter=creatures.find(x=>x.id===id);if(!fighter)return '';
+  let fighter=creatures.find(x=>x&&String(x.id)===String(id));if(!fighter)return '';
   let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
   return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
  }).join('')+'</div>';
@@ -2146,13 +2146,13 @@ function renderBattleFields(){
 
 function runBattleAutoTurn(){
  if(!state.battleStarted)return;
- const enemy=creatures.find(c=>String(c.id)===String(state.battleEnemy));
+ const enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
  if(!enemy)return;
  const alive=state.battleTeam.filter(id=>Number(state.battlePlayerHp[id])>0);
  if(!alive.length){state.battleStarted=false;document.getElementById('battleLog').textContent='💀 Поражение! Вся команда повержена.';save();return;}
  if(state.battleAutoIndex>=alive.length){state.battleAutoIndex=0;enemyAttack();return;}
  const fighterId=alive[state.battleAutoIndex++];
- const fighter=creatures.find(c=>String(c.id)===String(fighterId));
+ const fighter=creatures.find(c=>c&&String(c.id)===String(fighterId));
  if(!fighter){setTimeout(runBattleAutoTurn,250);return;}
  const damage=Math.max(0,Number(fighter.atk)||0);
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
@@ -2208,11 +2208,11 @@ window.startBattle=startBattle;
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
- let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
  if(!enemy)return;
 
  let fighterId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
- let fighter=creatures.find(c=>c.id===fighterId);
+ let fighter=creatures.find(c=>c&&String(c.id)===String(fighterId));
  if(!fighter)return;
 
  let damage=fighter.atk;
