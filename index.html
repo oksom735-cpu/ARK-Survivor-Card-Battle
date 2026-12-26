@@ -2051,16 +2051,17 @@ function closeBossHistory(){
  document.getElementById('bossCards').classList.remove('hidden');
 }
 function renderBattleTeam(){
- let selected=state.battleTeam.filter(id=>(state.owned[id]||0)>0);
+ const safeCreatures=creatures.filter(c=>c&&typeof c==='object'&&c.id!==undefined&&c.id!==null);
+ let selected=(Array.isArray(state.battleTeam)?state.battleTeam:[]).filter(id=>id!=null&&(state.owned[id]||0)>0);
  state.battleTeam=selected.slice(0,5);
 
  document.getElementById('battleTeamCount').textContent='Выбрано: '+state.battleTeam.length+'/5';
- let selectedBoss=creatures.find(c=>c.id===state.battleEnemy);
+ let selectedBoss=safeCreatures.find(c=>String(c.id)===String(state.battleEnemy));
  document.getElementById('battleSelectedBoss').textContent=selectedBoss?'☠️ БОСС: '+selectedBoss.name+' · ❤️ '+creatureMaxHp(selectedBoss)+' · ⚔️ '+selectedBoss.atk:'Сначала выбери босса в разделе «Босы»';
 
  document.getElementById('battleTeamCards').innerHTML=
  state.battleTeam.map(id=>{
-  let c=creatures.find(x=>x.id===id);
+  let c=safeCreatures.find(x=>String(x.id)===String(id));
   if(!c)return '';
   return `<div class="card">
    <div class="name">${c.name}</div>
@@ -2070,17 +2071,17 @@ function renderBattleTeam(){
  }).join('')||'<div class="notice">Команда пока пуста.</div>';
 
  document.getElementById('battleAvailableCards').innerHTML=
- creatures.filter(c=>(state.owned[c.id]||0)>0&&!state.battleTeam.includes(c.id))
+ safeCreatures.filter(c=>(state.owned[c.id]||0)>0&&!state.battleTeam.includes(c.id))
  .map(c=>`<div class="card">
   <div class="name">${c.name}</div>
   <div>❤️ ${creatureMaxHp(c)} · ⚔️ ${c.atk}</div>
   <button onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>ДОБАВИТЬ</button>
  </div>`).join('')||'<div class="notice">Нет доступных существ.</div>';
-  document.getElementById('battleEnemyList').innerHTML=
- creatures.filter(isBossCreature).map(c=>`
+ document.getElementById('battleEnemyList').innerHTML=
+ safeCreatures.filter(isBossCreature).map(c=>`
   <div class="card ${state.battleEnemy===c.id?'boss':''}">
    <div class="art" style="--biome1:${c.b1};--biome2:${c.b2};--rarity:${c.color}">
-    <div class="creature">${c.emoji}</div>
+    <div class="creature">${c.emoji||'☠️'}</div>
    </div>
    <div class="info">
     <div class="name">${c.name}</div>
@@ -2091,12 +2092,11 @@ function renderBattleTeam(){
    </div>
   </div>`).join('');
 
- let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ let enemy=safeCreatures.find(c=>String(c.id)===String(state.battleEnemy));
  document.getElementById('battleEnemyInfo').textContent=
- enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+(creatureMaxHp(enemy))+' · ⚔️ '+enemy.atk:
+ enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+creatureMaxHp(enemy)+' · ⚔️ '+enemy.atk:
  'Оберіть супротивника для битви.';
 }
-  
 function startBattle(){
  if(state.battleTeam.length===0){
   alert('Оберіть хоча б одне істоту!');
