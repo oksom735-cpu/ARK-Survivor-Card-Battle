@@ -835,6 +835,7 @@ body.battle-screen::before{
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
   <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
+  <button id="startBattleButton" type="button" onclick="window.startBattle()" style="display:block;position:relative;z-index:99999;pointer-events:auto;touch-action:manipulation;width:100%;min-height:58px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ ПОЧАТИ БІЙ</button>
   <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
   <div class="muted">Выбери до 5 существ из своей коллекции.</div>
   <div id="battleTeamCount">Выбрано: 0/5</div>
@@ -842,7 +843,7 @@ body.battle-screen::before{
   <h3>ТВОИ ДОСТУПНЫЕ СУЩЕСТВА</h3>
   <div id="battleAvailableCards" class="cards"></div>
   <div id="battleEnemyList" class="hidden"></div><div id="battleEnemyInfo" class="hidden"></div>
-<button id="startBattleButton" type="button" onclick="startBattle()" style="display:block;position:relative;z-index:20;pointer-events:auto;touch-action:manipulation;width:100%;min-height:54px;margin:18px 0 24px;box-shadow:0 0 18px #ff8c00">⚔️ ПОЧАТИ БІЙ</button>
+
 <div id="battleArena" class="battle-arena hidden">
   <h2>⚔️ БОЙОВА АРЕНА</h2>
   <div id="battleEnemyField" class="battle-enemy-field"></div>
@@ -2196,6 +2197,7 @@ function startBattle(){
  document.getElementById('battleLog').textContent='⚔️ Автобой начался! Существа атакуют по очереди.';
  setTimeout(runBattleAutoTurn,800);
 }
+window.startBattle=startBattle;
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
