@@ -834,7 +834,7 @@ body.battle-screen::before{
 </section>
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
-   <button id="startBattleButton" type="button" style="display:block;position:relative;z-index:999999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
+   <button id="startBattleButton" type="button" onclick="startBattle()" style="display:block;position:relative;z-index:10;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
   <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
   
   <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
@@ -2170,61 +2170,41 @@ function runBattleAutoTurn(){
 }
 
 function startBattle(){
- if(state.battleTeam.length===0){
-  alert('Оберіть хоча б одне істоту!');
-  return;
+ try{
+  const team=Array.isArray(state.battleTeam)?state.battleTeam:[];
+  if(team.length===0){
+   alert('Сначала добавь хотя бы одно своё существо в команду!');
+   return;
+  }
+  const enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy)&&isBossCreature(c));
+  if(!enemy){
+   alert('Сначала выбери босса!');
+   return;
+  }
+  const fighters=team.map(id=>creatures.find(c=>c&&String(c.id)===String(id))).filter(c=>c&&(state.owned[c.id]||0)>0).slice(0,5);
+  if(fighters.length===0){
+   alert('В команде нет доступных существ. Добавь карты из своей коллекции.');
+   return;
+  }
+  state.battleTeam=fighters.map(c=>c.id);
+  state.battlePlayerHp={};
+  fighters.forEach(c=>{state.battlePlayerHp[c.id]=creatureMaxHp(c);});
+  state.battleEnemyHp=creatureMaxHp(enemy);
+  state.battleTurn='auto';
+  state.battleDefending=false;
+  state.battleStarted=true;
+  state.battleAutoIndex=0;
+  document.getElementById('battleArena').classList.remove('hidden');
+  renderBattleFields();
+  document.getElementById('battleLog').textContent='⚔️ Автобой начался! Существа атакуют по очереди.';
+  try{save();}catch(saveError){console.error('Battle save error:',saveError);}
+  setTimeout(runBattleAutoTurn,800);
+ }catch(error){
+  console.error('Start battle error:',error);
+  alert('Не удалось начать бой: '+(error&&error.message?error.message:'неизвестная ошибка'));
  }
- let enemy=creatures.find(c=>c.id===state.battleEnemy);
- if(!enemy){
-  alert('Оберіть боса!');
-  return;
- }
-
- state.battlePlayerHp={};
- state.battleTeam.forEach(id=>{
-  let c=creatures.find(x=>x.id===id);
-  if(c)state.battlePlayerHp[id]=creatureMaxHp(c);
- });
- state.battleEnemyHp=creatureMaxHp(enemy);
- state.battleTurn='player';
- state.battleDefending=false;
- state.battleStarted=true;
- state.battleAutoIndex=0;
- save();
- renderBattleTeam();
- document.getElementById('battleLog').textContent='⚔️ Битва почалась! Ваш хід.';
- renderBattleFields();
- document.getElementById('battleArena').classList.remove('hidden');
- document.getElementById('battleLog').textContent='⚔️ Автобой начался! Существа атакуют по очереди.';
- setTimeout(runBattleAutoTurn,800);
 }
 window.startBattle=startBattle;
-(function(){
- const bindStartBattleButton=function(){
-  const button=document.getElementById('startBattleButton');
-  if(!button||button.dataset.boundStartBattle==='1')return;
-  button.dataset.boundStartBattle='1';
-  let lastStart=0;
-  const startFromTouch=function(event){
-   const rect=button.getBoundingClientRect();
-   const x=event.clientX,y=event.clientY;
-   const inside=x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom;
-   if(event.target===button||button.contains(event.target)||inside){
-    event.preventDefault();
-    event.stopPropagation();
-    const now=Date.now();
-    if(now-lastStart<700)return;
-    lastStart=now;
-    if(typeof window.startBattle==='function')window.startBattle();
-    else alert('Ошибка: функция запуска боя не загрузилась.');
-   }
-  };
-  document.addEventListener('pointerup',startFromTouch,true);
-  document.addEventListener('click',startFromTouch,true);
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindStartBattleButton);
- else bindStartBattleButton();
-})();
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
