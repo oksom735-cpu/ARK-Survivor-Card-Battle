@@ -692,6 +692,12 @@ body.battle-screen::before{
  .card.boss .card-flip-inner{min-height:420px}
  .card.boss .antique-card-frame{min-height:402px}
 }
+
+/* Убираем мерцание карточек на Android: тяжёлый бесконечный блик */
+.card.legendary::after,.card.mythic::after,.card.boss::after,.bosses-screen #bossCards .card.boss::after{animation:none!important;opacity:0!important}
+.card-flip-inner{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.card-face{-webkit-transform:translateZ(0);transform:translateZ(0)}
+.card-back{-webkit-transform:rotateY(180deg) translateZ(0);transform:rotateY(180deg) translateZ(0)}
 </style>
 </head>
 <body>
