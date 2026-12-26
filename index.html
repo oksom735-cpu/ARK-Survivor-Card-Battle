@@ -778,7 +778,7 @@ body.battle-screen::before{
 </div>
 </section>
 <section id="bosses" class="hidden">
-<button id="bossHistoryButton" type="button" data-boss-history="1" style="width:100%;margin:10px 0;position:relative;z-index:5">🏆 ИСТОРИЯ ПОБЕД</button>  
+<button id="bossHistoryButton" type="button" onclick="toggleBossHistory();return false;" style="width:100%;margin:10px 0;position:relative;z-index:50;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
@@ -1867,7 +1867,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     <div class="antique-card-power">⚔ ${c.atk}　 ♥ ${hp}</div>
     <div class="antique-card-corners">✦　　　　　　　　　✦</div>
    </div>
-   <div class="card-tap-hint">НАТИСНИ, ЩОБ ПЕРЕВЕРНУТИ</div>
+   
   </div>
   <div class="card-face card-back">
    <div class="antique-card-frame antique-back-frame">
@@ -1883,11 +1883,11 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
     <div class="antique-back-note">ARK · SURVIVOR CARD BATTLE</div>
    </div>
-   <div class="card-tap-hint">НАТИСНИ, ЩОБ ПОВЕРНУТИ</div>
+   
   </div>
  </div>
  </article>
- ${isBoss?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}">⚔️ ВЫБРАТЬ БОССА</button>`:''}
+ ${isBoss?`<button type="button" class="boss-arena-select" onclick="selectBossForArena(&quot;${c.id}&quot;);return false;" style="pointer-events:auto;touch-action:manipulation">⚔️ ВЫБРАТЬ БОССА</button>`:''}
  </div>`;
 }
 function handleCardTap(card){
@@ -2000,12 +2000,6 @@ function showMainMenu(){
 function bossRewardAmount(boss){
  return ['primordial_destroyer','darkness_emperor'].includes(boss.id)?1000:boss.level>=660?500:boss.level>=630?250:100;
 }
-document.addEventListener('click',function(e){
- let historyButton=e.target.closest('#bossHistoryButton');
- if(historyButton){e.preventDefault();e.stopPropagation();toggleBossHistory();return;}
- let selectButton=e.target.closest('[data-select-boss]');
- if(selectButton){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();selectBossForArena(selectButton.getAttribute('data-select-boss'));}
-},true);
 function toggleBossHistory(){
  let box=document.getElementById('bossHistory');
  let cards=document.getElementById('bossCards');
@@ -2225,14 +2219,21 @@ function finishBossBattle(enemy){
  save();
 }
 function selectBossForArena(id){
- let enemy=creatures.find(c=>c.id===id&&isBossCreature(c));
- if(!enemy)return;
- state.battleEnemy=id;
+ let enemy=creatures.find(c=>String(c.id)===String(id)&&isBossCreature(c));
+ if(!enemy){alert('Не удалось найти этого босса.');return;}
+ state.battleEnemy=enemy.id;
  state.battleStarted=false;
- save();
- document.getElementById("battleArena").classList.add("hidden");
- showTab("battleTeam");
+ localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
+ localStorage.setItem('arkCardSave',JSON.stringify(state));
+ showTab('battleTeam');
+ let arena=document.getElementById('battleArena');
+ if(arena)arena.classList.add('hidden');
+ renderBattleTeam();
+ window.scrollTo(0,0);
 }
+window.selectBossForArena=selectBossForArena;
+window.toggleBossHistory=toggleBossHistory;
+window.closeBossHistory=closeBossHistory;
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
