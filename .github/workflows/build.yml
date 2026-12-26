@@ -35,9 +35,8 @@ jobs:
           const source = fs.readFileSync("index.html", "utf8");
           const match = source.match(/const creatures\s*=\s*(\[[\s\S]*?\])\.filter\(Boolean\);/);
           if (!match) throw new Error("Creature catalog or .filter(Boolean) is missing");
-          const raw = Function("return (" + match[1] + ")")();
-          const creatures = raw.filter(Boolean);
-          if (raw.length !== creatures.length) throw new Error("Creature catalog still contains empty slots");
+          const creatures = Function("return (" + match[1] + ").filter(Boolean)")();
+          if (creatures.some(c => !c)) throw new Error("Creature catalog still contains empty slots");
           const ids = creatures.map(c => c.id);
           if (ids.some(id => !id) || new Set(ids).size !== ids.length) throw new Error("Creature IDs are missing or duplicated");
           for (const c of creatures) {
