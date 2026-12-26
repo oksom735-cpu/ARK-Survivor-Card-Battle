@@ -834,7 +834,7 @@ body.battle-screen::before{
 </section>
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
-  <button id="startBattleButton" type="button" onclick="if(typeof window.startBattle==='function'){window.startBattle()}else{alert('Функция запуска боя не загрузилась. Перезагрузи игру.')}" style="display:block;position:relative;z-index:999999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
+   <button id="startBattleButton" type="button" style="display:block;position:relative;z-index:999999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
   <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
   
   <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
@@ -2199,6 +2199,25 @@ function startBattle(){
  setTimeout(runBattleAutoTurn,800);
 }
 window.startBattle=startBattle;
+(function(){
+ const bindStartBattleButton=function(){
+  const button=document.getElementById('startBattleButton');
+  if(!button||button.dataset.boundStartBattle==='1')return;
+  button.dataset.boundStartBattle='1';
+  document.addEventListener('click',function(event){
+   const rect=button.getBoundingClientRect();
+   const x=event.clientX,y=event.clientY;
+   const inside=x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom;
+   if(event.target===button||button.contains(event.target)||inside){
+    event.preventDefault();event.stopPropagation();
+    if(typeof window.startBattle==='function')window.startBattle();
+    else alert('Функция запуска боя не загрузилась. Перезагрузи игру.');
+   }
+  },true);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindStartBattleButton);
+ else bindStartBattleButton();
+})();
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
