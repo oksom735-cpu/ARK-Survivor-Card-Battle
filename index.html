@@ -678,6 +678,19 @@ body.battle-screen::before{
 
 
 .boss-arena-select{display:block;position:relative;z-index:6;flex-shrink:0;width:calc(100% - 12px);margin:5px 6px 7px;padding:10px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#6d1d18,#b33a25);color:#fff3d2;font-weight:900;font-size:11px;}
+
+/* Додатковий простір для повного відображення характеристик карток */
+.card-flip-inner{min-height:370px}
+.antique-card-frame{min-height:352px}
+.card.boss .card-flip-inner{min-height:455px}
+.card.boss .antique-card-frame{min-height:437px}
+.card.boss .antique-stat-row{padding:7px 5px;font-size:12px}
+@media(max-width:600px){
+ .card-flip-inner{min-height:370px}
+ .antique-card-frame{min-height:352px}
+ .card.boss .card-flip-inner{min-height:455px}
+ .card.boss .antique-card-frame{min-height:437px}
+}
 </style>
 </head>
 <body>
@@ -758,7 +771,7 @@ body.battle-screen::before{
 </div>
 </section>
 <section id="bosses" class="hidden">
-<button onclick="showBossHistory()" style="width:100%;margin:10px 0">🏆 ИСТОРИЯ ПОБЕД</button>  
+<button id="bossHistoryButton" type="button" onclick="toggleBossHistory();return false;" style="width:100%;margin:10px 0;position:relative;z-index:5">🏆 ИСТОРИЯ ПОБЕД</button>  
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
@@ -1978,6 +1991,13 @@ function showMainMenu(){
 }
 function bossRewardAmount(boss){
  return ['primordial_destroyer','darkness_emperor'].includes(boss.id)?1000:boss.level>=660?500:boss.level>=630?250:100;
+}
+function toggleBossHistory(){
+ let box=document.getElementById('bossHistory');
+ let cards=document.getElementById('bossCards');
+ if(!box||!cards)return;
+ if(!box.classList.contains('hidden')){closeBossHistory();return;}
+ showBossHistory();
 }
 function showBossHistory(){
  let box=document.getElementById('bossHistory');
