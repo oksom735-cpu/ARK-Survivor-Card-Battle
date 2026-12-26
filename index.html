@@ -669,6 +669,11 @@ body.battle-screen::before{
 
 .boss-arena-select{display:block;position:relative;z-index:6;flex-shrink:0;width:calc(100% - 12px);margin:5px 6px 7px;padding:10px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#6d1d18,#b33a25);color:#fff3d2;font-weight:900;font-size:11px;}
 
+.battle-pick-wrap{min-width:0;display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.battle-pick-wrap>.boss-card-wrap{width:100%;min-width:0}
+.battle-pick-wrap .card{width:100%}
+.battle-pick-button{width:100%;min-height:42px;padding:9px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#263f50,#142432);color:#fff0c9;font-weight:900;font-size:12px;touch-action:manipulation}
+.battle-pick-button:disabled{opacity:.45}
 /* Додатковий простір для повного відображення характеристик карток */
 .card-flip-inner{min-height:350px}
 .antique-card-frame{min-height:332px}
@@ -1900,7 +1905,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  </div>`;
 }
 function handleCardTap(card){
-  if(card.dataset.isBoss==='true'||card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops')){
+  if(card.dataset.isBoss==='true'||card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops,#battleTeamCards,#battleAvailableCards')){
    card.classList.toggle('flipped');
    if(navigator.vibrate)navigator.vibrate(25);
    return;
@@ -2063,19 +2068,15 @@ function renderBattleTeam(){
  state.battleTeam.map(id=>{
   let c=safeCreatures.find(x=>String(x.id)===String(id));
   if(!c)return '';
-  return `<div class="card">
-   <div class="name">${c.name}</div>
-   <div>❤️ ${creatureMaxHp(c)} · ⚔️ ${c.atk}</div>
-   <button onclick="toggleBattleTeam('${c.id}')">УБРАТЬ</button>
+  return `<div class="battle-pick-wrap">${card(c,state.owned[c.id]||0)}
+   <button class="battle-pick-button" type="button" onclick="toggleBattleTeam('${c.id}')">➖ УБРАТЬ ИЗ КОМАНДЫ</button>
   </div>`;
  }).join('')||'<div class="notice">Команда пока пуста.</div>';
 
  document.getElementById('battleAvailableCards').innerHTML=
  safeCreatures.filter(c=>(state.owned[c.id]||0)>0&&!state.battleTeam.includes(c.id))
- .map(c=>`<div class="card">
-  <div class="name">${c.name}</div>
-  <div>❤️ ${creatureMaxHp(c)} · ⚔️ ${c.atk}</div>
-  <button onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>ДОБАВИТЬ</button>
+ .map(c=>`<div class="battle-pick-wrap">${card(c,state.owned[c.id]||0)}
+  <button class="battle-pick-button" type="button" onclick="toggleBattleTeam('${c.id}')" ${state.battleTeam.length>=5?'disabled':''}>➕ ДОБАВИТЬ В КОМАНДУ</button>
  </div>`).join('')||'<div class="notice">Нет доступных существ.</div>';
  document.getElementById('battleEnemyList').innerHTML=
  safeCreatures.filter(isBossCreature).map(c=>`
