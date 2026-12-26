@@ -685,7 +685,7 @@ body.battle-screen::before{
 .card.boss .card-flip-inner{min-height:420px}
 .card.boss .antique-card-frame{min-height:402px}
 .card.boss .antique-stat-row{padding:5px 4px;font-size:11px}
-.boss-arena-select{padding:8px 5px;margin:3px 5px 5px;font-size:10px}
+.boss-card-wrap{display:flex;flex-direction:column;min-width:0;gap:4px}.boss-card-wrap>.card{width:100%}.boss-arena-select{padding:8px 5px;margin:0 0 5px;font-size:10px;width:100%;min-height:38px;position:relative;z-index:20;touch-action:manipulation}
 @media(max-width:600px){
  .card-flip-inner{min-height:350px}
  .antique-card-frame{min-height:332px}
@@ -1850,7 +1850,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  let isBoss=isBossCreature(c),hp=creatureMaxHp(c);
  let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
- return `<article class="card ${rarityClass} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="handleCardTap(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
+ return `<div class="boss-card-wrap">${open}
  <div class="card-flip-inner">
   <div class="card-face card-front">
    <div class="antique-card-frame">
@@ -1868,7 +1868,6 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     <div class="antique-card-heading">ARK · ХАРАКТЕРИСТИКИ</div>
     <div class="antique-back-title">${c.name}</div>
     <div class="antique-back-rarity">${c.rarity}</div>
-    ${isBoss?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}">⚔️ ВЫБРАТЬ БОССА</button>`:''}
     <div class="antique-stat-row"><span>Рівень</span><strong>${c.level}</strong></div>
     <div class="antique-stat-row"><span>Атака</span><strong>⚔ ${c.atk}</strong></div>
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
@@ -1881,7 +1880,9 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
    <div class="card-tap-hint">НАТИСНИ, ЩОБ ПОВЕРНУТИ</div>
   </div>
  </div>
- </article>`;
+ </article>
+ ${isBoss?`<button type="button" class="boss-arena-select" onclick="selectBossForArena('${c.id}')">⚔️ ВЫБРАТЬ БОССА</button>`:''}
+ </div>`;
 }
 function handleCardTap(card){
   if(card.dataset.isBoss==='true'||card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops')){
