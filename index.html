@@ -835,6 +835,7 @@ body.battle-screen::before{
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
    <button id="startBattleButton" type="button" onclick="startBattle()" style="display:block;position:relative;z-index:999999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
+  <div id="battleStartStatus" class="notice" style="margin:0 0 12px;text-align:center">Проверка нажатия: ожидание.</div>
   <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
   
   <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
@@ -2170,6 +2171,8 @@ function runBattleAutoTurn(){
 }
 
 function startBattle(){
+ const status=document.getElementById('battleStartStatus');
+ if(status)status.textContent='ФУНКЦИЯ ЗАПУЩЕНА: проверяю команду и босса…';
  try{
   const team=Array.isArray(state.battleTeam)?state.battleTeam:[];
   if(team.length===0){
@@ -2201,16 +2204,23 @@ function startBattle(){
   setTimeout(runBattleAutoTurn,800);
  }catch(error){
   console.error('Start battle error:',error);
+  if(status)status.textContent='ОШИБКА ЗАПУСКА: '+(error&&error.message?error.message:'неизвестная ошибка');
   alert('Не удалось начать бой: '+(error&&error.message?error.message:'неизвестная ошибка'));
  }
 }
 window.startBattle=startBattle;
 // Надёжный обработчик для Android WebView: перехватываем нажатие на уровне документа.
+document.addEventListener('pointerdown',function(event){
+ const button=event.target&&event.target.closest?event.target.closest('#startBattleButton'):null;
+ if(button){const status=document.getElementById('battleStartStatus');if(status)status.textContent='КАСАНИЕ ПОЛУЧЕНО: кнопка реагирует на экран.';}
+},true);
 document.addEventListener('click',function(event){
  const button=event.target&&event.target.closest?event.target.closest('#startBattleButton'):null;
  if(!button)return;
  event.preventDefault();
  event.stopPropagation();
+ const status=document.getElementById('battleStartStatus');
+ if(status)status.textContent='НАЖАТИЕ ПОЛУЧЕНО: вызываю запуск боя…';
  startBattle();
 },true);
 function playerAttack(){
