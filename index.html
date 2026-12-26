@@ -677,7 +677,7 @@ body.battle-screen::before{
 }
 
 
-.boss-arena-select{display:block;width:calc(100% - 12px);margin:8px 6px 4px;padding:10px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#6d1d18,#b33a25);color:#fff3d2;font-weight:900;font-size:11px;}
+.boss-arena-select{display:block;position:relative;z-index:6;flex-shrink:0;width:calc(100% - 12px);margin:5px 6px 7px;padding:10px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#6d1d18,#b33a25);color:#fff3d2;font-weight:900;font-size:11px;}
 </style>
 </head>
 <body>
@@ -1854,6 +1854,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     <div class="antique-card-heading">ARK · ХАРАКТЕРИСТИКИ</div>
     <div class="antique-back-title">${c.name}</div>
     <div class="antique-back-rarity">${c.rarity}</div>
+    ${isBoss?`<button class="boss-arena-select" onclick="event.stopPropagation();selectBossForArena('${c.id}')">⚔️ ВЫБРАТЬ БОССА</button>`:''}
     <div class="antique-stat-row"><span>Рівень</span><strong>${c.level}</strong></div>
     <div class="antique-stat-row"><span>Атака</span><strong>⚔ ${c.atk}</strong></div>
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
@@ -1862,7 +1863,6 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} 🟠</strong></div>`:''}
     ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
     <div class="antique-back-note">ARK · SURVIVOR CARD BATTLE</div>
-    ${isBoss?'<button class="boss-arena-select" onclick="event.stopPropagation();selectBossForArena(this.closest(&quot;.card&quot;).dataset.creatureId)">⚔️ ВЫБРАТЬ БОССА</button>':''}
    </div>
    <div class="card-tap-hint">НАТИСНИ, ЩОБ ПОВЕРНУТИ</div>
   </div>
