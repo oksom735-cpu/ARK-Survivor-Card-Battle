@@ -2254,7 +2254,7 @@ function selectBossForArena(id){
   renderBattleTeam();
   try{localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));localStorage.setItem('arkCardSave',JSON.stringify(state));}catch(saveError){console.error('Save boss selection:',saveError);}
   window.scrollTo(0,0);
- }catch(error){console.error('Boss selection error:',error);alert('Не удалось открыть подготовку к битве. Перезапусти раздел «Боссы» и попробуй ещё раз.');}
+ }catch(error){console.error('Boss selection error:',error);alert('Ошибка подготовки к битве: '+(error&&error.message?error.message:String(error)));}
 }
 window.selectBossForArena=selectBossForArena;
 window.toggleBossHistory=toggleBossHistory;
