@@ -787,7 +787,7 @@ body.battle-screen::before{
 </div>
 </section>
 <section id="bosses" class="hidden">
-<button id="bossHistoryButton" type="button" data-boss-history style="width:100%;margin:10px 0;position:relative;z-index:50;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
+<button id="bossHistoryButton" type="button" data-boss-history onclick="openBossHistoryFromButton()" onpointerup="openBossHistoryFromButton()" style="display:block;width:100%;min-height:52px;margin:10px 0;position:relative;z-index:99999;isolation:isolate;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
@@ -2016,6 +2016,21 @@ function toggleBossHistory(){
  if(!box.classList.contains('hidden')){closeBossHistory();return;}
  showBossHistory();
 }
+function openBossHistoryFromButton(){
+ try{
+  showBossHistory();
+ }catch(error){
+  const box=document.getElementById('bossHistory');
+  if(box){
+   box.innerHTML='<div class="notice">Не удалось загрузить историю побед. Проверь сохранение игры и попробуй ещё раз.</div>';
+   box.classList.remove('hidden');
+   const cards=document.getElementById('bossCards');
+   if(cards)cards.classList.add('hidden');
+  }
+  console.error('Boss history error:',error);
+ }
+}
+window.openBossHistoryFromButton=openBossHistoryFromButton;
 function showBossHistory(){
  let box=document.getElementById('bossHistory');
  let defeatedIds=[...new Set(state.defeatedBosses||[])];
@@ -2243,17 +2258,7 @@ function selectBossForArena(id){
 window.selectBossForArena=selectBossForArena;
 window.toggleBossHistory=toggleBossHistory;
 window.closeBossHistory=closeBossHistory;
-/* Надёжная обработка касаний на Android WebView */
-const bossHistoryControl=document.getElementById('bossHistoryButton');
-if(bossHistoryControl){
- let lastHistoryTap=0;
- const historyAction=function(event){
-  const now=Date.now();if(now-lastHistoryTap<500)return;lastHistoryTap=now;
-  event.preventDefault();event.stopImmediatePropagation();toggleBossHistory();
- };
- bossHistoryControl.addEventListener('click',historyAction);
- bossHistoryControl.addEventListener('touchend',historyAction,{passive:false});
-}
+
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
