@@ -2243,17 +2243,18 @@ function finishBossBattle(enemy){
  save();
 }
 function selectBossForArena(id){
- let enemy=creatures.find(c=>String(c.id)===String(id)&&isBossCreature(c));
- if(!enemy){alert('Не удалось найти этого босса.');return;}
- state.battleEnemy=enemy.id;
- state.battleStarted=false;
- localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));
- localStorage.setItem('arkCardSave',JSON.stringify(state));
- showTab('battleTeam');
- let arena=document.getElementById('battleArena');
- if(arena)arena.classList.add('hidden');
- renderBattleTeam();
- window.scrollTo(0,0);
+ try{
+  let enemy=creatures.find(c=>String(c.id)===String(id)&&isBossCreature(c));
+  if(!enemy){alert('Не удалось найти этого босса.');return;}
+  state.battleEnemy=enemy.id;
+  state.battleStarted=false;
+  showTab('battleTeam');
+  let arena=document.getElementById('battleArena');
+  if(arena)arena.classList.add('hidden');
+  renderBattleTeam();
+  try{localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));localStorage.setItem('arkCardSave',JSON.stringify(state));}catch(saveError){console.error('Save boss selection:',saveError);}
+  window.scrollTo(0,0);
+ }catch(error){console.error('Boss selection error:',error);alert('Не удалось открыть подготовку к битве. Перезапусти раздел «Боссы» и попробуй ещё раз.');}
 }
 window.selectBossForArena=selectBossForArena;
 window.toggleBossHistory=toggleBossHistory;
@@ -2307,15 +2308,15 @@ if(t==='bosses'){
 document.getElementById('bossCards').classList.remove('hidden');
      let bosses=creatures.filter(isBossCreature);
   document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
-  document.querySelectorAll('#bossCards [data-select-boss]').forEach(button=>{
-   let lastTap=0;
-   const choose=function(event){
-    const now=Date.now();if(now-lastTap<500)return;lastTap=now;
-    event.preventDefault();event.stopPropagation();selectBossForArena(button.getAttribute('data-select-boss'));
+  const bossCards=document.getElementById('bossCards');
+  if(bossCards){
+   bossCards.onclick=function(event){
+    const button=event.target.closest('[data-select-boss]');
+    if(!button)return;
+    event.preventDefault();event.stopPropagation();
+    selectBossForArena(button.getAttribute('data-select-boss'));
    };
-   button.addEventListener('click',choose);
-   button.addEventListener('touchend',choose,{passive:false});
-  });
+  }
 }
 }
 
