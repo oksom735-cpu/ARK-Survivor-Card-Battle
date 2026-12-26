@@ -690,8 +690,16 @@ body.battle-screen::before{
 @media(max-width:600px){
  .card-flip-inner{min-height:350px}
  .antique-card-frame{min-height:332px}
- .card.boss .card-flip-inner{min-height:420px}
- .card.boss .antique-card-frame{min-height:402px}
+ .card.boss .card-flip-inner{min-height:285px}
+ .card.boss .antique-card-frame{min-height:267px}
+ .bosses-screen #bossCards .card-flip-inner{min-height:285px}
+ .bosses-screen #bossCards .antique-card-frame{min-height:267px}
+ .bosses-screen #bossCards .antique-card-art{height:92px}
+ .bosses-screen #bossCards .antique-card-creature{font-size:52px}
+ .bosses-screen #bossCards .antique-card-name{font-size:14px}
+ .bosses-screen #bossCards .antique-card-type{font-size:8px}
+ .bosses-screen #bossCards .antique-card-power{font-size:10px;margin-top:2px;padding:2px 1px}
+ .bosses-screen #bossCards .antique-stat-row{padding:2px;font-size:8px}
 }
 
 /* Убираем мерцание карточек на Android: тяжёлый бесконечный блик */
@@ -2235,12 +2243,17 @@ function selectBossForArena(id){
 window.selectBossForArena=selectBossForArena;
 window.toggleBossHistory=toggleBossHistory;
 window.closeBossHistory=closeBossHistory;
-document.addEventListener('click',function(event){
- let historyButton=event.target.closest('[data-boss-history]');
- if(historyButton){event.preventDefault();event.stopPropagation();toggleBossHistory();return;}
- let bossButton=event.target.closest('[data-select-boss]');
- if(bossButton){event.preventDefault();event.stopPropagation();selectBossForArena(bossButton.getAttribute('data-select-boss'));}
-},true);
+/* Надёжная обработка касаний на Android WebView */
+const bossHistoryControl=document.getElementById('bossHistoryButton');
+if(bossHistoryControl){
+ let lastHistoryTap=0;
+ const historyAction=function(event){
+  const now=Date.now();if(now-lastHistoryTap<500)return;lastHistoryTap=now;
+  event.preventDefault();event.stopImmediatePropagation();toggleBossHistory();
+ };
+ bossHistoryControl.addEventListener('click',historyAction);
+ bossHistoryControl.addEventListener('touchend',historyAction,{passive:false});
+}
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
@@ -2289,6 +2302,15 @@ if(t==='bosses'){
 document.getElementById('bossCards').classList.remove('hidden');
      let bosses=creatures.filter(isBossCreature);
   document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
+  document.querySelectorAll('#bossCards [data-select-boss]').forEach(button=>{
+   let lastTap=0;
+   const choose=function(event){
+    const now=Date.now();if(now-lastTap<500)return;lastTap=now;
+    event.preventDefault();event.stopPropagation();selectBossForArena(button.getAttribute('data-select-boss'));
+   };
+   button.addEventListener('click',choose);
+   button.addEventListener('touchend',choose,{passive:false});
+  });
 }
 }
 
