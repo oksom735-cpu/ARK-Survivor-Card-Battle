@@ -2042,7 +2042,13 @@ function showBossHistory(){
   let reward=bossRewardAmount(boss);
   return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} 🟠</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><button onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;margin:10px 0 14px;padding:12px;background:#263b50;color:#fff;border:1px solid #6b91b5;border-radius:10px;font-weight:bold">↩️ НАЗАД ДО БОСІВ</button><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>ЯНТАРЯ ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}<button onclick="closeBossHistory();showTab('bosses')" style="width:100%;margin:12px 0">↩️ ВЕРНУТЬСЯ В РАЗДЕЛ БОССЫ</button></div>`;
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>ЯНТАРЯ ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}<button onclick="closeBossHistory();showTab('bosses')" style="width:100%;margin:12px 0">↩️ ВЕРНУТЬСЯ В РАЗДЕЛ БОССЫ</button></div>`;
+ const backButton=document.createElement('button');
+ backButton.type='button';
+ backButton.textContent='↩️ НАЗАД ДО БОСІВ';
+ backButton.setAttribute('style','display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;min-height:56px!important;margin:12px 0!important;padding:14px!important;background:#263b50!important;color:#fff!important;border:2px solid #ffd66b!important;border-radius:10px!important;font-size:16px!important;font-weight:bold!important;z-index:10000!important;');
+ backButton.onclick=function(){closeBossHistory();showTab('bosses');};
+ box.prepend(backButton);
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
