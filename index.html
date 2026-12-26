@@ -842,7 +842,7 @@ body.battle-screen::before{
   <h3>ТВОИ ДОСТУПНЫЕ СУЩЕСТВА</h3>
   <div id="battleAvailableCards" class="cards"></div>
   <div id="battleEnemyList" class="hidden"></div><div id="battleEnemyInfo" class="hidden"></div>
-<button onclick="startBattle()" style="position:fixed;bottom:15px;left:10px;width:calc(100% - 20px);z-index:1000;margin:0;box-shadow:0 0 18px #ff8c00">⚔️ ПОЧАТИ БІЙ</button>
+<button id="startBattleButton" type="button" onclick="startBattle()" style="display:block;position:relative;z-index:20;pointer-events:auto;touch-action:manipulation;width:100%;min-height:54px;margin:18px 0 24px;box-shadow:0 0 18px #ff8c00">⚔️ ПОЧАТИ БІЙ</button>
 <div id="battleArena" class="battle-arena hidden">
   <h2>⚔️ БОЙОВА АРЕНА</h2>
   <div id="battleEnemyField" class="battle-enemy-field"></div>
