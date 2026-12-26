@@ -17,12 +17,12 @@ jobs:
           from pathlib import Path
 
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", html, flags=re.I)
+          scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", html, flags=re.I)
           if len(scripts) != 1:
               raise SystemExit(f"Expected one game script, found {len(scripts)}")
           Path("/tmp/ark-game.js").write_text(scripts[0], encoding="utf-8")
 
-          assets = set(re.findall(r"url\\(['\\"]?([^'\\")]+)['\\"]?\\)", html))
+          assets = set(re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", html))
           for asset in assets:
               if asset.startswith(("http:", "https:", "data:", "#")):
                   continue
@@ -33,7 +33,7 @@ jobs:
           node <<'JS'
           const fs = require("fs");
           const source = fs.readFileSync("index.html", "utf8");
-          const match = source.match(/const creatures\\s*=\\s*(\\[[\\s\\S]*?\\])\\.filter\\(Boolean\\);/);
+          const match = source.match(/const creatures\s*=\s*(\[[\s\S]*?\])\.filter\(Boolean\);/);
           if (!match) throw new Error("Creature catalog or .filter(Boolean) is missing");
           const raw = Function("return (" + match[1] + ")")();
           const creatures = raw.filter(Boolean);
