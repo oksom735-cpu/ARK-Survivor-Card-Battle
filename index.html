@@ -2243,7 +2243,7 @@ function playerDefend(){
 function enemyAttack(){
  if(!state.battleStarted)return;
 
- let enemy=creatures.find(c=>c.id===state.battleEnemy);
+ let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
  if(!enemy)return;
 
  let targetId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
@@ -2258,7 +2258,7 @@ function enemyAttack(){
  let damage=state.battleDefending?Math.ceil(enemy.atk/2):enemy.atk;
  state.battlePlayerHp[targetId]=Math.max(0,state.battlePlayerHp[targetId]-damage);
 
- let fighter=creatures.find(c=>c.id===targetId);
+ let fighter=creatures.find(c=>c&&String(c.id)===String(targetId));
  document.getElementById('battleLog').textContent=
  '☠️ '+enemy.name+' атакует '+fighter.name+' и наносит '+damage+' урона!';
 
@@ -2282,7 +2282,7 @@ function useAbility(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
   let fighterId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
- let fighter=creatures.find(c=>c.id===fighterId);
+ let fighter=creatures.find(c=>c&&String(c.id)===String(fighterId));
  let enemy=creatures.find(c=>c.id===state.battleEnemy);
  if(!fighter||!enemy)return;
 
@@ -2306,7 +2306,8 @@ function useAbility(){
 function finishBossBattle(enemy){
  state.battleStarted=false;
  let reward=['primordial_destroyer','darkness_emperor'].includes(enemy.id)?1000:enemy.level>=660?500:enemy.level>=630?250:100;
- if(!state.defeatedBosses.includes(enemy.id)){
+ if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
+  if(!state.defeatedBosses.includes(enemy.id)){
   state.defeatedBosses.push(enemy.id);
   state.amber+=reward;
   document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Получено '+reward+' янтаря 🟠';
@@ -2334,7 +2335,7 @@ window.toggleBossHistory=toggleBossHistory;
 window.closeBossHistory=closeBossHistory;
 
 function selectBattleEnemy(id){
- let enemy=creatures.find(c=>c.id===id);
+ let enemy=creatures.find(c=>c&&String(c.id)===String(id));
  if(!enemy)return;
 
  state.battleEnemy=id;
