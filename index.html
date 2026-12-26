@@ -677,6 +677,7 @@ body.battle-screen::before{
 }
 
 
+.boss-arena-select{display:block;width:calc(100% - 12px);margin:8px 6px 4px;padding:10px 6px;border:1px solid #d8a64b;border-radius:9px;background:linear-gradient(135deg,#6d1d18,#b33a25);color:#fff3d2;font-weight:900;font-size:11px;}
 </style>
 </head>
 <body>
@@ -763,15 +764,15 @@ body.battle-screen::before{
 <div class="cards" id="bossCards"></div>
 </section>
 <section id="battleTeam" class="hidden">
-  <h2>⚔️ МОЯ БОЕВАЯ КОМАНДА</h2>
+  <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
+  <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
+  <button onclick="showTab(\'bosses\')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
   <div class="muted">Выбери до 5 существ из своей коллекции.</div>
   <div id="battleTeamCount">Выбрано: 0/5</div>
   <div id="battleTeamCards" class="cards"></div>
   <h3>ТВОИ ДОСТУПНЫЕ СУЩЕСТВА</h3>
   <div id="battleAvailableCards" class="cards"></div>
-  <h3>☠️ ОБРАТИ СУПРОТИВНИКА</h3>
-<div id="battleEnemyList" class="cards"></div>
-<div id="battleEnemyInfo" class="notice">Оберіть супротивника для битви.</div>
+  <div id="battleEnemyList" class="hidden"></div><div id="battleEnemyInfo" class="hidden"></div>
 <button onclick="startBattle()" style="position:fixed;bottom:15px;left:10px;width:calc(100% - 20px);z-index:1000;margin:0;box-shadow:0 0 18px #ff8c00">⚔️ ПОЧАТИ БІЙ</button>
 <div id="battleArena" class="battle-arena hidden">
   <h2>⚔️ БОЙОВА АРЕНА</h2>
@@ -1861,6 +1862,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} 🟠</strong></div>`:''}
     ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
     <div class="antique-back-note">ARK · SURVIVOR CARD BATTLE</div>
+    ${isBoss?'<button class="boss-arena-select" onclick="event.stopPropagation();selectBossForArena(this.closest(\'.card\').dataset.creatureId)">⚔️ ВЫБРАТЬ БОССА</button>':''}
    </div>
    <div class="card-tap-hint">НАТИСНИ, ЩОБ ПОВЕРНУТИ</div>
   </div>
@@ -2001,6 +2003,8 @@ function renderBattleTeam(){
  state.battleTeam=selected.slice(0,5);
 
  document.getElementById('battleTeamCount').textContent='Выбрано: '+state.battleTeam.length+'/5';
+ let selectedBoss=creatures.find(c=>c.id===state.battleEnemy);
+ document.getElementById('battleSelectedBoss').textContent=selectedBoss?'☠️ БОСС: '+selectedBoss.name+' · ❤️ '+creatureMaxHp(selectedBoss)+' · ⚔️ '+selectedBoss.atk:'Сначала выбери босса в разделе «Босы»';
 
  document.getElementById('battleTeamCards').innerHTML=
  state.battleTeam.map(id=>{
@@ -2185,6 +2189,15 @@ function finishBossBattle(enemy){
   document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Награда за него уже получена.';
  }
  save();
+}
+function selectBossForArena(id){
+ let enemy=creatures.find(c=>c.id===id&&isBossCreature(c));
+ if(!enemy)return;
+ state.battleEnemy=id;
+ state.battleStarted=false;
+ save();
+ document.getElementById("battleArena").classList.add("hidden");
+ showTab("battleTeam");
 }
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
