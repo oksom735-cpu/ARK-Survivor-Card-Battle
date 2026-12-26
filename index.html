@@ -712,6 +712,30 @@ body.battle-screen::before{
 .card-flip-inner{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .card-face{-webkit-transform:translateZ(0);transform:translateZ(0)}
 .card-back{-webkit-transform:rotateY(180deg) translateZ(0);transform:rotateY(180deg) translateZ(0)}
+
+/* ARK battle arena visual layout */
+.battle-arena{position:relative;overflow:hidden;margin:18px 0 24px;padding:14px 10px 18px;border:2px solid #c99a45;border-radius:18px;background:linear-gradient(180deg,#071321ef,#10243aef);box-shadow:0 0 24px #c99a4555,inset 0 0 28px #0008}
+.battle-arena>h2{text-align:center;color:#ffe0a0;text-shadow:0 0 12px #d78a2d;margin:4px 0 14px;font-size:19px}
+.battle-enemy-field,.battle-player-field{min-height:0;margin:12px 0;padding:12px;border:1px solid #55718a;border-radius:14px;background:linear-gradient(145deg,#182d40ef,#071321f2);box-shadow:inset 0 0 18px #0008}
+.battle-enemy-field{border-color:#a84b3e;background:linear-gradient(145deg,#4b211fe8,#101a29f5)}
+.battle-field-label{font-size:11px;font-weight:900;letter-spacing:2px;color:#c5d9ec;margin-bottom:9px;text-align:center}
+.battle-enemy-hero{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center}
+.battle-fighter-art{height:112px;border:2px solid #c99a45;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#8b573e,#142536 72%);font-size:62px;filter:drop-shadow(0 5px 5px #000)}
+.battle-fighter-name{font-size:17px;font-weight:950;color:#fff0cf;line-height:1.15}
+.battle-fighter-stats{font-size:12px;color:#d5e4f3;margin-top:7px}
+.battle-hp-track{height:12px;margin-top:8px;border:1px solid #ffffff55;border-radius:20px;background:#080d14;overflow:hidden}
+.battle-hp-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#a82121,#f04b36,#ffc45a);box-shadow:0 0 10px #f04b3688;transition:width .25s}
+.battle-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.battle-fighter-card{min-width:0;padding:9px;border:1px solid #54718a;border-radius:12px;background:linear-gradient(145deg,#1a3449,#091522);box-shadow:0 4px 10px #0008}
+.battle-fighter-card.down{opacity:.48;filter:grayscale(1)}
+.battle-fighter-card .battle-fighter-art{height:76px;font-size:43px;border-color:#66839a}
+.battle-fighter-card .battle-fighter-name{font-size:13px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.battle-fighter-card .battle-fighter-stats{font-size:10px;margin-top:4px}
+.battle-log{min-height:58px;margin:12px 0;padding:12px;border:1px solid #c99a45;border-radius:11px;background:#050d18ed;color:#ffe9b9;font-size:13px;text-align:center}
+.battle-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.battle-actions button{min-width:0;padding:11px 4px;font-size:11px;border-color:#c99a45;background:linear-gradient(180deg,#31516a,#102236)}
+@media(max-width:380px){.battle-enemy-hero{grid-template-columns:82px minmax(0,1fr)}.battle-fighter-art{height:92px;font-size:52px}.battle-team-grid{gap:6px}.battle-fighter-card{padding:7px}}
+
 </style>
 </head>
 <body>
@@ -2098,6 +2122,18 @@ function renderBattleTeam(){
  enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+creatureMaxHp(enemy)+' · ⚔️ '+enemy.atk:
  'Оберіть супротивника для битви.';
 }
+function renderBattleFields(){
+ let enemy=creatures.find(c=>String(c.id)===String(state.battleEnemy));
+ const enemyMax=enemy?creatureMaxHp(enemy):1, enemyHp=Math.max(0,Number(state.battleEnemyHp)||0);
+ const enemyPct=Math.max(0,Math.min(100,enemyHp/enemyMax*100));
+ document.getElementById('battleEnemyField').innerHTML=enemy?
+  '<div class="battle-field-label">☠️ БОСС-СУПРОТИВНИК</div><div class="battle-enemy-hero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
+ document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОЯ КОМАНДА</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
+  let fighter=creatures.find(x=>x.id===id);if(!fighter)return '';
+  let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
+  return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
+ }).join('')+'</div>';
+}
 function startBattle(){
  if(state.battleTeam.length===0){
   alert('Оберіть хоча б одне істоту!');
@@ -2121,15 +2157,8 @@ function startBattle(){
  save();
  renderBattleTeam();
  document.getElementById('battleLog').textContent='⚔️ Битва почалась! Ваш хід.';
- document.getElementById('battleEnemyField').innerHTML=
- '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(creatureMaxHp(enemy))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
-
- document.getElementById('battlePlayerField').innerHTML=
- state.battleTeam.map(id=>{
-  let c=creatures.find(x=>x.id===id);
-  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(creatureMaxHp(c))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
- }).join('');
-document.getElementById('battleArena').classList.remove('hidden');
+ renderBattleFields();
+ document.getElementById('battleArena').classList.remove('hidden');
 }
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
@@ -2144,8 +2173,7 @@ function playerAttack(){
  let damage=fighter.atk;
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
- document.getElementById('battleEnemyField').innerHTML=
- '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(creatureMaxHp(enemy))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+ renderBattleFields();
 
  document.getElementById('battleLog').textContent=
  fighter.name+' наносит '+damage+' урона!';
@@ -2191,11 +2219,7 @@ function enemyAttack(){
 
  state.battleDefending=false;
 
- document.getElementById('battlePlayerField').innerHTML=
- state.battleTeam.map(id=>{
-  let c=creatures.find(x=>x.id===id);
-  return c?'<div class="card"><b>'+c.emoji+' '+c.name+'</b><div>❤️ HP: '+state.battlePlayerHp[id]+' / '+(creatureMaxHp(c))+'</div><div>⚔️ Атака: '+c.atk+'</div></div>':'';
- }).join('');
+ renderBattleFields();
 
  if(state.battleTeam.every(id=>state.battlePlayerHp[id]<=0)){
   state.battleStarted=false;
@@ -2216,8 +2240,7 @@ function useAbility(){
  let damage=fighter.atk*2;
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
- document.getElementById('battleEnemyField').innerHTML=
- '<h3>☠️ '+enemy.name+'</h3><div>❤️ HP: '+state.battleEnemyHp+' / '+(creatureMaxHp(enemy))+'</div><div>⚔️ Атака: '+enemy.atk+'</div>';
+ renderBattleFields();
 
  document.getElementById('battleLog').textContent=
  '✨ '+fighter.name+' использует способность и наносит '+damage+' урона!';
