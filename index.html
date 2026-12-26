@@ -696,7 +696,7 @@ body.battle-screen::before{
 <button onclick="showTab('shop')">🛒 МАГАЗИН</button>
 <button onclick="showTab('encyclopedia')">📖 ЕНЦИКЛОПЕДІЯ</button>
 <button onclick="showTab('bosses')">☠️ БОСИ</button>
-<button onclick="showTab('battleTeam')">⚔️ БОЕВАЯ КОМАНДА</button>
+
 </div>
 <button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБІТАЛЬНЫЕ ДРОПЫ</button>
 <div class="menu-save">
@@ -766,7 +766,7 @@ body.battle-screen::before{
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
   <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
-  <button onclick="showTab(\'bosses\')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
+  <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
   <div class="muted">Выбери до 5 существ из своей коллекции.</div>
   <div id="battleTeamCount">Выбрано: 0/5</div>
   <div id="battleTeamCards" class="cards"></div>
@@ -1862,7 +1862,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
     ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} 🟠</strong></div>`:''}
     ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
     <div class="antique-back-note">ARK · SURVIVOR CARD BATTLE</div>
-    ${isBoss?'<button class="boss-arena-select" onclick="event.stopPropagation();selectBossForArena(this.closest(\'.card\').dataset.creatureId)">⚔️ ВЫБРАТЬ БОССА</button>':''}
+    ${isBoss?'<button class="boss-arena-select" onclick="event.stopPropagation();selectBossForArena(this.closest('.card').dataset.creatureId)">⚔️ ВЫБРАТЬ БОССА</button>':''}
    </div>
    <div class="card-tap-hint">НАТИСНИ, ЩОБ ПОВЕРНУТИ</div>
   </div>
