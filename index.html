@@ -1856,7 +1856,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  let isBoss=isBossCreature(c),hp=creatureMaxHp(c);
  let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
- return `<div class="boss-card-wrap">${open}
+ return `<div class="boss-card-wrap"><article class="card ${rarityClass} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="handleCardTap(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
  <div class="card-flip-inner">
   <div class="card-face card-front">
    <div class="antique-card-frame">
