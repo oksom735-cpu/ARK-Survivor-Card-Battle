@@ -46,14 +46,14 @@ jobs:
               throw new Error("Invalid creature data: " + (c.id || "unknown"));
             }
           }
-          const htmlIds = new Set([...source.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]));
-          for (const match of source.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)) {
+          const htmlIds = new Set([...source.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
+          for (const match of source.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)) {
             if (!htmlIds.has(match[1])) throw new Error("Missing HTML element: " + match[1]);
           }
-          if (/creatures\\.find\\(c\\s*=>\\s*c\\.id/.test(source)) {
+          if (/creatures\.find\(c\s*=>\s*c\.id/.test(source)) {
             throw new Error("Unsafe creature lookup can crash on an empty catalog slot");
           }
-          if (!/startButton\\.onclick\\s*=\\s*function\\(event\\)/.test(source)) {
+          if (!/startButton\.onclick\s*=\s*function\(event\)/.test(source)) {
             throw new Error("Battle start button handler is not attached in showTab");
           }
           console.log("Source checks passed. Valid creatures: " + creatures.length);
