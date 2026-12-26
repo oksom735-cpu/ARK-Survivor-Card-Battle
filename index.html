@@ -1887,7 +1887,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
   </div>
  </div>
  </article>
- ${isBoss?`<button type="button" class="boss-arena-select" onclick="selectBossForArena('${c.id}')">⚔️ ВЫБРАТЬ БОССА</button>`:''}
+ ${isBoss?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}">⚔️ ВЫБРАТЬ БОССА</button>`:''}
  </div>`;
 }
 function handleCardTap(card){
