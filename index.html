@@ -1868,12 +1868,12 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
  </article>`;
 }
 function handleCardTap(card){
- if(card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops')){
-  card.classList.toggle('flipped');
-  if(navigator.vibrate)navigator.vibrate(25);
-  return;
- }
- showDamage(card);
+  if(card.dataset.isBoss==='true'||card.closest('#collectionCards,#encyclopediaCards,#results,#orbitalDrops')){
+   card.classList.toggle('flipped');
+   if(navigator.vibrate)navigator.vibrate(25);
+   return;
+  }
+  showDamage(card);
 }
 function render(){
 let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
