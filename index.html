@@ -2244,7 +2244,7 @@ function finishBossBattle(enemy){
 }
 function selectBossForArena(id){
  try{
-  let enemy=creatures.find(c=>String(c.id)===String(id)&&isBossCreature(c));
+  let enemy=creatures.find(c=>c&&String(c.id)===String(id)&&isBossCreature(c));
   if(!enemy){alert('Не удалось найти этого босса.');return;}
   state.battleEnemy=enemy.id;
   state.battleStarted=false;
