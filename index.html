@@ -834,7 +834,7 @@ body.battle-screen::before{
 </section>
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
-   <button id="startBattleButton" type="button" style="display:block;position:relative;z-index:9999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
+   <button id="startBattleButton" type="button" onclick="startBattle()" style="display:block;position:relative;z-index:999999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
   <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
   
   <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
@@ -2205,6 +2205,14 @@ function startBattle(){
  }
 }
 window.startBattle=startBattle;
+// Надёжный обработчик для Android WebView: перехватываем нажатие на уровне документа.
+document.addEventListener('click',function(event){
+ const button=event.target&&event.target.closest?event.target.closest('#startBattleButton'):null;
+ if(!button)return;
+ event.preventDefault();
+ event.stopPropagation();
+ startBattle();
+},true);
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
