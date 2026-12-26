@@ -2205,8 +2205,6 @@ function startBattle(){
  }
 }
 window.startBattle=startBattle;
-const startBattleButton=document.getElementById('startBattleButton');
-if(startBattleButton){startBattleButton.addEventListener('click',function(event){event.preventDefault();startBattle();});}
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
 
@@ -2377,7 +2375,16 @@ document.body.classList.toggle('battle-screen',t==='battleTeam');
  });
 
  if(t==='encyclopedia')renderEncyclopedia();
-if(t==='battleTeam')renderBattleTeam();
+if(t==='battleTeam'){
+ renderBattleTeam();
+ const startButton=document.getElementById('startBattleButton');
+ if(startButton){
+  startButton.onclick=function(event){
+   event.preventDefault();
+   startBattle();
+  };
+ }
+}
 if(t==='orbitalDrops')updateOrbitalTimer();
 if(t==='bosses'){
  document.getElementById('bossHistory').classList.add('hidden');
