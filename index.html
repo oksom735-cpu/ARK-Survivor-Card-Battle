@@ -636,11 +636,13 @@ body.battle-screen::before{
   background-position:center;
   background-repeat:no-repeat;
 }
-#battleTeam{
+#battleTeam,#battleArenaTab{
   min-height:calc(100vh - 150px);
   padding:16px 12px 24px;
   background:transparent;
+  width:100%;
 }
+#battleArenaTab .battle-arena{margin-top:0}
 .battle-arena{
   margin-top:18px;
   padding:14px;
@@ -845,14 +847,16 @@ body.battle-screen::before{
   <h3>ТВОИ ДОСТУПНЫЕ СУЩЕСТВА</h3>
   <div id="battleAvailableCards" class="cards"></div>
   <div id="battleEnemyList" class="hidden"></div><div id="battleEnemyInfo" class="hidden"></div>
-
-<div id="battleArena" class="battle-arena hidden">
-  <h2>⚔️ БОЙОВА АРЕНА</h2>
-  <div id="battleEnemyField" class="battle-enemy-field"></div>
-  <div id="battlePlayerField" class="battle-player-field"></div>
-  <div id="battleLog" class="battle-log">Битва ще не розпочалась.</div>
-  <div id="battleActions" class="battle-auto-status">⚔️ АВТОБОЙ — СУЩЕСТВА АТАКУЮТ САМИ</div>
-</div>
+</section>
+<section id="battleArenaTab" class="hidden">
+  <div id="battleArena" class="battle-arena">
+    <h2>⚔️ БОЕВАЯ АРЕНА</h2>
+    <button type="button" onclick="showTab('battleTeam')" style="width:100%;margin:8px 0 14px">↩️ ВЕРНУТЬСЯ К ПОДГОТОВКЕ</button>
+    <div id="battleEnemyField" class="battle-enemy-field"></div>
+    <div id="battlePlayerField" class="battle-player-field"></div>
+    <div id="battleLog" class="battle-log">Битва ещё не началась.</div>
+    <div id="battleActions" class="battle-auto-status">⚔️ АВТОБОЙ — СУЩЕСТВА АТАКУЮТ САМИ</div>
+  </div>
 </section>
 </main>
 <div id="orbitalReadyToast" class="orbital-ready-toast hidden">
@@ -2198,6 +2202,7 @@ function startBattle(){
   state.battleStarted=true;
   state.battleAutoIndex=0;
   document.getElementById('battleArena').classList.remove('hidden');
+  showTab('battleArenaTab');
   renderBattleFields();
   document.getElementById('battleLog').textContent='⚔️ Автобой начался! Существа атакуют по очереди.';
   try{save();}catch(saveError){console.error('Battle save error:',saveError);}
@@ -2387,8 +2392,8 @@ function showTab(t){
  document.body.classList.toggle('play-screen',t==='collection');
 document.body.classList.toggle('bosses-screen',t==='bosses');
 document.body.classList.toggle('orbital-screen',t==='orbitalDrops');
-document.body.classList.toggle('battle-screen',t==='battleTeam');
-['collection','shop','encyclopedia','bosses','orbitalDrops','battleTeam'].forEach(x=>{
+document.body.classList.toggle('battle-screen',t==='battleTeam'||t==='battleArenaTab');
+['collection','shop','encyclopedia','bosses','orbitalDrops','battleTeam','battleArenaTab'].forEach(x=>{
   document.getElementById(x).classList.toggle('hidden',x!==t);
  });
 
