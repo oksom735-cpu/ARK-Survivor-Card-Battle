@@ -675,6 +675,17 @@ body.battle-screen::before{
   color:#d7eaff;
   font-size:13px;
 }
+
+/* Увеличенные вертикальные карточки боссов */
+.bosses-screen #bossCards{grid-template-columns:minmax(0,420px);justify-content:center;gap:18px}
+.bosses-screen #bossCards>.card{width:100%;max-width:420px;margin:0 auto}
+.bosses-screen #bossCards .antique-card-frame{min-height:440px;padding:10px}
+.bosses-screen #bossCards .antique-card-art{height:245px;margin:9px 3px}
+.bosses-screen #bossCards .antique-card-creature{font-size:112px}
+.bosses-screen #bossCards .antique-card-name{font-size:23px;padding-top:8px}
+.bosses-screen #bossCards .antique-card-type{font-size:13px}
+.bosses-screen #bossCards .antique-card-power{font-size:16px;margin-top:10px;padding:8px 3px}
+@media(min-width:600px){.bosses-screen #bossCards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:0 auto}.bosses-screen #bossCards>.card{max-width:360px}.bosses-screen #bossCards .antique-card-art{height:220px}}
 </style>
 </head>
 <body>
