@@ -676,6 +676,17 @@ body.battle-screen::before{
 .card.boss .antique-card-frame{min-height:402px}
 .card.boss .antique-stat-row{padding:5px 4px;font-size:11px}
 .boss-card-wrap{display:flex;flex-direction:column;min-width:0;gap:4px}.boss-card-wrap>.card{width:100%}.boss-arena-select{padding:8px 5px;margin:0 0 5px;font-size:10px;width:100%;min-height:38px;position:relative;z-index:20;touch-action:manipulation}
+/* Компактные карточки боссов: сохраняем читаемость характеристик */
+.bosses-screen #bossCards .card-flip-inner{min-height:360px}
+.bosses-screen #bossCards .card-face{padding:5px}
+.bosses-screen #bossCards .antique-card-frame{min-height:342px;padding:6px}
+.bosses-screen #bossCards .antique-card-art{height:130px;margin:5px 2px}
+.bosses-screen #bossCards .antique-card-creature{font-size:70px}
+.bosses-screen #bossCards .antique-card-name{font-size:17px;padding:5px 3px 1px}
+.bosses-screen #bossCards .antique-card-type{font-size:10px}
+.bosses-screen #bossCards .antique-card-power{font-size:12px;margin-top:5px;padding:4px 2px}
+.bosses-screen #bossCards .antique-stat-row{padding:4px 3px;font-size:10px}
+.bosses-screen #bossCards .antique-back-title{font-size:17px}
 @media(max-width:600px){
  .card-flip-inner{min-height:350px}
  .antique-card-frame{min-height:332px}
@@ -768,7 +779,7 @@ body.battle-screen::before{
 </div>
 </section>
 <section id="bosses" class="hidden">
-<button id="bossHistoryButton" type="button" onclick="toggleBossHistory();return false;" style="width:100%;margin:10px 0;position:relative;z-index:50;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
+<button id="bossHistoryButton" type="button" data-boss-history style="width:100%;margin:10px 0;position:relative;z-index:50;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
@@ -1877,7 +1888,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
   </div>
  </div>
  </article>
- ${isBoss?`<button type="button" class="boss-arena-select" onclick="selectBossForArena(&quot;${c.id}&quot;);return false;" style="pointer-events:auto;touch-action:manipulation">⚔️ ВЫБРАТЬ БОССА</button>`:''}
+ ${isBoss?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}" style="pointer-events:auto;touch-action:manipulation">⚔️ ВЫБРАТЬ БОССА</button>`:''}
  </div>`;
 }
 function handleCardTap(card){
@@ -2224,6 +2235,12 @@ function selectBossForArena(id){
 window.selectBossForArena=selectBossForArena;
 window.toggleBossHistory=toggleBossHistory;
 window.closeBossHistory=closeBossHistory;
+document.addEventListener('click',function(event){
+ let historyButton=event.target.closest('[data-boss-history]');
+ if(historyButton){event.preventDefault();event.stopPropagation();toggleBossHistory();return;}
+ let bossButton=event.target.closest('[data-select-boss]');
+ if(bossButton){event.preventDefault();event.stopPropagation();selectBossForArena(bossButton.getAttribute('data-select-boss'));}
+},true);
 function selectBattleEnemy(id){
  let enemy=creatures.find(c=>c.id===id);
  if(!enemy)return;
