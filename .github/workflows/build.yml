@@ -10,6 +10,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate game source
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", html, flags=re.I)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one game script, found {len(scripts)}")
+          Path("/tmp/ark-game.js").write_text(scripts[0], encoding="utf-8")
+
+          assets = set(re.findall(r"url\\(['\\"]?([^'\\")]+)['\\"]?\\)", html))
+          for asset in assets:
+              if asset.startswith(("http:", "https:", "data:", "#")):
+                  continue
+              if not Path(asset).is_file():
+                  raise SystemExit(f"Missing local asset: {asset}")
+          PY
+          node --check /tmp/ark-game.js
+          node <<'JS'
+          const fs = require("fs");
+          const source = fs.readFileSync("index.html", "utf8");
+          const match = source.match(/const creatures\\s*=\\s*(\\[[\\s\\S]*?\\])\\.filter\\(Boolean\\);/);
+          if (!match) throw new Error("Creature catalog or .filter(Boolean) is missing");
+          const raw = Function("return (" + match[1] + ")")();
+          const creatures = raw.filter(Boolean);
+          if (raw.length !== creatures.length) throw new Error("Creature catalog still contains empty slots");
+          const ids = creatures.map(c => c.id);
+          if (ids.some(id => !id) || new Set(ids).size !== ids.length) throw new Error("Creature IDs are missing or duplicated");
+          for (const c of creatures) {
+            if (!c.name || !Number.isFinite(c.level) || !Number.isFinite(c.atk) ||
+                !Number.isFinite(c.hp) || c.hp <= 0 || !Number.isFinite(c.weight) ||
+                c.weight < 0 || !c.rarity || !c.color) {
+              throw new Error("Invalid creature data: " + (c.id || "unknown"));
+            }
+          }
+          console.log("Source checks passed. Valid creatures: " + creatures.length);
+          JS
+
       - name: Extract project
         run: |
           unzip -q ARK_Card_Battle_Cloud_Build_Package.zip -d project
