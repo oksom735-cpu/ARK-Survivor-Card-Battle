@@ -2153,12 +2153,12 @@ function runBattleAutoTurn(){
  const fighter=creatures.find(c=>String(c.id)===String(fighterId));
  if(!fighter){setTimeout(runBattleAutoTurn,250);return;}
  const damage=Math.max(0,Number(fighter.atk)||0);
+ state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
+ renderBattleFields();
  const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
  const boss=document.getElementById('battleEnemyHero');
  if(card){card.classList.remove('attacking');void card.offsetWidth;card.classList.add('attacking');}
  if(boss){boss.classList.remove('hit');void boss.offsetWidth;boss.classList.add('hit');}
- state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
- renderBattleFields();
  const pop=document.createElement('div');pop.className='battle-damage-pop';pop.textContent='-'+damage;
  const hero=document.getElementById('battleEnemyHero');if(hero){hero.style.position='relative';hero.appendChild(pop);setTimeout(()=>pop.remove(),800);}
  document.getElementById('battleLog').textContent='⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
@@ -2256,6 +2256,8 @@ function enemyAttack(){
  state.battleDefending=false;
 
  renderBattleFields();
+ const struckCard=document.querySelector('[data-fighter-id="'+targetId+'"]');
+ if(struckCard){struckCard.classList.remove('attacking');void struckCard.offsetWidth;struckCard.classList.add('attacking');}
 
  if(state.battleTeam.every(id=>state.battlePlayerHp[id]<=0)){
   state.battleStarted=false;
