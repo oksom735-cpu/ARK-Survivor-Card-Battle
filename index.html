@@ -736,6 +736,17 @@ body.battle-screen::before{
 .battle-actions button{min-width:0;padding:11px 4px;font-size:11px;border-color:#c99a45;background:linear-gradient(180deg,#31516a,#102236)}
 @media(max-width:380px){.battle-enemy-hero{grid-template-columns:82px minmax(0,1fr)}.battle-fighter-art{height:92px;font-size:52px}.battle-team-grid{gap:6px}.battle-fighter-card{padding:7px}}
 
+
+/* Auto battle animation */
+@keyframes battleLunge{0%{transform:translateX(0) scale(1)}35%{transform:translateX(28px) scale(1.08)}65%{transform:translateX(28px) scale(1.08)}100%{transform:translateX(0) scale(1)}}
+@keyframes battleBossHit{0%,100%{transform:translateX(0);filter:brightness(1)}20%{transform:translateX(-9px);filter:brightness(2) sepia(1) saturate(4)}45%{transform:translateX(8px);filter:brightness(1.7)}70%{transform:translateX(-4px);filter:brightness(1.2)}}
+@keyframes battleDamagePop{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1;transform:translateY(-8px) scale(1.2)}100%{opacity:0;transform:translateY(-32px) scale(.9)}}
+.battle-fighter-card.attacking{animation:battleLunge .65s ease}
+.battle-enemy-hero.hit{animation:battleBossHit .48s ease}
+.battle-damage-pop{position:absolute;right:12px;top:4px;color:#ffcf55;font-size:22px;font-weight:1000;text-shadow:0 2px 5px #000;pointer-events:none;animation:battleDamagePop .75s ease forwards;z-index:4}
+.battle-fighter-card{position:relative}
+.battle-auto-status{padding:12px;text-align:center;border:1px solid #c99a45;border-radius:10px;background:#101f30;color:#ffe5ad;font-weight:900;letter-spacing:1px}
+
 </style>
 </head>
 <body>
@@ -837,11 +848,7 @@ body.battle-screen::before{
   <div id="battleEnemyField" class="battle-enemy-field"></div>
   <div id="battlePlayerField" class="battle-player-field"></div>
   <div id="battleLog" class="battle-log">Битва ще не розпочалась.</div>
-  <div id="battleActions" class="battle-actions">
- <button onclick="playerAttack()">⚔️ АТАКА</button>
- <button onclick="playerDefend()">🛡️ ЗАЩИТА</button>
- <button onclick="useAbility()">✨ СПОСОБНОСТЬ</button>
-</div>
+  <div id="battleActions" class="battle-auto-status">⚔️ АВТОБОЙ — СУЩЕСТВА АТАКУЮТ САМИ</div>
 </div>
 </section>
 </main>
@@ -2127,13 +2134,39 @@ function renderBattleFields(){
  const enemyMax=enemy?creatureMaxHp(enemy):1, enemyHp=Math.max(0,Number(state.battleEnemyHp)||0);
  const enemyPct=Math.max(0,Math.min(100,enemyHp/enemyMax*100));
  document.getElementById('battleEnemyField').innerHTML=enemy?
-  '<div class="battle-field-label">☠️ БОСС-СУПРОТИВНИК</div><div class="battle-enemy-hero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
+  '<div class="battle-field-label">☠️ БОСС-СУПРОТИВНИК</div><div class="battle-enemy-hero" id="battleEnemyHero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
  document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОЯ КОМАНДА</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
   let fighter=creatures.find(x=>x.id===id);if(!fighter)return '';
   let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
-  return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
+  return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
  }).join('')+'</div>';
 }
+
+function runBattleAutoTurn(){
+ if(!state.battleStarted)return;
+ const enemy=creatures.find(c=>String(c.id)===String(state.battleEnemy));
+ if(!enemy)return;
+ const alive=state.battleTeam.filter(id=>Number(state.battlePlayerHp[id])>0);
+ if(!alive.length){state.battleStarted=false;document.getElementById('battleLog').textContent='💀 Поражение! Вся команда повержена.';save();return;}
+ if(state.battleAutoIndex>=alive.length){state.battleAutoIndex=0;enemyAttack();return;}
+ const fighterId=alive[state.battleAutoIndex++];
+ const fighter=creatures.find(c=>String(c.id)===String(fighterId));
+ if(!fighter){setTimeout(runBattleAutoTurn,250);return;}
+ const damage=Math.max(0,Number(fighter.atk)||0);
+ const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
+ const boss=document.getElementById('battleEnemyHero');
+ if(card){card.classList.remove('attacking');void card.offsetWidth;card.classList.add('attacking');}
+ if(boss){boss.classList.remove('hit');void boss.offsetWidth;boss.classList.add('hit');}
+ state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
+ renderBattleFields();
+ const pop=document.createElement('div');pop.className='battle-damage-pop';pop.textContent='-'+damage;
+ const hero=document.getElementById('battleEnemyHero');if(hero){hero.style.position='relative';hero.appendChild(pop);setTimeout(()=>pop.remove(),800);}
+ document.getElementById('battleLog').textContent='⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
+ save();
+ if(state.battleEnemyHp<=0){finishBossBattle(enemy);return;}
+ setTimeout(runBattleAutoTurn,850);
+}
+
 function startBattle(){
  if(state.battleTeam.length===0){
   alert('Оберіть хоча б одне істоту!');
@@ -2154,11 +2187,14 @@ function startBattle(){
  state.battleTurn='player';
  state.battleDefending=false;
  state.battleStarted=true;
+ state.battleAutoIndex=0;
  save();
  renderBattleTeam();
  document.getElementById('battleLog').textContent='⚔️ Битва почалась! Ваш хід.';
  renderBattleFields();
  document.getElementById('battleArena').classList.remove('hidden');
+ document.getElementById('battleLog').textContent='⚔️ Автобой начался! Существа атакуют по очереди.';
+ setTimeout(runBattleAutoTurn,800);
 }
 function playerAttack(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
@@ -2226,8 +2262,10 @@ function enemyAttack(){
   document.getElementById('battleLog').textContent+=' 💀 Поражение!';
  }
 
- state.battleTurn='player';
+ state.battleTurn='auto';
+ state.battleAutoIndex=0;
  save();
+ if(state.battleStarted)setTimeout(runBattleAutoTurn,900);
 }
 function useAbility(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
