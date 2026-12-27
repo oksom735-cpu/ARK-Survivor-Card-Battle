@@ -780,6 +780,30 @@ button:active{
  border:0!important;
  outline:0!important;
 }
+/* Единый ровный синий фон всех кнопок: без тёмного градиента и эффекта нажатия */
+button,
+button:hover,
+button:focus,
+button:focus-visible,
+button:active,
+button:disabled{
+  background-color:#17436a!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+  filter:none!important;
+  transform:none!important;
+  border:0!important;
+}
+button::before,
+button::after{
+  box-shadow:none!important;
+  filter:none!important;
+}
+#mainMenu button:active{
+  transform:none!important;
+}
+/* Единый ровный синий фон всех кнопок */
 </style>
 </head>
 <body>
