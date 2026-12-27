@@ -1020,12 +1020,22 @@ button {
 }
 
 
+/* Арена не должна смещаться по горизонтали при касании или свайпе */
+html,body{max-width:100%;overflow-x:hidden}
+#battleArena{touch-action:pan-y;overscroll-behavior-x:none;translate:none!important}
+
 /* Подгонка боевой арены и веера карт под ширину телефона */
 @media(max-width:600px){
   #battleArena{
-    width:calc(100% - 3px);
-    margin-left:3px;
+    width:100%;
+    max-width:100%;
+    margin-left:0;
     margin-right:0;
+    left:auto;
+    right:auto;
+    transform:none;
+    touch-action:pan-y;
+    overscroll-behavior-x:none;
   }
   .battle-team-grid{
     margin-left:2px;
