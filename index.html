@@ -2613,6 +2613,7 @@ function playerAttack(){
  if(!fighter)return;
 
  let damage=fighter.atk;
+  damage=applyBossShield(damage);
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
  renderBattleFields();
@@ -2730,6 +2731,7 @@ function useAbility(){
  if(!fighter||!enemy)return;
 
  let damage=fighter.atk*2;
+  damage=applyBossShield(damage);
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
 
  renderBattleFields();
