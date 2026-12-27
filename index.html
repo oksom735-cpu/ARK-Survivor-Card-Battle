@@ -2464,14 +2464,35 @@ function cycleBattleSpeed(){
 window.cycleBattleSpeed=cycleBattleSpeed;
 
 function getCreatureAbility(creature){
- const key=String((creature&&creature.id)||'')+' '+String((creature&&creature.name)||'');
- if(/spino|спинозавр/i.test(key))return {type:'double',name:'Двойной укус'};
- if(/bronto|бронтозавр|trike|трицератопс|ankylo|анкилозавр|mammoth|мамонт|turtle|черепах/i.test(key))return {type:'guard',name:'Крепкая броня'};
- if(/rex|тираннозавр|гиганот|giga/i.test(key))return {type:'heavy',name:'Сокрушительный укус'};
- if(/raptor|раптор/i.test(key))return {type:'rapid',name:'Шквал когтей'};
- if(/wyvern|виверн|dragon|дракон|phoenix|феникс/i.test(key))return {type:'fire',name:'Огненное дыхание'};
- if(/dodo|додо|паразаур|parasaur/i.test(key))return {type:'support',name:'Боевой клич'};
- return {type:'power',name:'Сильный удар'};
+ const id=String((creature&&creature.id)||'').toLowerCase();
+ const key=id+' '+String((creature&&creature.name)||'').toLowerCase();
+ // Фірмові здібності найвідоміших істот
+ const signature={
+  rex:['heavy','Королівський розрив','💥'],spino:['double','Подвійний водяний укус','🦷'],raptor:['rapid','Шквал мисливця','🐾'],
+  ankylosaurus:['guard','Панцир стародавнього','🛡️'],triceratops:['guard','Непробивний таран','🛡️'],stegosaurus:['guard','Шипована стіна','🌵'],
+  wyvern:['fire','Подих стихії','🔥'],phoenix:['fire','Полум’я відродження','🔥'],rockdrake:['rapid','Удар із тіні','🌑'],
+  daeodon:['support','Цілющий рев','💚'],snowowl:['support','Крижане зцілення','❄️'],yutyrannus:['support','Заклик ватажка','📣'],
+  fenrir:['heavy','Лють Фенріра','🐺'],shadowmane:['rapid','Тіньовий наскок','🌘'],managarmr:['fire','Крижаний стрибок','❄️'],
+  basilisk:['heavy','Отруйний випад','☠️'],sarco:['double','Смертельна хватка','🐊'],megalodon:['heavy','Атака безодні','🦈'],
+  tusoteuthis:['guard','Чорнильна завіса','🦑'],desmodus:['support','Кривавий вампіризм','🩸'],
+  velonasaur:['rapid','Град голок','🎯'],therizinosaurus:['rapid','Шторм кігтів','🗡️'],titanosaur:['heavy','Землетрус велетня','🌋'],
+  dodo:['support','Відважний клич','💚'],parasaur:['support','Сигнал тривоги','📣']
+ };
+ if(signature[id]){const a=signature[id];return {type:a[0],name:a[1],symbol:a[2]};}
+ // Для кожної іншої істоти стабільно призначається власна здібність за її ID
+ const variants=[
+  ['heavy','Руйнівний випад','💥'],['double','Подвійний натиск','⚔️'],['rapid','Швидкісна серія','🐾'],
+  ['guard','Захисний панцир','🛡️'],['fire','Стихійний вибух','🔥'],['support','Підтримка зграї','💚'],
+  ['power','Первісна міць','⚡']
+ ];
+ let hash=0;for(let i=0;i<id.length;i++)hash=(hash*31+id.charCodeAt(i))>>>0;
+ const a=variants[hash%variants.length];
+ const creatureName=(creature&&creature.name)||'Істота';
+ const uniqueNames={
+  heavy:' нищівний удар',double:' подвійна атака',rapid:' шквал атак',
+  guard:' незламний захист',fire:' стихійний спалах',support:' сила зграї',power:' первісний імпульс'
+ };
+ return {type:a[0],name:creatureName+uniqueNames[a[0]],symbol:a[2]};
 }
 function getAbilityDamage(fighter,ability){
  const atk=Math.max(1,Number(fighter.atk)||1);
@@ -2487,7 +2508,7 @@ function playBattleAbilityAnimation(type,fighterId){
  const symbols={double:'🦷',guard:'🛡️',heavy:'💥',rapid:'🐾',fire:'🔥',support:'💚',power:'⚡'};
  const effect=document.createElement('div');
  effect.className='battle-ability-fx '+(symbols[type]?type:'power');
- effect.textContent=symbols[type]||symbols.power;
+ const abilityOwner=creatures.find(c=>c&&String(c.id)===String(fighterId));\n effect.textContent=(abilityOwner?getCreatureAbility(abilityOwner).symbol:null)||symbols[type]||symbols.power;
  card.appendChild(effect);
  setTimeout(()=>effect.remove(),1250);
 }
