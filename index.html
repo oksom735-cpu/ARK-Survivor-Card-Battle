@@ -748,6 +748,23 @@ body.battle-screen::before{
 .battle-fighter-card{position:relative}
 .battle-auto-status{padding:12px;text-align:center;border:1px solid #c99a45;border-radius:10px;background:#101f30;color:#ffe5ad;font-weight:900;letter-spacing:1px}
 
+/* Уникальные эффекты способностей */
+.battle-ability-fx{position:absolute;left:50%;top:46%;z-index:40;pointer-events:none;font-size:76px;line-height:1;text-align:center;filter:drop-shadow(0 5px 8px #000);transform:translate(-50%,-50%)}
+.battle-ability-fx.double{animation:abilityDouble .85s ease-out forwards}
+.battle-ability-fx.guard{animation:abilityShield 1.15s ease-out forwards}
+.battle-ability-fx.heavy{animation:abilityHeavy .9s ease-out forwards}
+.battle-ability-fx.rapid{animation:abilityRapid .8s ease-out forwards}
+.battle-ability-fx.fire{animation:abilityFire 1s ease-out forwards}
+.battle-ability-fx.support{animation:abilityHeal 1.15s ease-out forwards}
+.battle-ability-fx.power{animation:abilityPower .85s ease-out forwards}
+@keyframes abilityDouble{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-35deg)}25%{opacity:1;transform:translate(-72%,-50%) scale(1.25) rotate(12deg)}50%{transform:translate(-28%,-50%) scale(1.05) rotate(-12deg)}100%{opacity:0;transform:translate(-50%,-85%) scale(1.4)}}
+@keyframes abilityShield{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-90deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(12deg)}75%{opacity:.9;transform:translate(-50%,-50%) scale(1.05) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}
+@keyframes abilityHeavy{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.55)}55%{transform:translate(-50%,-50%) scale(.9)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@keyframes abilityRapid{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-25deg)}20%,45%,70%{opacity:1;transform:translate(-35%,-50%) scale(1.2) rotate(20deg)}35%,60%,100%{opacity:.0;transform:translate(-65%,-60%) scale(.8) rotate(-20deg)}}
+@keyframes abilityFire{0%{opacity:0;transform:translate(-50%,-30%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.35)}70%{opacity:.95;transform:translate(-50%,-90%) scale(1.7)}100%{opacity:0;transform:translate(-50%,-115%) scale(1.9)}}
+@keyframes abilityHeal{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+@keyframes abilityPower{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-70%) scale(1.7)}}
+
 /* Арена по образцу: крупный босс сверху и веер карт снизу */
 #battleArena{overflow:visible;position:relative;background:linear-gradient(180deg,#21130f 0%,#101b17 52%,#08140f 100%);border:3px solid #a97839;box-shadow:0 0 26px #e28a3555,inset 0 0 35px #000b}
 #battleEnemyField{min-height:0;margin:10px 0 20px;padding:16px 10px 22px;border:2px solid #9c6634;border-radius:18px;background:radial-gradient(ellipse at 50% 25%,#4b3425 0%,#201b19 55%,#100f12 100%);box-shadow:inset 0 0 28px #000b,0 0 16px #e28a3533}
@@ -2432,6 +2449,17 @@ function getAbilityDamage(fighter,ability){
  if(ability.type==='fire')return Math.round(atk*1.4);
  return Math.round(atk*1.25);
 }
+function playBattleAbilityAnimation(type){
+ const arena=document.getElementById('battleArena');
+ if(!arena)return;
+ const symbols={double:'🦷',guard:'🛡️',heavy:'💥',rapid:'🐾',fire:'🔥',support:'💚',power:'⚡'};
+ const labels={double:'ДВА УДАРА',guard:'ЗАЩИТА',heavy:'МОЩНЫЙ УДАР',rapid:'ШКВАЛ КОГТЕЙ',fire:'ОГОНЬ',support:'ЛЕЧЕНИЕ',power:'УСИЛЕННЫЙ УДАР'};
+ const effect=document.createElement('div');
+ effect.className='battle-ability-fx '+(symbols[type]?type:'power');
+ effect.textContent=(symbols[type]||symbols.power)+' '+(labels[type]||labels.power);
+ arena.appendChild(effect);
+ setTimeout(()=>effect.remove(),1250);
+}
 function runBattleAutoTurn(){
  if(!state.battleStarted)return;
  const enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
@@ -2458,6 +2486,7 @@ function runBattleAutoTurn(){
  renderBattleFields();
  const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
  const boss=document.getElementById('battleEnemyHero');
+ if(usesAbility)playBattleAbilityAnimation(ability.type);
  if(card){card.classList.remove('attacking');void card.offsetWidth;card.classList.add('attacking');}
  if(boss){boss.classList.remove('hit');void boss.offsetWidth;boss.classList.add('hit');}
  const pop=document.createElement('div');pop.className='battle-damage-pop';pop.textContent='-'+damage;
