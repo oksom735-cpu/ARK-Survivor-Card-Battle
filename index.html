@@ -383,6 +383,7 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .antique-card-art{height:170px;position:relative;display:grid;place-items:center;margin:7px 2px;border:5px ridge #79502c;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 35%,var(--biome1),var(--biome2) 68%,#102b38);box-shadow:inset 0 0 18px #0009,0 2px 4px #0008;overflow:hidden}
 .antique-card-sun{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ffffff66,transparent 56%),linear-gradient(0deg,#07101a88,transparent 60%)}
 .antique-card-creature{position:relative;z-index:1;font-size:86px;filter:drop-shadow(0 7px 5px #000b)}
+.antique-card-creature-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px #000b)}
 .antique-card-biome{position:absolute;bottom:5px;left:0;right:0;text-align:center;color:#fff4cf;font: bold 9px Georgia,serif;text-shadow:0 2px 4px #000}
 .antique-card-name{margin:2px 0 0;padding:7px 4px 2px;text-align:center;color:#482b18;font:900 20px Georgia,serif;text-shadow:0 1px #fff1c7}
 .antique-card-type{text-align:center;color:#56351d;font: bold 12px Georgia,serif;margin-top:2px}
@@ -2237,7 +2238,14 @@ const BOSS_IDS = new Set(["broodmother","moeder","dragon_boss","megapithecus","o
 function isBossCreature(c){return !!c&&(c.rarity==='Бос'||BOSS_IDS.has(c.id));}
 function creatureMaxHp(c){return c.hp*(isBossCreature(c)?200:100);}
 const creatureImages={
-rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0,showBossSelect=true){
+rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};const COMMON_CREATURE_IMAGES={
+ achatina:'ahatina.jpg',archaeopteryx:'archaeopteryx.jpg',carbonemys:'carbonemys.jpg',compy:'compsognathus.jpg',
+ dilophosaur:'dilophosaur.jpg',dimorphodon:'dimorphodon.jpg',diplocaulus:'diplocaulus.jpg',dodo:'dodo.jpg',
+ ichthyornis:'ichthyornis.jpg',kairuku:'kairuku.jpg',lystrosaurus:'lystrosaurus.jpg',mesopithecus:'mesopithecus.jpg',
+ otter:'otter.jpg',ovis:'ovis.jpg',parasaur:'parasaur.jpg',phiomia:'phiomia.jpg',piranha:'piranha.jpg',
+ dungbeetle:'dung-beetle.jpg',leech:'leech.jpg',jerboa:'jerboa.jpg'
+};
+function card(c,count=0,showBossSelect=true){
  let isBoss=isBossCreature(c),hp=creatureMaxHp(c);
  let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
@@ -2246,7 +2254,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
   <div class="card-face card-front">
    <div class="antique-card-frame">
     <div class="antique-card-heading">${isBoss?'☠ ARK · BOSS':'ARK · SURVIVOR'}</div>
-    <div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}</span></div>
+    <div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}${COMMON_CREATURE_IMAGES[c.id]?`<img class="antique-card-creature-image" src="assets/common-creatures/${COMMON_CREATURE_IMAGES[c.id]}" alt="${c.name}" onerror="this.remove()">`:''}</span></div>
     <div class="antique-card-name">${c.name}</div>
     <div class="antique-card-type">${c.rarity} · Рівень ${c.level}</div>
     <div class="antique-card-power">⚔ ${c.atk}　 ♥ ${hp}</div>
