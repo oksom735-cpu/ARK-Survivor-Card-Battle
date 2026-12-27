@@ -2681,7 +2681,7 @@ function enemyAttack(){
  state.battleBossAttackCount++;
  const bossAbility=getCreatureAbility(enemy);
  const usesBossAbility=state.battleBossAttackCount%3===0;
- let baseDamage=usesBossAbility?getAbilityDamage(enemy,bossAbility):Math.max(1,Number(enemy.atk)||1)*2;
+ let baseDamage=Math.ceil((usesBossAbility?getAbilityDamage(enemy,bossAbility):Math.max(1,Number(enemy.atk)||1)*2)*1.2);
  let damage=state.battleDefending?Math.ceil(baseDamage/2):baseDamage;
  if(state.battleTeamShield){damage=Math.ceil(damage*0.65);state.battleTeamShield=0;}
  if(usesBossAbility&&bossAbility.type==='support'){
