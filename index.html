@@ -754,6 +754,15 @@ body.battle-screen::before{
 #battleArena .battle-fighter-card.attacking{animation-duration:calc(.65s * var(--battle-duration))}
 #battleArena .battle-enemy-hero.hit{animation-duration:calc(.48s * var(--battle-duration))}
 #battleArena .battle-damage-pop{animation-duration:calc(.75s * var(--battle-duration))}
+
+/* Remove decorative frames from buttons in every section */
+button,
+button:hover,
+button:focus,
+button:active{
+ border:0!important;
+ outline:0!important;
+}
 </style>
 </head>
 <body>
