@@ -815,36 +815,37 @@ button:focus-visible {
   -webkit-touch-callout: none;
 }
 
-/* Единый стиль кнопок во всех разделах: непрозрачные, без синего цвета и рамок */
+/* Единый стиль кнопок как на главном меню: только иконка и текст, без подложки */
 button,
 button:hover,
 button:focus,
 button:focus-visible,
 button:active,
-button:disabled{
-  min-height:50px;
-  padding:14px 16px!important;
-  color:#fff0d2!important;
-  background:#303943!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:11px;
-  box-shadow:none!important;
-  outline:none!important;
-  filter:none!important;
-  transform:none!important;
-  -webkit-tap-highlight-color:transparent!important;
+button:disabled {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  filter: none !important;
 }
 button::before,
-button::after{
-  box-shadow:none!important;
-  filter:none!important;
+button::after {
+  box-shadow: none !important;
+  background: none !important;
 }
-button:disabled{opacity:.48}
-#mainMenu button{min-height:58px}
-#mainMenu .menu-grid button{min-height:68px}
-#mainMenu .menu-save button{min-height:50px}
-.battle-pick-button{min-height:48px!important}
+button {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+
+/* Немного увеличиваем все кнопки, сохраняя прозрачный стиль */
+button {
+  min-height: 46px;
+  padding: 13px 15px !important;
+  font-size: 15px !important;
+}
 
 /* НОВАЯ КОМПОНОВКА БОЕВОЙ АРЕНЫ */
 #battleArenaTab{padding:10px 8px 28px!important}
