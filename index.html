@@ -749,6 +749,11 @@ body.battle-screen::before{
 .battle-fighter-card{position:relative}
 .battle-auto-status{padding:12px;text-align:center;border:1px solid #c99a45;border-radius:10px;background:#101f30;color:#ffe5ad;font-weight:900;letter-spacing:1px}
 
+/* Battle speed: animations follow the selected battle pace */
+#battleArena{--battle-duration:1}
+#battleArena .battle-fighter-card.attacking{animation-duration:calc(.65s * var(--battle-duration))}
+#battleArena .battle-enemy-hero.hit{animation-duration:calc(.48s * var(--battle-duration))}
+#battleArena .battle-damage-pop{animation-duration:calc(.75s * var(--battle-duration))}
 </style>
 </head>
 <body>
@@ -852,6 +857,7 @@ body.battle-screen::before{
   <div id="battleArena" class="battle-arena">
     <h2>⚔️ БОЕВАЯ АРЕНА</h2>
     <button type="button" onclick="showTab('battleTeam')" style="width:100%;margin:8px 0 14px">↩️ ВЕРНУТЬСЯ К ПОДГОТОВКЕ</button>
+    <button id="battleSpeedButton" type="button" onclick="cycleBattleSpeed()" style="display:block;width:100%;margin:0 0 14px;border:1px solid #55caff;background:linear-gradient(90deg,#164b80,#0878d8);font-size:15px">⚡ СКОРОСТЬ БОЯ: x1</button>
     <div id="battleEnemyField" class="battle-enemy-field"></div>
     <div id="battlePlayerField" class="battle-player-field"></div>
     <div id="battleLog" class="battle-log">Битва ещё не началась.</div>
@@ -2149,6 +2155,19 @@ function renderBattleFields(){
  }).join('')+'</div>';
 }
 
+let battleSpeed=1;
+function updateBattleSpeed(){
+ const arena=document.getElementById("battleArena");
+ const button=document.getElementById("battleSpeedButton");
+ if(arena)arena.style.setProperty("--battle-duration",String(1/battleSpeed));
+ if(button)button.textContent="⚡ СКОРОСТЬ БОЯ: x"+battleSpeed;
+}
+function cycleBattleSpeed(){
+ battleSpeed=battleSpeed===1?2:battleSpeed===2?3:1;
+ updateBattleSpeed();
+}
+window.cycleBattleSpeed=cycleBattleSpeed;
+
 function runBattleAutoTurn(){
  if(!state.battleStarted)return;
  const enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
@@ -2158,7 +2177,7 @@ function runBattleAutoTurn(){
  if(state.battleAutoIndex>=alive.length){state.battleAutoIndex=0;enemyAttack();return;}
  const fighterId=alive[state.battleAutoIndex++];
  const fighter=creatures.find(c=>c&&String(c.id)===String(fighterId));
- if(!fighter){setTimeout(runBattleAutoTurn,250);return;}
+ if(!fighter){setTimeout(runBattleAutoTurn,250/battleSpeed);return;}
  const damage=Math.max(0,Number(fighter.atk)||0);
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
  renderBattleFields();
@@ -2171,7 +2190,7 @@ function runBattleAutoTurn(){
  document.getElementById('battleLog').textContent='⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
  save();
  if(state.battleEnemyHp<=0){finishBossBattle(enemy);return;}
- setTimeout(runBattleAutoTurn,850);
+ setTimeout(runBattleAutoTurn,850/battleSpeed);
 }
 
 function startBattle(){
@@ -2201,12 +2220,14 @@ function startBattle(){
   state.battleDefending=false;
   state.battleStarted=true;
   state.battleAutoIndex=0;
+  battleSpeed=1;
+  updateBattleSpeed();
   document.getElementById('battleArena').classList.remove('hidden');
   showTab('battleArenaTab');
   renderBattleFields();
   document.getElementById('battleLog').textContent='⚔️ Автобой начался! Существа атакуют по очереди.';
   try{save();}catch(saveError){console.error('Battle save error:',saveError);}
-  setTimeout(runBattleAutoTurn,800);
+  setTimeout(runBattleAutoTurn,800/battleSpeed);
  }catch(error){
   console.error('Start battle error:',error);
   if(status)status.textContent='ОШИБКА ЗАПУСКА: '+(error&&error.message?error.message:'неизвестная ошибка');
@@ -2299,7 +2320,7 @@ function enemyAttack(){
  state.battleTurn='auto';
  state.battleAutoIndex=0;
  save();
- if(state.battleStarted)setTimeout(runBattleAutoTurn,900);
+ if(state.battleStarted)setTimeout(runBattleAutoTurn,900/battleSpeed);
 }
 function useAbility(){
  if(!state.battleStarted||state.battleTurn!=='player')return;
