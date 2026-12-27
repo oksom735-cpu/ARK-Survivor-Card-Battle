@@ -2449,15 +2449,14 @@ function getAbilityDamage(fighter,ability){
  if(ability.type==='fire')return Math.round(atk*1.4);
  return Math.round(atk*1.25);
 }
-function playBattleAbilityAnimation(type){
- const arena=document.getElementById('battleArena');
- if(!arena)return;
+function playBattleAbilityAnimation(type,fighterId){
+ const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
+ if(!card)return;
  const symbols={double:'🦷',guard:'🛡️',heavy:'💥',rapid:'🐾',fire:'🔥',support:'💚',power:'⚡'};
- const labels={double:'ДВА УДАРА',guard:'ЗАЩИТА',heavy:'МОЩНЫЙ УДАР',rapid:'ШКВАЛ КОГТЕЙ',fire:'ОГОНЬ',support:'ЛЕЧЕНИЕ',power:'УСИЛЕННЫЙ УДАР'};
  const effect=document.createElement('div');
  effect.className='battle-ability-fx '+(symbols[type]?type:'power');
- effect.textContent=(symbols[type]||symbols.power)+' '+(labels[type]||labels.power);
- arena.appendChild(effect);
+ effect.textContent=symbols[type]||symbols.power;
+ card.appendChild(effect);
  setTimeout(()=>effect.remove(),1250);
 }
 function runBattleAutoTurn(){
@@ -2486,7 +2485,7 @@ function runBattleAutoTurn(){
  renderBattleFields();
  const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
  const boss=document.getElementById('battleEnemyHero');
- if(usesAbility)playBattleAbilityAnimation(ability.type);
+ if(usesAbility)playBattleAbilityAnimation(ability.type,fighterId);
  if(card){card.classList.remove('attacking');void card.offsetWidth;card.classList.add('attacking');}
  if(boss){boss.classList.remove('hit');void boss.offsetWidth;boss.classList.add('hit');}
  const pop=document.createElement('div');pop.className='battle-damage-pop';pop.textContent='-'+damage;
