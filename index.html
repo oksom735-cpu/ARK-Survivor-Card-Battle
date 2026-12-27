@@ -2534,7 +2534,8 @@ function runBattleAutoTurn(){
   });
  }
  if(usesAbility&&ability.type==='guard')state.battleTeamShield=1;
- state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
+ damage=applyBossShield(damage);
+  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
  renderBattleFields();
  const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
  const boss=document.getElementById('battleEnemyHero');
@@ -2570,6 +2571,8 @@ function startBattle(){
   state.battleTeam=fighters.map(c=>c.id);
   state.battlePlayerHp={};
   state.battleAttackCounts={};
+  state.battleBossAttackCount=0;
+  state.battleBossShield=0;
   state.battleTeamShield=0;
   state.battleLastTargetId='';
   fighters.forEach(c=>{state.battlePlayerHp[c.id]=creatureMaxHp(c);});
@@ -2634,6 +2637,21 @@ function playerDefend(){
  enemyAttack();
 }
 
+function playBossAbilityAnimation(type,symbol){
+ const boss=document.getElementById('battleEnemyHero');
+ if(!boss)return;
+ const effect=document.createElement('div');
+ effect.className='battle-ability-fx '+(type||'power');
+ effect.textContent=symbol||'⚡';
+ boss.style.position='relative';
+ boss.appendChild(effect);
+ setTimeout(()=>effect.remove(),1250);
+}
+function applyBossShield(damage){
+ if(!state.battleBossShield)return damage;
+ state.battleBossShield=0;
+ return Math.max(1,Math.ceil(damage*0.65));
+}
 function enemyAttack(){
  if(!state.battleStarted)return;
 
@@ -2657,14 +2675,24 @@ function enemyAttack(){
   return;
  }
 
- // Урон босса увеличен в 2 раза; защита (если включена) уменьшает его вдвое.
- let baseDamage=Math.max(1,Number(enemy.atk)||1)*2;
+ // Каждая третья атака босса становится его личной способностью.
+ if(!state.battleBossAttackCount)state.battleBossAttackCount=0;
+ state.battleBossAttackCount++;
+ const bossAbility=getCreatureAbility(enemy);
+ const usesBossAbility=state.battleBossAttackCount%3===0;
+ let baseDamage=usesBossAbility?getAbilityDamage(enemy,bossAbility):Math.max(1,Number(enemy.atk)||1)*2;
  let damage=state.battleDefending?Math.ceil(baseDamage/2):baseDamage;
-  if(state.battleTeamShield){damage=Math.ceil(damage*0.65);state.battleTeamShield=0;}
+ if(state.battleTeamShield){damage=Math.ceil(damage*0.65);state.battleTeamShield=0;}
+ if(usesBossAbility&&bossAbility.type==='support'){
+  const maxBossHp=creatureMaxHp(enemy);
+  state.battleEnemyHp=Math.min(maxBossHp,(Number(state.battleEnemyHp)||0)+Math.ceil(maxBossHp*0.08));
+ }
+ if(usesBossAbility&&bossAbility.type==='guard')state.battleBossShield=1;
  state.battlePlayerHp[targetId]=Math.max(0,state.battlePlayerHp[targetId]-damage);
 
  let fighter=creatures.find(c=>c&&String(c.id)===String(targetId));
- document.getElementById('battleLog').textContent=
+ document.getElementById('battleLog').textContent=usesBossAbility?
+ '☠️ '+enemy.name+' использует «'+bossAbility.name+'» и наносит '+damage+' урона!':
  '☠️ '+enemy.name+' атакует '+fighter.name+' и наносит '+damage+' урона!';
 
  state.battleDefending=false;
@@ -2673,6 +2701,7 @@ function enemyAttack(){
  const struckCard=document.querySelector('[data-fighter-id="'+targetId+'"]');
  const bossHero=document.getElementById('battleEnemyHero');
  if(bossHero){bossHero.classList.remove('boss-attacking');void bossHero.offsetWidth;bossHero.classList.add('boss-attacking');}
+ if(usesBossAbility)playBossAbilityAnimation(bossAbility.type,bossAbility.symbol);
  if(struckCard){
   struckCard.classList.remove('struck');void struckCard.offsetWidth;struckCard.classList.add('struck');
   const damageLabel=document.createElement('div');
