@@ -758,11 +758,11 @@ body.battle-screen::before{
 #battleEnemyHero .battle-fighter-art{height:120px;font-size:72px;border-color:#e15a45;background:radial-gradient(circle at 50% 40%,#a94b35,#25121b 74%);box-shadow:0 0 24px #ff4a3044}
 .battle-team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:end;min-height:190px;padding:12px 2px 4px}
 .battle-fighter-card{min-width:0;padding:5px 3px 7px;border-radius:12px;transform-origin:50% 100%;position:relative;z-index:1}
-.battle-fighter-card:nth-child(1){transform:rotate(-10deg) translateY(13px)}
-.battle-fighter-card:nth-child(2){transform:rotate(-5deg) translateY(5px)}
-.battle-fighter-card:nth-child(3){transform:translateY(0)}
-.battle-fighter-card:nth-child(4){transform:rotate(5deg) translateY(5px)}
-.battle-fighter-card:nth-child(5){transform:rotate(10deg) translateY(13px)}
+.battle-fighter-card:nth-child(1){--fan-transform:rotate(-10deg) translateY(13px);transform:var(--fan-transform)}
+.battle-fighter-card:nth-child(2){--fan-transform:rotate(-5deg) translateY(5px);transform:var(--fan-transform)}
+.battle-fighter-card:nth-child(3){--fan-transform:translateY(0);transform:var(--fan-transform)}
+.battle-fighter-card:nth-child(4){--fan-transform:rotate(5deg) translateY(5px);transform:var(--fan-transform)}
+.battle-fighter-card:nth-child(5){--fan-transform:rotate(10deg) translateY(13px);transform:var(--fan-transform)}
 .battle-fighter-card .battle-fighter-art{height:58px;font-size:34px;border-width:1px}
 .battle-fighter-card .battle-fighter-name{font-size:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.1;min-height:22px}
 .battle-fighter-card .battle-fighter-stats{font-size:8px;line-height:1.2}
@@ -772,7 +772,7 @@ body.battle-screen::before{
 .battle-enemy-hero.boss-attacking{z-index:20;animation:bossRushCard calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
 .battle-enemy-hero.hit{animation:battleBossHit calc(.48s * var(--battle-duration)) ease}
 .battle-damage-pop{z-index:30}
-@keyframes cardRushBoss{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-125px) scale(1.13) rotate(0);filter:brightness(1.4)}62%{transform:translateY(-125px) scale(1.13) rotate(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes cardRushBoss{0%{transform:var(--fan-transform,translateY(0)) scale(1)}38%{transform:translateY(-125px) scale(1.13) rotate(0);filter:brightness(1.4)}62%{transform:translateY(-125px) scale(1.13) rotate(0)}100%{transform:var(--fan-transform,translateY(0)) scale(1)}}
 @keyframes bossRushCard{0%{transform:translateY(0) scale(1)}38%{transform:translateY(125px) scale(1.12);filter:brightness(1.4)}62%{transform:translateY(125px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
 @keyframes cardBossImpact{0%,100%{filter:brightness(1);translate:0 0}25%{filter:brightness(2) sepia(1);translate:0 7px}55%{filter:brightness(1.4);translate:0 -4px}}
 @media(max-width:380px){
