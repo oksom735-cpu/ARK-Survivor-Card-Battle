@@ -749,7 +749,7 @@ body.battle-screen::before{
 .battle-auto-status{padding:12px;text-align:center;border:1px solid #c99a45;border-radius:10px;background:#101f30;color:#ffe5ad;font-weight:900;letter-spacing:1px}
 
 /* Уникальные эффекты способностей */
-.battle-ability-fx{position:absolute;left:50%;top:46%;z-index:40;pointer-events:none;font-size:76px;line-height:1;text-align:center;filter:drop-shadow(0 5px 8px #000);transform:translate(-50%,-50%)}
+.battle-ability-fx{position:absolute;left:50%;top:-12px;z-index:60;pointer-events:none;font-size:58px;line-height:1;text-align:center;filter:drop-shadow(0 5px 8px #000);transform:translate(-50%,-50%)}
 .battle-ability-fx.double{animation:abilityDouble .85s ease-out forwards}
 .battle-ability-fx.guard{animation:abilityShield 1.15s ease-out forwards}
 .battle-ability-fx.heavy{animation:abilityHeavy .9s ease-out forwards}
@@ -2490,7 +2490,7 @@ function runBattleAutoTurn(){
  if(boss){boss.classList.remove('hit');void boss.offsetWidth;boss.classList.add('hit');}
  const pop=document.createElement('div');pop.className='battle-damage-pop';pop.textContent='-'+damage;
  const hero=document.getElementById('battleEnemyHero');if(hero){hero.style.position='relative';hero.appendChild(pop);setTimeout(()=>pop.remove(),800);}
- document.getElementById('battleLog').textContent=usesAbility?'✨ '+fighter.name+' использует «'+ability.name+'» и наносит '+damage+' урона!':'⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
+ document.getElementById('battleLog').textContent='⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
  save();
  if(state.battleEnemyHp<=0){finishBossBattle(enemy);return;}
  // После каждой атаки игрока босс немедленно отвечает.
