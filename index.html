@@ -814,6 +814,31 @@ button:focus-visible {
   -webkit-tap-highlight-color: transparent !important;
   -webkit-touch-callout: none;
 }
+
+/* Единый стиль кнопок как на главном меню: только иконка и текст, без подложки */
+button,
+button:hover,
+button:focus,
+button:focus-visible,
+button:active,
+button:disabled {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  filter: none !important;
+}
+button::before,
+button::after {
+  box-shadow: none !important;
+  background: none !important;
+}
+button {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
 </style>
 </head>
 <body>
