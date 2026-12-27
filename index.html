@@ -731,6 +731,7 @@ body.battle-screen::before{
 .battle-fighter-card .battle-fighter-art{height:76px;font-size:43px;border-color:#66839a}
 .battle-fighter-card .battle-fighter-name{font-size:13px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .battle-fighter-card .battle-fighter-stats{font-size:10px;margin-top:4px}
+.battle-fighter-card .battle-fighter-stats{line-height:1.45}
 .battle-log{min-height:58px;margin:12px 0;padding:12px;border:1px solid #c99a45;border-radius:11px;background:#050d18ed;color:#ffe9b9;font-size:13px;text-align:center}
 .battle-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .battle-actions button{min-width:0;padding:11px 4px;font-size:11px;border-color:#c99a45;background:linear-gradient(180deg,#31516a,#102236)}
@@ -2397,7 +2398,7 @@ function renderBattleFields(){
   document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОИ КАРТЫ — БОЕВОЙ ВЕЕР</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
    let fighter=creatures.find(x=>x&&String(x.id)===String(id));if(!fighter)return '';
    let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
-   return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
+   return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'<br>✨ '+getCreatureAbility(fighter).name+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
   }).join('')+'</div>';
  }
 let battleSpeed=1;
@@ -2413,6 +2414,24 @@ function cycleBattleSpeed(){
 }
 window.cycleBattleSpeed=cycleBattleSpeed;
 
+function getCreatureAbility(creature){
+ const key=String((creature&&creature.id)||'')+' '+String((creature&&creature.name)||'');
+ if(/spino|спинозавр/i.test(key))return {type:'double',name:'Двойной укус'};
+ if(/bronto|бронтозавр|trike|трицератопс|ankylo|анкилозавр|mammoth|мамонт|turtle|черепах/i.test(key))return {type:'guard',name:'Крепкая броня'};
+ if(/rex|тираннозавр|гиганот|giga/i.test(key))return {type:'heavy',name:'Сокрушительный укус'};
+ if(/raptor|раптор/i.test(key))return {type:'rapid',name:'Шквал когтей'};
+ if(/wyvern|виверн|dragon|дракон|phoenix|феникс/i.test(key))return {type:'fire',name:'Огненное дыхание'};
+ if(/dodo|додо|паразаур|parasaur/i.test(key))return {type:'support',name:'Боевой клич'};
+ return {type:'power',name:'Сильный удар'};
+}
+function getAbilityDamage(fighter,ability){
+ const atk=Math.max(1,Number(fighter.atk)||1);
+ if(ability.type==='double')return Math.round(atk*0.7)*2;
+ if(ability.type==='heavy')return Math.round(atk*1.65);
+ if(ability.type==='rapid')return Math.round(atk*0.55)*3;
+ if(ability.type==='fire')return Math.round(atk*1.4);
+ return Math.round(atk*1.25);
+}
 function runBattleAutoTurn(){
  if(!state.battleStarted)return;
  const enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
@@ -2423,7 +2442,18 @@ function runBattleAutoTurn(){
  const fighterId=alive[state.battleAutoIndex++];
  const fighter=creatures.find(c=>c&&String(c.id)===String(fighterId));
  if(!fighter){setTimeout(runBattleAutoTurn,250/battleSpeed);return;}
- const damage=Math.max(0,Number(fighter.atk)||0);
+ if(!state.battleAttackCounts||typeof state.battleAttackCounts!=='object')state.battleAttackCounts={};
+ state.battleAttackCounts[fighterId]=(Number(state.battleAttackCounts[fighterId])||0)+1;
+ const ability=getCreatureAbility(fighter);
+ const usesAbility=state.battleAttackCounts[fighterId]%3===0;
+ let damage=usesAbility?getAbilityDamage(fighter,ability):Math.max(1,Number(fighter.atk)||1);
+ if(usesAbility&&ability.type==='support'){
+  state.battleTeam.forEach(id=>{
+   const ally=creatures.find(c=>c&&String(c.id)===String(id));
+   if(ally&&Number(state.battlePlayerHp[id])>0)state.battlePlayerHp[id]=Math.min(creatureMaxHp(ally),state.battlePlayerHp[id]+Math.ceil(creatureMaxHp(ally)*0.08));
+  });
+ }
+ if(usesAbility&&ability.type==='guard')state.battleTeamShield=1;
  state.battleEnemyHp=Math.max(0,state.battleEnemyHp-damage);
  renderBattleFields();
  const card=document.querySelector('[data-fighter-id="'+fighterId+'"]');
@@ -2432,7 +2462,7 @@ function runBattleAutoTurn(){
  if(boss){boss.classList.remove('hit');void boss.offsetWidth;boss.classList.add('hit');}
  const pop=document.createElement('div');pop.className='battle-damage-pop';pop.textContent='-'+damage;
  const hero=document.getElementById('battleEnemyHero');if(hero){hero.style.position='relative';hero.appendChild(pop);setTimeout(()=>pop.remove(),800);}
- document.getElementById('battleLog').textContent='⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
+ document.getElementById('battleLog').textContent=usesAbility?'✨ '+fighter.name+' использует «'+ability.name+'» и наносит '+damage+' урона!':'⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
  save();
  if(state.battleEnemyHp<=0){finishBossBattle(enemy);return;}
  // После каждой атаки игрока босс немедленно отвечает.
@@ -2458,6 +2488,8 @@ function startBattle(){
   }
   state.battleTeam=fighters.map(c=>c.id);
   state.battlePlayerHp={};
+  state.battleAttackCounts={};
+  state.battleTeamShield=0;
   state.battleLastTargetId='';
   fighters.forEach(c=>{state.battlePlayerHp[c.id]=creatureMaxHp(c);});
   state.battleEnemyHp=creatureMaxHp(enemy);
@@ -2547,6 +2579,7 @@ function enemyAttack(){
  // Урон босса увеличен в 2 раза; защита (если включена) уменьшает его вдвое.
  let baseDamage=Math.max(1,Number(enemy.atk)||1)*2;
  let damage=state.battleDefending?Math.ceil(baseDamage/2):baseDamage;
+  if(state.battleTeamShield){damage=Math.ceil(damage*0.65);state.battleTeamShield=0;}
  state.battlePlayerHp[targetId]=Math.max(0,state.battlePlayerHp[targetId]-damage);
 
  let fighter=creatures.find(c=>c&&String(c.id)===String(targetId));
