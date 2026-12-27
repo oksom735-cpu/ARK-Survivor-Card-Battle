@@ -747,6 +747,44 @@ body.battle-screen::before{
 .battle-fighter-card{position:relative}
 .battle-auto-status{padding:12px;text-align:center;border:1px solid #c99a45;border-radius:10px;background:#101f30;color:#ffe5ad;font-weight:900;letter-spacing:1px}
 
+/* Новая арена: босс сверху, команда веером снизу */
+#battleArena{overflow:visible;position:relative}
+#battleEnemyField{order:1;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+#battlePlayerField{order:3;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+#battleLog{order:4}
+#battleActions{order:5}
+#battleEnemyField .battle-field-label{color:#ffb5a8}
+#battleEnemyHero{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;max-width:440px;margin:0 auto;width:100%;transform-origin:center}
+#battleEnemyHero .battle-fighter-art{height:120px;font-size:72px;border-color:#e15a45;background:radial-gradient(circle at 50% 40%,#a94b35,#25121b 74%);box-shadow:0 0 24px #ff4a3044}
+.battle-team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:end;min-height:190px;padding:12px 2px 4px}
+.battle-fighter-card{min-width:0;padding:5px 3px 7px;border-radius:12px;transform-origin:50% 100%;position:relative;z-index:1}
+.battle-fighter-card:nth-child(1){transform:rotate(-10deg) translateY(13px)}
+.battle-fighter-card:nth-child(2){transform:rotate(-5deg) translateY(5px)}
+.battle-fighter-card:nth-child(3){transform:translateY(0)}
+.battle-fighter-card:nth-child(4){transform:rotate(5deg) translateY(5px)}
+.battle-fighter-card:nth-child(5){transform:rotate(10deg) translateY(13px)}
+.battle-fighter-card .battle-fighter-art{height:58px;font-size:34px;border-width:1px}
+.battle-fighter-card .battle-fighter-name{font-size:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.1;min-height:22px}
+.battle-fighter-card .battle-fighter-stats{font-size:8px;line-height:1.2}
+.battle-fighter-card .battle-hp-track{height:7px;margin-top:5px}
+.battle-fighter-card.attacking{z-index:20;animation:cardRushBoss calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
+.battle-fighter-card.struck{z-index:20;animation:cardBossImpact calc(.65s * var(--battle-duration)) ease both}
+.battle-enemy-hero.boss-attacking{z-index:20;animation:bossRushCard calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
+.battle-enemy-hero.hit{animation:battleBossHit calc(.48s * var(--battle-duration)) ease}
+.battle-damage-pop{z-index:30}
+@keyframes cardRushBoss{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-125px) scale(1.13) rotate(0);filter:brightness(1.4)}62%{transform:translateY(-125px) scale(1.13) rotate(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes bossRushCard{0%{transform:translateY(0) scale(1)}38%{transform:translateY(125px) scale(1.12);filter:brightness(1.4)}62%{transform:translateY(125px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+@keyframes cardBossImpact{0%,100%{filter:brightness(1);translate:0 0}25%{filter:brightness(2) sepia(1);translate:0 7px}55%{filter:brightness(1.4);translate:0 -4px}}
+@media(max-width:380px){
+ .battle-enemy-hero{grid-template-columns:82px minmax(0,1fr)}
+ #battleEnemyHero .battle-fighter-art{height:94px;font-size:56px}
+ .battle-team-grid{gap:1px;padding-left:0;padding-right:0}
+ .battle-fighter-card{padding:4px 2px}
+ .battle-fighter-card .battle-fighter-art{height:48px;font-size:28px}
+ .battle-fighter-card .battle-fighter-name{font-size:9px}
+ .battle-fighter-card .battle-fighter-stats{font-size:7px}
+}
+
 /* Battle speed: animations follow the selected battle pace */
 #battleArena{--battle-duration:1}
 #battleArena .battle-fighter-card.attacking{animation-duration:calc(.65s * var(--battle-duration))}
@@ -2344,18 +2382,17 @@ function renderBattleTeam(){
  'Оберіть супротивника для битви.';
 }
 function renderBattleFields(){
- let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
- const enemyMax=enemy?creatureMaxHp(enemy):1, enemyHp=Math.max(0,Number(state.battleEnemyHp)||0);
- const enemyPct=Math.max(0,Math.min(100,enemyHp/enemyMax*100));
- document.getElementById('battleEnemyField').innerHTML=enemy?
-  '<div class="battle-field-label">☠️ БОСС-СУПРОТИВНИК</div><div class="battle-enemy-hero" id="battleEnemyHero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
- document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОЯ КОМАНДА</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
-  let fighter=creatures.find(x=>x&&String(x.id)===String(id));if(!fighter)return '';
-  let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
-  return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
- }).join('')+'</div>';
-}
-
+  let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
+  const enemyMax=enemy?creatureMaxHp(enemy):1, enemyHp=Math.max(0,Number(state.battleEnemyHp)||0);
+  const enemyPct=Math.max(0,Math.min(100,enemyHp/enemyMax*100));
+  document.getElementById('battleEnemyField').innerHTML=enemy?
+   '<div class="battle-field-label">☠️ БОСС — ВЕРХ АРЕНЫ</div><div class="battle-enemy-hero" id="battleEnemyHero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
+  document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОИ КАРТЫ — БОЕВОЙ ВЕЕР</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
+   let fighter=creatures.find(x=>x&&String(x.id)===String(id));if(!fighter)return '';
+   let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
+   return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
+  }).join('')+'</div>';
+ }
 let battleSpeed=1;
 function updateBattleSpeed(){
  const arena=document.getElementById("battleArena");
@@ -2513,8 +2550,10 @@ function enemyAttack(){
 
  renderBattleFields();
  const struckCard=document.querySelector('[data-fighter-id="'+targetId+'"]');
+ const bossHero=document.getElementById('battleEnemyHero');
+ if(bossHero){bossHero.classList.remove('boss-attacking');void bossHero.offsetWidth;bossHero.classList.add('boss-attacking');}
  if(struckCard){
-  struckCard.classList.remove('attacking');void struckCard.offsetWidth;struckCard.classList.add('attacking');
+  struckCard.classList.remove('struck');void struckCard.offsetWidth;struckCard.classList.add('struck');
   const damageLabel=document.createElement('div');
   damageLabel.className='damage-number';
   damageLabel.textContent='-'+damage;
