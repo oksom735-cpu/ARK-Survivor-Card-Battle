@@ -382,7 +382,7 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 .antique-card-heading{text-align:center;padding:7px 3px;color:#f5d994;background:linear-gradient(90deg,#382013,#70431e,#382013);border:1px solid #d6b56c;font-family:Georgia,serif;font-size:11px;font-weight:1000;letter-spacing:1.2px;text-shadow:0 2px 2px #000}
 .antique-card-art{height:170px;position:relative;display:grid;place-items:center;margin:7px 2px;border:5px ridge #79502c;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 35%,var(--biome1),var(--biome2) 68%,#102b38);box-shadow:inset 0 0 18px #0009,0 2px 4px #0008;overflow:hidden}
 .antique-card-sun{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ffffff66,transparent 56%),linear-gradient(0deg,#07101a88,transparent 60%)}
-.antique-card-creature{position:relative;z-index:1;font-size:86px;filter:drop-shadow(0 7px 5px #000b)}
+.antique-card-creature{position:relative;z-index:1;display:grid;place-items:center;width:100%;height:100%;font-size:86px;filter:drop-shadow(0 7px 5px #000b)}
 .antique-card-creature-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px #000b)}
 .antique-card-biome{position:absolute;bottom:5px;left:0;right:0;text-align:center;color:#fff4cf;font: bold 9px Georgia,serif;text-shadow:0 2px 4px #000}
 .antique-card-name{margin:2px 0 0;padding:7px 4px 2px;text-align:center;color:#482b18;font:900 20px Georgia,serif;text-shadow:0 1px #fff1c7}
@@ -2254,7 +2254,7 @@ function card(c,count=0,showBossSelect=true){
   <div class="card-face card-front">
    <div class="antique-card-frame">
     <div class="antique-card-heading">${isBoss?'☠ ARK · BOSS':'ARK · SURVIVOR'}</div>
-    <div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}${COMMON_CREATURE_IMAGES[c.id]?`<img class="antique-card-creature-image" src="assets/common-creatures/${COMMON_CREATURE_IMAGES[c.id]}" alt="${c.name}" onerror="this.remove()">`:''}</span></div>
+    <div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${COMMON_CREATURE_IMAGES[c.id]?`<img class="antique-card-creature-image" src="assets/common-creatures/${COMMON_CREATURE_IMAGES[c.id]}" alt="${c.name}" onerror="this.replaceWith(document.createTextNode(${JSON.stringify("🦖")}))">`:(c.emoji||"🦖")}</span></div>
     <div class="antique-card-name">${c.name}</div>
     <div class="antique-card-type">${c.rarity} · Рівень ${c.level}</div>
     <div class="antique-card-power">⚔ ${c.atk}　 ♥ ${hp}</div>
