@@ -1019,6 +1019,28 @@ button {
   #battleArena .battle-fighter-card .battle-fighter-art{height:76px}
 }
 
+
+/* Подгонка боевой арены и веера карт под ширину телефона */
+@media(max-width:600px){
+  #battleArena{
+    width:calc(100% - 3px);
+    margin-left:3px;
+    margin-right:0;
+  }
+  .battle-team-grid{
+    margin-left:2px;
+    margin-right:2px;
+  }
+  .battle-fighter-card{
+    width:36%;
+  }
+  .battle-fighter-card:nth-child(1){--fan-x:-85%;--fan-rotate:-12deg;--fan-y:13px}
+  .battle-fighter-card:nth-child(2){--fan-x:-42%;--fan-rotate:-6deg;--fan-y:5px}
+  .battle-fighter-card:nth-child(3){--fan-x:0%;--fan-rotate:0deg;--fan-y:0px}
+  .battle-fighter-card:nth-child(4){--fan-x:42%;--fan-rotate:6deg;--fan-y:5px}
+  .battle-fighter-card:nth-child(5){--fan-x:85%;--fan-rotate:12deg;--fan-y:13px}
+}
+
 </style>
 </head>
 <body>
