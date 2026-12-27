@@ -2562,8 +2562,21 @@ function getCreatureAbility(creature){
  };
  return {type:a[0],name:creatureName+uniqueNames[a[0]],symbol:a[2]};
 }
+function getBossAbilityRule(boss){
+ const ids=Array.from(BOSS_IDS);
+ const index=ids.indexOf(String(boss&&boss.id));
+ if(index<0)return {multiplier:1.65,effect:'impact',name:'Особый удар'};
+ const effects=['cleave','drain','pierce','fortify','poison','execute','fury','mark','shock','regenerate'];
+ const names=['Разрушительная волна','Похищение жизненной силы','Пробивающий удар','Абсолютная броня','Ядовитое клеймо','Казнь ослабленных','Ярость титана','Метка добычи','Сотрясение арены','Первобытное восстановление'];
+ const slot=index%effects.length;
+ return {multiplier:1.45+(index%11)*0.075,effect:effects[slot],name:names[slot],signature:index+1};
+}
 function getAbilityDamage(fighter,ability){
  const atk=Math.max(1,Number(fighter.atk)||1);
+ if(isBossCreature(fighter)){
+  const rule=getBossAbilityRule(fighter);
+  return Math.round(atk*rule.multiplier);
+ }
  if(ability.type==='double')return Math.round(atk*0.7)*2;
  if(ability.type==='heavy')return Math.round(atk*1.65);
  if(ability.type==='rapid')return Math.round(atk*0.55)*3;
@@ -2750,19 +2763,29 @@ function enemyAttack(){
  state.battleBossAttackCount++;
  const bossAbility=getCreatureAbility(enemy);
  const usesBossAbility=state.battleBossAttackCount%3===0;
+ const bossRule=usesBossAbility?getBossAbilityRule(enemy):null;
  let baseDamage=Math.ceil(usesBossAbility?getAbilityDamage(enemy,bossAbility):Math.max(1,Number(enemy.atk)||1)*2);
  let damage=state.battleDefending?Math.ceil(baseDamage/2):baseDamage;
- if(state.battleTeamShield){damage=Math.ceil(damage*0.65);state.battleTeamShield=0;}
- if(usesBossAbility&&bossAbility.type==='support'){
+ if(usesBossAbility&&bossRule&&bossRule.effect==='pierce')damage=Math.ceil(baseDamage*1.18);
+ if(state.battleTeamShield&&!(usesBossAbility&&bossRule&&bossRule.effect==='pierce')){damage=Math.ceil(damage*0.65);state.battleTeamShield=0;}
+ if(usesBossAbility&&bossRule){
   const maxBossHp=creatureMaxHp(enemy);
-  state.battleEnemyHp=Math.min(maxBossHp,(Number(state.battleEnemyHp)||0)+Math.ceil(maxBossHp*0.08));
+  if(bossRule.effect==='drain'||bossRule.effect==='regenerate')state.battleEnemyHp=Math.min(maxBossHp,(Number(state.battleEnemyHp)||0)+Math.ceil(maxBossHp*(bossRule.effect==='drain'?0.055:0.11)));
+  if(bossRule.effect==='fortify')state.battleBossShield=2;
+  if(bossRule.effect==='poison')damage+=Math.ceil((Number(enemy.atk)||1)*0.35);
+  if(bossRule.effect==='execute'&&Number(state.battlePlayerHp[targetId])<creatureMaxHp(fighter)*0.35)damage=Math.ceil(damage*1.65);
+  if(bossRule.effect==='fury')damage=Math.ceil(damage*1.3);
+  if(bossRule.effect==='mark')state.battleMarkedTarget=targetId;
+  if(bossRule.effect==='shock')damage=Math.ceil(damage*1.22);
+  if(bossRule.effect==='cleave'){
+   state.battleTeam.forEach(id=>{if(id!==targetId&&Number(state.battlePlayerHp[id])>0)state.battlePlayerHp[id]=Math.max(0,state.battlePlayerHp[id]-Math.ceil(damage*0.35));});
+  }
  }
- if(usesBossAbility&&bossAbility.type==='guard')state.battleBossShield=1;
  state.battlePlayerHp[targetId]=Math.max(0,state.battlePlayerHp[targetId]-damage);
 
  let fighter=creatures.find(c=>c&&String(c.id)===String(targetId));
  document.getElementById('battleLog').textContent=usesBossAbility?
- '☠️ '+enemy.name+' использует «'+bossAbility.name+'» и наносит '+damage+' урона!':
+ '☠️ '+enemy.name+' использует «'+bossAbility.name+'» · '+bossRule.name+' и наносит '+damage+' урона!':
  '☠️ '+enemy.name+' атакует '+fighter.name+' и наносит '+damage+' урона!';
 
  state.battleDefending=false;
