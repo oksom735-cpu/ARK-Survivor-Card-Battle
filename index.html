@@ -2215,6 +2215,7 @@ function startBattle(){
   }
   state.battleTeam=fighters.map(c=>c.id);
   state.battlePlayerHp={};
+  state.battleLastTargetId='';
   fighters.forEach(c=>{state.battlePlayerHp[c.id]=creatureMaxHp(c);});
   state.battleEnemyHp=creatureMaxHp(enemy);
   state.battleTurn='auto';
@@ -2291,7 +2292,15 @@ function enemyAttack(){
  let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
  if(!enemy)return;
 
- let targetId=state.battleTeam.find(id=>state.battlePlayerHp[id]>0);
+ const aliveTargets=state.battleTeam.filter(id=>Number(state.battlePlayerHp[id])>0);
+ let targetId='';
+ if(aliveTargets.length){
+  // Босс случайно выбирает живую карту, избегая предыдущую цель, если есть выбор.
+  let choices=aliveTargets.filter(id=>String(id)!==String(state.battleLastTargetId));
+  if(!choices.length)choices=aliveTargets;
+  targetId=choices[Math.floor(Math.random()*choices.length)];
+  state.battleLastTargetId=targetId;
+ }
 
  if(!targetId){
   state.battleStarted=false;
