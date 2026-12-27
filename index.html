@@ -753,6 +753,25 @@ body.battle-screen::before{
 #battleArena .battle-enemy-hero.hit{animation-duration:calc(.48s * var(--battle-duration))}
 #battleArena .battle-damage-pop{animation-duration:calc(.75s * var(--battle-duration))}
 
+/* Убираем синюю подложку/тень под всеми кнопками, сохраняя их собственный синий фон */
+button,
+button:hover,
+button:focus,
+button:focus-visible,
+button:active,
+button:disabled{
+  box-shadow:none!important;
+  outline:none!important;
+  filter:none;
+}
+button::before,
+button::after{
+  box-shadow:none!important;
+}
+#mainMenu button:active{
+  transform:none;
+}
+
 /* Remove decorative frames from buttons in every section */
 button,
 button:hover,
