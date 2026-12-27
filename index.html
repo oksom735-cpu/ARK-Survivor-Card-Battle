@@ -2174,7 +2174,7 @@ function runBattleAutoTurn(){
  if(!enemy)return;
  const alive=state.battleTeam.filter(id=>Number(state.battlePlayerHp[id])>0);
  if(!alive.length){state.battleStarted=false;document.getElementById('battleLog').textContent='💀 Поражение! Вся команда повержена.';save();return;}
- if(state.battleAutoIndex>=alive.length){state.battleAutoIndex=0;enemyAttack();return;}
+ if(state.battleAutoIndex>=alive.length){state.battleAutoIndex=0;}
  const fighterId=alive[state.battleAutoIndex++];
  const fighter=creatures.find(c=>c&&String(c.id)===String(fighterId));
  if(!fighter){setTimeout(runBattleAutoTurn,250/battleSpeed);return;}
