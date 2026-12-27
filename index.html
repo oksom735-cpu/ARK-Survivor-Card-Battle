@@ -804,6 +804,16 @@ button::after{
   transform:none!important;
 }
 /* Единый ровный синий фон всех кнопок */
+
+/* Убираем синюю подсветку касания Android WebView, не меняя сами кнопки */
+button,
+button *,
+button:active,
+button:focus,
+button:focus-visible {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none;
+}
 </style>
 </head>
 <body>
