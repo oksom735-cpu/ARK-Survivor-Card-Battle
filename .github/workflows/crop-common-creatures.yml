@@ -1,6 +1,7 @@
 name: Crop Common Creature Images
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '.github/workflows/crop-common-creatures.yml'
