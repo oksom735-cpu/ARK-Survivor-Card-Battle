@@ -2237,7 +2237,7 @@ const BOSS_IDS = new Set(["broodmother","moeder","dragon_boss","megapithecus","o
 function isBossCreature(c){return !!c&&(c.rarity==='Бос'||BOSS_IDS.has(c.id));}
 function creatureMaxHp(c){return c.hp*(isBossCreature(c)?200:100);}
 const creatureImages={
-rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0){
+rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};function card(c,count=0,showBossSelect=true){
  let isBoss=isBossCreature(c),hp=creatureMaxHp(c);
  let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
@@ -2272,7 +2272,7 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};functi
   </div>
  </div>
  </article>
- ${isBoss?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}" style="pointer-events:auto;touch-action:manipulation">⚔️ ВЫБРАТЬ БОССА</button>`:''}
+ ${isBoss&&showBossSelect?`<button type="button" class="boss-arena-select" data-select-boss="${c.id}" style="pointer-events:auto;touch-action:manipulation">⚔️ ВЫБРАТЬ БОССА</button>`:''}
  </div>`;
 }
 function handleCardTap(card){
@@ -2368,12 +2368,12 @@ function renderEncyclopedia(){
  'Бос':['Бос'],
  'Рідкісна':['Рідкісна']
 };
-let matchesRarity=currentEncyclopediaRarity==='Бос'?isBossCreature(c):rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
+let matchesRarity=currentEncyclopediaRarity==='Бос'?isBossCreature(c):!isBossCreature(c)&&rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
   let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
   return matchesRarity&&matchesSearch;
  });
  document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
- document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">У цьому розділі поки немає карток.</div>';
+ document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">У цьому розділі поки немає карток.</div>';
 }
 function showMainMenu(){
  document.getElementById('mainMenu').classList.remove('hidden');
