@@ -847,6 +847,30 @@ button {
   font-size: 15px !important;
 }
 
+
+/* НОВАЯ КОМПОНОВКА БОЕВОЙ АРЕНЫ */
+#battleArenaTab{padding:10px 8px 28px!important}
+#battleArena.battle-arena{margin:4px 0 22px;padding:14px 10px 16px;border:1px solid #b98b45;border-radius:22px;background:radial-gradient(ellipse at 50% 38%,#25445cbb 0%,#10263bdc 48%,#06111def 100%);box-shadow:0 12px 34px #000b,inset 0 0 28px #0008}
+#battleArena>h2{margin:3px 0 12px;padding:8px 4px 13px;text-align:center;color:#ffe3a5;font-size:22px;letter-spacing:1px;text-shadow:0 2px 12px #e58c2c99}
+#battleArena>#battleEnemyField{min-height:178px;margin:12px 0 14px;padding:14px 12px;border:1px solid #b94e43;border-radius:18px;background:radial-gradient(ellipse at 25% 45%,#753b33aa,transparent 60%),linear-gradient(145deg,#291b27ee,#0b1726f5);box-shadow:inset 0 0 24px #0009,0 5px 18px #0007}
+#battleArena>#battlePlayerField{min-height:190px;margin:14px 0;padding:14px 10px;border:1px solid #527e9c;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#28516a88,transparent 68%),linear-gradient(145deg,#102b40ee,#071522f5);box-shadow:inset 0 0 22px #0009,0 5px 18px #0007}
+#battleArena .battle-field-label{margin:0 0 12px;font-size:12px;letter-spacing:2.5px;color:#e2edf8}
+#battleArena .battle-enemy-hero{grid-template-columns:minmax(105px,34%) minmax(0,1fr);gap:14px}
+#battleArena .battle-enemy-hero .battle-fighter-art{height:128px;border:2px solid #d09b4b;border-radius:16px;background:radial-gradient(circle at 50% 38%,#a16c4d,#1a2939 74%);box-shadow:0 0 22px #d08b3b55}
+#battleArena .battle-fighter-name{font-size:19px}
+#battleArena .battle-fighter-stats{font-size:13px;line-height:1.5}
+#battleArena .battle-hp-track{height:14px;margin-top:10px}
+#battleArena .battle-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#battleArena .battle-fighter-card{padding:9px;border:1px solid #66859b;border-radius:15px;background:linear-gradient(150deg,#1b3b50f2,#091522f5);box-shadow:0 5px 14px #0008}
+#battleArena .battle-fighter-card .battle-fighter-art{height:88px;border-radius:12px}
+#battleArena .battle-fighter-card .battle-fighter-name{font-size:13px}
+#battleArena .battle-fighter-card .battle-fighter-stats{font-size:11px}
+#battleArena #battleLog{min-height:58px;margin:14px 0 10px;border:1px solid #a9854c;border-radius:14px;background:#050d18ef;box-shadow:inset 0 0 14px #0008;font-weight:700}
+#battleArena #battleActions{margin-top:8px;border-radius:13px}
+#battleArena>#battleSpeedButton{width:auto!important;min-width:190px;margin:0 auto 12px!important;padding:12px 22px!important;border-radius:24px;color:#ffe8b7;font-size:15px!important;font-weight:900}
+#battleArena>button[onclick*="battleTeam"]{width:auto!important;display:block;margin:0 auto 12px!important;padding:10px 18px!important;color:#e5f2ff;font-size:13px!important}
+@media(max-width:380px){#battleArena .battle-enemy-hero{grid-template-columns:88px minmax(0,1fr);gap:10px}#battleArena .battle-enemy-hero .battle-fighter-art{height:108px}#battleArena .battle-fighter-name{font-size:16px}#battleArena .battle-fighter-stats{font-size:11px}#battleArena .battle-fighter-card .battle-fighter-art{height:76px}}
+
 </style>
 </head>
 <body>
