@@ -2508,7 +2508,8 @@ function playBattleAbilityAnimation(type,fighterId){
  const symbols={double:'🦷',guard:'🛡️',heavy:'💥',rapid:'🐾',fire:'🔥',support:'💚',power:'⚡'};
  const effect=document.createElement('div');
  effect.className='battle-ability-fx '+(symbols[type]?type:'power');
- const abilityOwner=creatures.find(c=>c&&String(c.id)===String(fighterId));\n effect.textContent=(abilityOwner?getCreatureAbility(abilityOwner).symbol:null)||symbols[type]||symbols.power;
+ const abilityOwner=creatures.find(c=>c&&String(c.id)===String(fighterId));
+ effect.textContent=(abilityOwner?getCreatureAbility(abilityOwner).symbol:null)||symbols[type]||symbols.power;
  card.appendChild(effect);
  setTimeout(()=>effect.remove(),1250);
 }
