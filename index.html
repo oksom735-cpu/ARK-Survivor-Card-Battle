@@ -2190,7 +2190,8 @@ function runBattleAutoTurn(){
  document.getElementById('battleLog').textContent='⚔️ '+fighter.name+' атакует '+enemy.name+' и наносит '+damage+' урона!';
  save();
  if(state.battleEnemyHp<=0){finishBossBattle(enemy);return;}
- setTimeout(runBattleAutoTurn,850/battleSpeed);
+ // После каждой атаки игрока босс немедленно отвечает.
+ setTimeout(enemyAttack,850/battleSpeed);
 }
 
 function startBattle(){
@@ -2299,7 +2300,9 @@ function enemyAttack(){
   return;
  }
 
- let damage=state.battleDefending?Math.ceil(enemy.atk/2):enemy.atk;
+ // Урон босса увеличен в 2 раза; защита (если включена) уменьшает его вдвое.
+ let baseDamage=Math.max(1,Number(enemy.atk)||1)*2;
+ let damage=state.battleDefending?Math.ceil(baseDamage/2):baseDamage;
  state.battlePlayerHp[targetId]=Math.max(0,state.battlePlayerHp[targetId]-damage);
 
  let fighter=creatures.find(c=>c&&String(c.id)===String(targetId));
@@ -2318,8 +2321,8 @@ function enemyAttack(){
  }
 
  state.battleTurn='auto';
- state.battleAutoIndex=0;
  save();
+ // Следующая карта атакует только после ответного удара босса.
  if(state.battleStarted)setTimeout(runBattleAutoTurn,900/battleSpeed);
 }
 function useAbility(){
