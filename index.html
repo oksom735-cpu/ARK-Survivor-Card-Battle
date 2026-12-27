@@ -747,42 +747,49 @@ body.battle-screen::before{
 .battle-fighter-card{position:relative}
 .battle-auto-status{padding:12px;text-align:center;border:1px solid #c99a45;border-radius:10px;background:#101f30;color:#ffe5ad;font-weight:900;letter-spacing:1px}
 
-/* Новая арена: босс сверху, команда веером снизу */
-#battleArena{overflow:visible;position:relative}
-#battleEnemyField{order:1;min-height:170px;display:flex;flex-direction:column;justify-content:center}
-#battlePlayerField{order:3;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
-#battleLog{order:4}
-#battleActions{order:5}
-#battleEnemyField .battle-field-label{color:#ffb5a8}
-#battleEnemyHero{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;max-width:440px;margin:0 auto;width:100%;transform-origin:center}
-#battleEnemyHero .battle-fighter-art{height:120px;font-size:72px;border-color:#e15a45;background:radial-gradient(circle at 50% 40%,#a94b35,#25121b 74%);box-shadow:0 0 24px #ff4a3044}
-.battle-team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:end;min-height:190px;padding:12px 2px 4px}
-.battle-fighter-card{min-width:0;padding:5px 3px 7px;border-radius:12px;transform-origin:50% 100%;position:relative;z-index:1}
-.battle-fighter-card:nth-child(1){--fan-transform:rotate(-10deg) translateY(13px);transform:var(--fan-transform)}
-.battle-fighter-card:nth-child(2){--fan-transform:rotate(-5deg) translateY(5px);transform:var(--fan-transform)}
-.battle-fighter-card:nth-child(3){--fan-transform:translateY(0);transform:var(--fan-transform)}
-.battle-fighter-card:nth-child(4){--fan-transform:rotate(5deg) translateY(5px);transform:var(--fan-transform)}
-.battle-fighter-card:nth-child(5){--fan-transform:rotate(10deg) translateY(13px);transform:var(--fan-transform)}
-.battle-fighter-card .battle-fighter-art{height:58px;font-size:34px;border-width:1px}
-.battle-fighter-card .battle-fighter-name{font-size:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.1;min-height:22px}
-.battle-fighter-card .battle-fighter-stats{font-size:8px;line-height:1.2}
-.battle-fighter-card .battle-hp-track{height:7px;margin-top:5px}
-.battle-fighter-card.attacking{z-index:20;animation:cardRushBoss calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
-.battle-fighter-card.struck{z-index:20;animation:cardBossImpact calc(.65s * var(--battle-duration)) ease both}
-.battle-enemy-hero.boss-attacking{z-index:20;animation:bossRushCard calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
+/* Арена по образцу: крупный босс сверху и веер карт снизу */
+#battleArena{overflow:visible;position:relative;background:linear-gradient(180deg,#21130f 0%,#101b17 52%,#08140f 100%);border:3px solid #a97839;box-shadow:0 0 26px #e28a3555,inset 0 0 35px #000b}
+#battleEnemyField{min-height:0;margin:10px 0 20px;padding:16px 10px 22px;border:2px solid #9c6634;border-radius:18px;background:radial-gradient(ellipse at 50% 25%,#4b3425 0%,#201b19 55%,#100f12 100%);box-shadow:inset 0 0 28px #000b,0 0 16px #e28a3533}
+#battlePlayerField{min-height:300px;margin:14px 0 10px;padding:14px 2px 10px;border:2px solid #526d39;border-radius:18px;background:radial-gradient(ellipse at 50% 20%,#1b3820 0%,#102116 65%,#09130d 100%);box-shadow:inset 0 0 25px #000b}
+#battleEnemyField .battle-field-label{color:#ffe0ae;font-size:15px;letter-spacing:1px;text-shadow:0 2px 6px #000}
+#battlePlayerField .battle-field-label{color:#e4d59a;font-size:14px;letter-spacing:1px;text-shadow:0 2px 6px #000}
+#battleEnemyHero{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:310px;margin:0 auto;width:100%;padding:8px;border:3px solid #a97839;border-radius:22px;background:linear-gradient(145deg,#36251e,#171313 65%,#302018);box-shadow:0 0 20px #d58b3c55,inset 0 0 12px #000;transform-origin:50% 0}
+#battleEnemyHero .battle-fighter-art{height:205px;width:100%;font-size:112px;border:3px solid #ba8848;border-radius:15px 15px 5px 5px;background:radial-gradient(circle at 50% 40%,#496052,#17251f 72%);box-shadow:inset 0 0 24px #000a}
+#battleEnemyHero>div:last-child{padding:10px 8px 8px;text-align:center}
+#battleEnemyHero .battle-fighter-name{font-size:22px;color:#f4c77f}
+#battleEnemyHero .battle-fighter-stats{font-size:14px;margin-top:8px}
+#battleEnemyHero .battle-hp-track{height:15px;margin-top:12px}
+.battle-team-grid{position:relative;display:block;height:255px;min-height:255px;margin:4px 0 0;padding:0;overflow:visible}
+.battle-fighter-card{position:absolute;bottom:8px;left:50%;width:40%;min-width:0;min-height:190px;padding:6px 5px 9px;border:2px solid #927247;border-radius:15px;background:linear-gradient(155deg,#31443b,#17241f 60%,#101712);box-shadow:0 7px 14px #000b,inset 0 0 9px #b78a4b33;overflow:visible;transform-origin:50% 100%}
+.battle-fighter-card:nth-child(1){--fan-x:-92%;--fan-rotate:-15deg;--fan-y:15px;transform:translateX(-50%) translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rotate));z-index:1}
+.battle-fighter-card:nth-child(2){--fan-x:-46%;--fan-rotate:-7deg;--fan-y:5px;transform:translateX(-50%) translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rotate));z-index:2}
+.battle-fighter-card:nth-child(3){--fan-x:0%;--fan-rotate:0deg;--fan-y:0px;transform:translateX(-50%) translateY(var(--fan-y));z-index:3}
+.battle-fighter-card:nth-child(4){--fan-x:46%;--fan-rotate:7deg;--fan-y:5px;transform:translateX(-50%) translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rotate));z-index:4}
+.battle-fighter-card:nth-child(5){--fan-x:92%;--fan-rotate:15deg;--fan-y:15px;transform:translateX(-50%) translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rotate));z-index:5}
+.battle-fighter-card .battle-fighter-art{height:76px;font-size:48px;border:1px solid #b28a50;border-radius:9px;background:radial-gradient(circle at 50% 35%,#526d55,#17251d 75%)}
+.battle-fighter-card .battle-fighter-name{font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.12;min-height:26px;margin-top:6px}
+.battle-fighter-card .battle-fighter-stats{font-size:9px;line-height:1.2;margin-top:5px}
+.battle-fighter-card .battle-hp-track{height:8px;margin-top:6px}
+.battle-fighter-card.attacking{z-index:30;animation:cardRushBoss calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
+.battle-fighter-card.struck{z-index:30;animation:cardBossImpact calc(.65s * var(--battle-duration)) ease both}
+.battle-enemy-hero.boss-attacking{z-index:30;animation:bossRushCard calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both}
 .battle-enemy-hero.hit{animation:battleBossHit calc(.48s * var(--battle-duration)) ease}
-.battle-damage-pop{z-index:30}
-@keyframes cardRushBoss{0%{transform:var(--fan-transform,translateY(0)) scale(1)}38%{transform:translateY(-125px) scale(1.13) rotate(0);filter:brightness(1.4)}62%{transform:translateY(-125px) scale(1.13) rotate(0)}100%{transform:var(--fan-transform,translateY(0)) scale(1)}}
-@keyframes bossRushCard{0%{transform:translateY(0) scale(1)}38%{transform:translateY(125px) scale(1.12);filter:brightness(1.4)}62%{transform:translateY(125px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
-@keyframes cardBossImpact{0%,100%{filter:brightness(1);translate:0 0}25%{filter:brightness(2) sepia(1);translate:0 7px}55%{filter:brightness(1.4);translate:0 -4px}}
+.battle-enemy-hero.boss-attacking.hit{animation:bossRushCard calc(.85s * var(--battle-duration)) cubic-bezier(.2,.8,.2,1) both,battleBossHit calc(.48s * var(--battle-duration)) ease}
+.battle-damage-pop{z-index:40}
+@keyframes cardRushBoss{0%{translate:0 0;scale:1}35%{translate:0 -245px;scale:1.12;filter:brightness(1.5)}62%{translate:0 -245px;scale:1.12}100%{translate:0 0;scale:1}}
+@keyframes bossRushCard{0%{translate:0 0;scale:1}35%{translate:0 260px;scale:1.1;filter:brightness(1.5)}62%{translate:0 260px;scale:1.1}100%{translate:0 0;scale:1}}
+@keyframes cardBossImpact{0%,100%{filter:brightness(1);translate:0 0}25%{filter:brightness(2) sepia(1);translate:0 8px}55%{filter:brightness(1.4);translate:0 -5px}}
 @media(max-width:380px){
- .battle-enemy-hero{grid-template-columns:82px minmax(0,1fr)}
- #battleEnemyHero .battle-fighter-art{height:94px;font-size:56px}
- .battle-team-grid{gap:1px;padding-left:0;padding-right:0}
- .battle-fighter-card{padding:4px 2px}
- .battle-fighter-card .battle-fighter-art{height:48px;font-size:28px}
- .battle-fighter-card .battle-fighter-name{font-size:9px}
- .battle-fighter-card .battle-fighter-stats{font-size:7px}
+ #battleEnemyHero{max-width:270px}
+ #battleEnemyHero .battle-fighter-art{height:175px;font-size:96px}
+ #battleEnemyHero .battle-fighter-name{font-size:19px}
+ .battle-team-grid{height:235px;min-height:235px}
+ .battle-fighter-card{width:41%;min-height:178px;padding:5px 4px 7px}
+ .battle-fighter-card .battle-fighter-art{height:64px;font-size:40px}
+ .battle-fighter-card .battle-fighter-name{font-size:10px}
+ .battle-fighter-card .battle-fighter-stats{font-size:8px}
+ @keyframes cardRushBoss{0%{translate:0 0;scale:1}35%{translate:0 -215px;scale:1.1;filter:brightness(1.5)}62%{translate:0 -215px;scale:1.1}100%{translate:0 0;scale:1}}
+ @keyframes bossRushCard{0%{translate:0 0;scale:1}35%{translate:0 235px;scale:1.08;filter:brightness(1.5)}62%{translate:0 235px;scale:1.08}100%{translate:0 0;scale:1}}
 }
 
 /* Battle speed: animations follow the selected battle pace */
