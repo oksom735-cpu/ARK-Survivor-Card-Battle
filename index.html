@@ -815,38 +815,36 @@ button:focus-visible {
   -webkit-touch-callout: none;
 }
 
-/* Единый стиль кнопок как на главном меню: только иконка и текст, без подложки */
+/* Единый стиль кнопок во всех разделах: непрозрачные, без синего цвета и рамок */
 button,
 button:hover,
 button:focus,
 button:focus-visible,
 button:active,
-button:disabled {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: none !important;
-  filter: none !important;
+button:disabled{
+  min-height:50px;
+  padding:14px 16px!important;
+  color:#fff0d2!important;
+  background:#303943!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:11px;
+  box-shadow:none!important;
+  outline:none!important;
+  filter:none!important;
+  transform:none!important;
+  -webkit-tap-highlight-color:transparent!important;
 }
 button::before,
-button::after {
-  box-shadow: none !important;
-  background: none !important;
+button::after{
+  box-shadow:none!important;
+  filter:none!important;
 }
-button {
-  -webkit-tap-highlight-color: transparent !important;
-}
-
-
-/* Немного увеличиваем все кнопки, сохраняя прозрачный стиль */
-button {
-  min-height: 46px;
-  padding: 13px 15px !important;
-  font-size: 15px !important;
-}
-
+button:disabled{opacity:.48}
+#mainMenu button{min-height:58px}
+#mainMenu .menu-grid button{min-height:68px}
+#mainMenu .menu-save button{min-height:50px}
+.battle-pick-button{min-height:48px!important}
 
 /* НОВАЯ КОМПОНОВКА БОЕВОЙ АРЕНЫ */
 #battleArenaTab{padding:10px 8px 28px!important}
@@ -870,6 +868,92 @@ button {
 #battleArena>#battleSpeedButton{width:auto!important;min-width:190px;margin:0 auto 12px!important;padding:12px 22px!important;border-radius:24px;color:#ffe8b7;font-size:15px!important;font-weight:900}
 #battleArena>button[onclick*="battleTeam"]{width:auto!important;display:block;margin:0 auto 12px!important;padding:10px 18px!important;color:#e5f2ff;font-size:13px!important}
 @media(max-width:380px){#battleArena .battle-enemy-hero{grid-template-columns:88px minmax(0,1fr);gap:10px}#battleArena .battle-enemy-hero .battle-fighter-art{height:108px}#battleArena .battle-fighter-name{font-size:16px}#battleArena .battle-fighter-stats{font-size:11px}#battleArena .battle-fighter-card .battle-fighter-art{height:76px}}
+
+
+/* ФИНАЛЬНЫЙ ДИЗАЙН АРЕНЫ: каменный пол, красная зона босса и отдельная зона команды */
+#battleArena.battle-arena{
+  margin:4px 0 22px!important;
+  padding:14px 10px 18px!important;
+  border:1px solid #9b7440!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,#493322 0%,#211b19 42%,#101316 100%)!important;
+  box-shadow:0 12px 30px #000c,inset 0 0 30px #000b!important;
+}
+#battleArena>h2{
+  padding:10px 4px 14px!important;
+  margin:2px 0 12px!important;
+  color:#f4d69b!important;
+  font-size:22px!important;
+  letter-spacing:1.5px;
+  border-bottom:1px solid #8e693b;
+  text-shadow:0 2px 12px #d78a2d88!important;
+}
+#battleArena>#battleEnemyField{
+  min-height:170px;
+  margin:12px 0!important;
+  padding:14px 12px!important;
+  border:1px solid #9d493c!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#48251f,#211719 62%,#121316)!important;
+  box-shadow:inset 0 0 22px #000b,0 5px 14px #0008!important;
+}
+#battleArena>#battlePlayerField{
+  min-height:185px;
+  margin:14px 0!important;
+  padding:14px 10px!important;
+  border:1px solid #657b48!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#303923,#19221b 58%,#101512)!important;
+  box-shadow:inset 0 0 22px #000b,0 5px 14px #0008!important;
+}
+#battleArena .battle-field-label{
+  margin:0 0 12px!important;
+  color:#f0dfc1!important;
+  font-size:12px!important;
+  letter-spacing:2px!important;
+}
+#battleArena .battle-enemy-hero .battle-fighter-art{
+  border-color:#b66a4a!important;
+  background:radial-gradient(circle at 50% 38%,#89513b,#211719 76%)!important;
+  box-shadow:0 0 18px #9f493c55!important;
+}
+#battleArena .battle-fighter-card{
+  border:1px solid #78865c!important;
+  border-radius:13px!important;
+  background:linear-gradient(150deg,#303c2d,#151c17)!important;
+  box-shadow:0 4px 12px #0009!important;
+}
+#battleArena .battle-fighter-card .battle-fighter-art{
+  border-color:#8c9b6b!important;
+}
+#battleArena #battleLog{
+  border:1px solid #9b7440!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#211c17,#111316)!important;
+  color:#ffe8bd!important;
+  box-shadow:inset 0 0 14px #0009!important;
+}
+#battleArena>#battleSpeedButton{
+  min-width:190px!important;
+  margin:0 auto 12px!important;
+  border-radius:12px!important;
+  color:#ffe5ad!important;
+  background:#59452d!important;
+}
+#battleArena>button[onclick*="battleTeam"]{
+  display:block;
+  width:100%!important;
+  margin:0 auto 12px!important;
+  background:#303943!important;
+}
+@media(max-width:380px){
+  #battleArena .battle-enemy-hero{grid-template-columns:88px minmax(0,1fr);gap:10px}
+  #battleArena .battle-enemy-hero .battle-fighter-art{height:108px}
+  #battleArena .battle-fighter-name{font-size:16px}
+  #battleArena .battle-fighter-stats{font-size:11px}
+  #battleArena .battle-fighter-card .battle-fighter-art{height:76px}
+}
 
 </style>
 </head>
