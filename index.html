@@ -1942,6 +1942,7 @@ if(!state.battlePlayerHp||typeof state.battlePlayerHp!=='object')state.battlePla
 if(typeof state.battleEnemyHp!=='number')state.battleEnemyHp=0;
 if(typeof state.battleDefending!=='boolean')state.battleDefending=false;
 if(typeof state.packs!=='number')state.packs=0;
+if(state.inventoryPacksInitialized!==true){state.packs=0;state.inventoryPacksInitialized=true;localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));localStorage.setItem('arkCardSave',JSON.stringify(state));}
 if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
 if(!Number.isFinite(state.playerXp)||state.playerXp<0)state.playerXp=0;
 if(!Number.isFinite(state.seasonPassXp)||state.seasonPassXp<0)state.seasonPassXp=0;
