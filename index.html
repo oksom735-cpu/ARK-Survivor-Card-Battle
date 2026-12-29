@@ -1224,6 +1224,7 @@ button:disabled{
 .ark-pack-dialog{width:min(100%,360px);box-sizing:border-box;padding:18px 16px 20px;text-align:center;border:1px solid #66cfff;border-radius:22px;background:linear-gradient(155deg,#173b56,#091525 65%,#21182c);box-shadow:0 0 34px #29baff55,inset 0 1px #ffffff22;overflow:hidden}
 .ark-pack-kicker{color:#ffe29a;font-size:11px;font-weight:1000;letter-spacing:3px}
 .ark-pack-visual{height:205px;max-width:290px;margin:8px auto 12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse,#2778a777,#08142100 72%)}
+.shop-pack-image{display:block;width:min(100%,210px);height:190px;object-fit:contain;margin:10px auto 14px;filter:drop-shadow(0 8px 16px #0009)}
 .ark-pack-wrapper{z-index:2;position:relative;width:132px;height:184px;box-sizing:border-box;padding:13px 8px 11px;border:2px solid #f6d77c;border-radius:8px;background:linear-gradient(110deg,#061b30 0%,#147ca0 18%,#0b2039 38%,#47233d 66%,#0b2740 84%,#06182a 100%);box-shadow:0 0 30px #3bcaff88,0 12px 22px #000b,inset 0 0 18px #9beaff33;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:arkPackFloat 2s ease-in-out infinite;clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,6% 100%,0 94%)}
 .ark-pack-wrapper:before{content:"";position:absolute;inset:5px;border:1px solid #ffe6a099;border-radius:4px;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 13px,#ffffff08 14px 16px,transparent 17px 29px)}
 .ark-pack-wrapper:after{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:repeating-linear-gradient(90deg,#f8e5a5 0 2px,#82652e 2px 4px);opacity:.95;box-shadow:0 2px 5px #0008}
@@ -1334,25 +1335,28 @@ button:disabled{
  <button id="shopTabPass" onclick="showShopSection('pass')" style="padding:12px 4px">🏆 ПРОПУСК</button>
 </div>
 <div id="shopPacksSection">
- <div class="pack supply-pack-card">
-  <div class="supply-pack-tag">ЭКСКЛЮЗИВНЫЙ НАБОР ARK</div>
-  <div class="supply-pack-art card-booster-art">
-   <div class="booster-card left">🦅</div>
-   <div class="booster-card right">🐉</div>
-   <div class="booster-pack"><span class="booster-brand">ARK</span><span class="booster-creature">🦖</span><span class="booster-count">5 КАРТОЧЕК</span></div>
-   <span class="booster-seal">DROP</span>
-  </div>
-  <div class="supply-pack-title">Набор карточек ARK</div>
-  <p class="supply-pack-desc">Коллекционный набор с 5 случайными картами существ. Внутри могут встретиться карты разной редкости!</p>
-  <div class="supply-pack-contents">
-   <span><b>5</b>КАРТОК</span>
-   <span><b>🎲</b>ВИПАДКОВО</span>
-   <span><b>★</b>РІЗНА РІДКІСТЬ</span>
-  </div>
-  <button class="open" id="openPackButton" onclick="purchasePack()">КУПИТИ ЗА 25 АМБЕР</button>
-  <div class="supply-pack-foot">Після покупки набір з'явиться в інвентарі. Його можна відкрити пізніше.</div>
-  <div class="muted" id="packMessage"></div>
+ <div class="pack supply-pack-card pack-normal">
+  <div class="supply-pack-tag">ЗВИЧАЙНИЙ НАБІР ARK</div>
+  <img class="shop-pack-image" src="assets/normal-pack.png" alt="Звичайний набір ARK">
+  <div class="supply-pack-title">Звичайний набір</div>
+  <p class="supply-pack-desc">5 випадкових карток істот. Можуть трапитися різні рідкості.</p>
+  <button class="open" onclick="purchasePack('normal')">КУПИТИ ЗА 100 АМБЕР</button>
  </div>
+ <div class="pack supply-pack-card pack-legendary">
+  <div class="supply-pack-tag">ЛЕГЕНДАРНИЙ НАБІР ARK</div>
+  <img class="shop-pack-image" src="assets/legendary-pack.png" alt="Легендарний набір ARK">
+  <div class="supply-pack-title">Легендарний набір</div>
+  <p class="supply-pack-desc">5 карток із підвищеним шансом отримати рідкісних істот.</p>
+  <button class="open" onclick="purchasePack('legendary')">КУПИТИ ЗА 200 АМБЕР</button>
+ </div>
+ <div class="pack supply-pack-card pack-epic">
+  <div class="supply-pack-tag">ЕПІЧНИЙ НАБІР ARK</div>
+  <img class="shop-pack-image" src="assets/epic-pack.png" alt="Епічний набір ARK">
+  <div class="supply-pack-title">Епічний набір</div>
+  <p class="supply-pack-desc">5 карток із найвищим шансом отримати топових істот.</p>
+  <button class="open" onclick="purchasePack('epic')">КУПИТИ ЗА 300 АМБЕР</button>
+ </div>
+ <div class="muted" id="packMessage"></div>
  <div id="results"></div>
 </div>
 <div id="shopCrystalsSection" class="hidden">
@@ -2802,10 +2806,12 @@ function purchaseCrystalCreature(id){
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
 }
-function purchasePack(){
- if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо амберу!';return}
- state.amber-=25;
- state.packs=(Number(state.packs)||0)+1;
+function purchasePack(type='normal'){
+ const packTypes={normal:{price:100,field:'packs'},legendary:{price:200,field:'legendaryPacks'},epic:{price:300,field:'epicPacks'}};
+ const selected=packTypes[type]||packTypes.normal;
+ if((Number(state.amber)||0)<selected.price){document.getElementById('packMessage').textContent='Недостатньо амберу!';return}
+ state.amber-=selected.price;
+ state[selected.field]=(Number(state[selected.field])||0)+1;
  save();
  render();
  document.getElementById('packMessage').textContent='Набір додано до інвентаря! Відкрий його там.';
