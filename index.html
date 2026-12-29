@@ -205,6 +205,18 @@ border-radius:8px;
 #seasonPassRewards>div:nth-child(5n){border-color:#f1c75c!important;box-shadow:0 0 10px #dba63844,inset 0 1px #fff4}
 #seasonPassRewards>div button{min-height:28px;border-radius:7px;border:1px solid #f3d47b;background:linear-gradient(180deg,#d39b36,#805316);color:#fff8df;font-weight:900}
 #shopDailySection .reward{border-radius:12px;box-shadow:0 0 12px #c18b2244}
+.season-reward-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;background:#020812d9;backdrop-filter:blur(5px);animation:seasonFade .25s ease}
+.season-reward-popup{position:relative;width:min(100%,360px);padding:24px 18px 20px;text-align:center;border:2px solid #f3ce69;border-radius:22px;background:radial-gradient(circle at 50% 0%,#72501f,#17283a 58%,#081421);box-shadow:0 0 35px #e8ad3d88,inset 0 0 25px #ffe6a022;animation:seasonPop .55s cubic-bezier(.18,.85,.25,1.2) both;overflow:hidden}
+.season-reward-popup:before,.season-reward-popup:after{content:'✦  ✧  ✦';position:absolute;left:0;right:0;color:#ffe08a;letter-spacing:18px;font-size:18px;opacity:.8;animation:seasonSpark 1.8s ease-in-out infinite alternate}
+.season-reward-popup:before{top:8px}.season-reward-popup:after{bottom:8px}
+.season-reward-icon{font-size:76px;line-height:1.2;margin:12px 0;text-shadow:0 0 24px #ffdf7a;animation:seasonCreature 1.4s ease-in-out infinite}
+.season-reward-title{color:#ffe08a;font-size:23px;font-weight:1000;text-shadow:0 0 12px #d18b25}
+.season-reward-details{margin:12px 0;color:#f4f7fb;font-weight:800;line-height:1.8}
+.season-reward-close{width:100%;margin-top:12px;border:1px solid #ffe08a;background:linear-gradient(180deg,#d49b35,#805316);color:#fff8df}
+@keyframes seasonFade{from{opacity:0}to{opacity:1}}
+@keyframes seasonPop{0%{opacity:0;transform:translateY(45px) scale(.55)}70%{opacity:1;transform:translateY(-5px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes seasonCreature{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.08)}}
+@keyframes seasonSpark{from{opacity:.25;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
 @media(max-width:380px){#shop .shop-subnav{gap:5px!important;padding:6px}#shop .shop-subnav button{font-size:10px;padding:9px 2px!important}#seasonPassRewards>div{font-size:10px!important;min-height:84px}}
 @media(min-width:600px){main,.stats,nav{max-width:760px;margin-left:auto;margin-right:auto}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:190px}}
 @keyframes cardAttack{
@@ -2051,6 +2063,19 @@ function addSeasonPassXp(amount){
  }
  if(state.seasonPassLevel>=30)state.seasonPassXp=0;
 }
+function showSeasonRewardPopup(level,special){
+ const overlay=document.createElement('div');
+ overlay.className='season-reward-overlay';
+ const icon=special?(level===10?'🐺':level===20?'🔥':'🐲'):'🏆';
+ const title=special?special.name:'НАГОРОДУ ОТРИМАНО!';
+ const bonus=special?50+special.amber:50;
+ const pack=level%5===0?'<div>📦 +1 пакунок</div>':'';
+ const card=special?'<div>🃏 Особлива картка додана в колекцію!</div>':'';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 РІВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div>🟠 +'+bonus+' бурштину</div>'+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+ overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
+ document.body.appendChild(overlay);
+}
 function claimSeasonPassReward(level){
  level=Number(level);
  if(!Number.isInteger(level)||level<1||level>30||level>state.seasonPassLevel)return;
@@ -2071,6 +2096,7 @@ function claimSeasonPassReward(level){
  state.seasonPassClaimed.push(level);
  save();
  render();
+ showSeasonRewardPopup(level,special);
  const msg=document.getElementById('packMessage');
  if(msg)msg.textContent=special?'🏆 Особлива нагорода: '+special.name+' та +'+(50+special.amber)+' 🟠!':'🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
 }
