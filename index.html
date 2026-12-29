@@ -2585,6 +2585,14 @@ function showDailyDay(index){
  else message+=' — ще закрито.';
  document.getElementById('packMessage').textContent=message;
 }
+function showPackPurchasePopup(){
+ const overlay=document.createElement('div');
+ overlay.className='season-reward-overlay';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка успішна"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">📦</div><div class="season-reward-title">НАБІР ДОДАНО!</div><div class="season-reward-details"><div>🎒 Набір знаходиться в інвентарі.</div><div>🟠 Списано 25 бурштину</div><div>📦 Усього наборів: '+(Number(state.packs)||0)+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+ overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
+ document.body.appendChild(overlay);
+}
 function purchasePack(){
  if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
  state.amber-=25;
@@ -2593,6 +2601,7 @@ function purchasePack(){
  render();
  document.getElementById('packMessage').textContent='Набір додано до інвентаря! Відкрий його там.';
  document.getElementById('results').innerHTML='';
+ showPackPurchasePopup();
 }
 function openPack(){
  if((Number(state.packs)||0)<1){document.getElementById('inventoryPacks').innerHTML='<div class="notice">У тебе поки немає наборів.</div>';return}
