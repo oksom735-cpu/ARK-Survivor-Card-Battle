@@ -2173,7 +2173,7 @@ function renderTaskGroup(period){
   const progress=Math.min(task.target,Number(data.progress[task.id])||0);
   const claimed=data.claimed.includes(task.id);
   const reward=task.reward;
-  const rewardText=[reward.amber?reward.amber+' ${icon}':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':'',period==='weekly'&&reward.crystals?reward.crystals+' 💎':''].filter(Boolean).join(' + ');
+  const rewardText=[reward.amber?reward.amber+' <img src="assets/amber.svg" class="amber-icon" alt="Амбер" style="width:20px;height:20px;object-fit:contain;vertical-align:middle">':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':'',period==='weekly'&&reward.crystals?reward.crystals+' 💎':''].filter(Boolean).join(' + ');
   return '<div class="notice" style="margin:8px 0;padding:12px">'+
    '<b>'+task.title+'</b><div style="margin:6px 0;color:#9eb2c8">'+progress+' / '+task.target+' '+task.unit+'</div>'+
    '<div style="height:7px;background:#071321;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(progress/task.target*100)+'%;background:linear-gradient(90deg,#168be0,#55d8ff)"></div></div>'+
@@ -2751,7 +2751,7 @@ function showBossHistory(){
   let reward=bossRewardAmount(boss);
   return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} ${icon}</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>АМБЕРА ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} <img src="assets/amber.svg" class="amber-icon" alt="Амбер" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></strong><small>АМБЕРА ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
