@@ -2920,10 +2920,20 @@ function finishBossBattle(enemy){
  state.battleStarted=false;
  let reward=['primordial_destroyer','darkness_emperor'].includes(enemy.id)?1000:enemy.level>=660?500:enemy.level>=630?250:100;
  if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
-  if(!state.defeatedBosses.includes(enemy.id)){
+ if(!state.defeatedBosses.includes(enemy.id)){
   state.defeatedBosses.push(enemy.id);
   state.amber+=reward;
-  document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Получено '+reward+' янтаря 🟠';
+  let xpReward=['primordial_destroyer','darkness_emperor'].includes(enemy.id)||enemy.level>=660?300:enemy.level>=630?200:100;
+  state.playerXp=(Number(state.playerXp)||0)+xpReward;
+  let levelsGained=0;
+  if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
+  while(state.playerXp>=100+state.playerLevel*50){
+   state.playerXp-=100+state.playerLevel*50;
+   state.playerLevel++;
+   state.amber+=100;
+   levelsGained++;
+  }
+  document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Получено '+reward+' янтаря 🟠 и '+xpReward+' XP'+(levelsGained?' | Новый уровень: '+state.playerLevel+'! Бонус +'+(levelsGained*100)+' янтаря.':'');
  }else{
   document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Награда за него уже получена.';
  }
