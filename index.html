@@ -1183,7 +1183,7 @@ button:disabled{
  <div class="pack">
   <div class="crate">📦</div><b>Пакунок постачання</b>
   <p class="muted">5 випадкових карток різної рідкості.</p>
-  <button class="open" id="openPackButton" onclick="openPack()">ВІДКРИТИ ЗА 25 🟠</button>
+  <button class="open" id="openPackButton" onclick="purchasePack()">КУПИТИ НАБІР ЗА 25 🟠</button>
   <div class="muted" id="packMessage"></div>
  </div>
  <div id="results"></div>
@@ -2580,26 +2580,43 @@ function showDailyDay(index){
  else message+=' — ще закрито.';
  document.getElementById('packMessage').textContent=message;
 }
-function openPack(){
-if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
-state.amber-=25;state.packs++;
-let pulled=[];
-let newlyCollected=0;
-const packCreatures=creatures.filter(c=>!isBossCreature(c));
-if(!packCreatures.length){state.amber+=25;state.packs--;document.getElementById('packMessage').textContent='Помилка набору: немає доступних звичайних карток. Бурштин повернено.';save();return}
-for(let i=0;i<5;i++){
-let total=packCreatures.reduce((s,c)=>s+(Number(c.weight)||0),0);
-let r=Math.random()*total,chosen=packCreatures[0];
-for(const c of packCreatures){r-=(Number(c.weight)||0);if(r<=0){chosen=c;break}}
-if(state.owned[chosen.id]){state.amber+=2}else{state.owned[chosen.id]=0;newlyCollected++}
-state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
-pulled.push(chosen);
+function purchasePack(){
+ if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
+ state.amber-=25;
+ state.packs=(Number(state.packs)||0)+1;
+ save();
+ render();
+ document.getElementById('packMessage').textContent='Набір додано до інвентаря! Відкрий його там.';
+ document.getElementById('results').innerHTML='';
 }
-addTaskProgress('pack',1);
-if(newlyCollected)addTaskProgress('cards',newlyCollected);
-save();
-document.getElementById('packMessage').textContent='Пакунок відкрито! Дублікати обміняно на 2 бурштину.';
-document.getElementById('results').innerHTML='<div class="result revealing"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
+function openPack(){
+ if((Number(state.packs)||0)<1){document.getElementById('inventoryPacks').innerHTML='<div class="notice">У тебе поки немає наборів.</div>';return}
+ let pulled=[];
+ let newlyCollected=0;
+ const packCreatures=creatures.filter(c=>!isBossCreature(c));
+ if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Немає доступних звичайних карток. Набір залишився в інвентарі.</div>';return}
+ state.packs--;
+ for(let i=0;i<5;i++){
+  let total=packCreatures.reduce((sum,c)=>sum+(Number(c.weight)||0),0);
+  let r=Math.random()*total,chosen=packCreatures[0];
+  for(const c of packCreatures){r-=(Number(c.weight)||0);if(r<=0){chosen=c;break}}
+  if(state.owned[chosen.id]){state.amber+=2}else{state.owned[chosen.id]=0;newlyCollected++}
+  state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
+  pulled.push(chosen);
+ }
+ addTaskProgress('pack',1);
+ if(newlyCollected)addTaskProgress('cards',newlyCollected);
+ save();
+ render();
+ document.getElementById('inventoryPacks').innerHTML='<div class="notice">Набір відкрито! Дублікати обміняно на 2 бурштину.</div><div class="result revealing"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>'+inventoryPackControls();
+}
+function inventoryPackControls(){
+ const count=Number(state.packs)||0;
+ return '<div class="notice" style="margin:10px 0">📦 Наборів у сховищі: <b>'+count+'</b></div>'+(count>0?'<button class="open" onclick="openPack()" style="width:100%">🎁 ВІДКРИТИ 1 НАБІР</button>':'<div class="muted">Купи набір у магазині або отримай його за нагороду.</div>');
+}
+function renderInventory(){
+ const box=document.getElementById('inventoryPacks');
+ if(box)box.innerHTML=inventoryPackControls();
 }
 
 let currentEncyclopediaRarity = '';
@@ -3244,6 +3261,7 @@ document.body.classList.toggle('battle-screen',t==='battleTeam'||t==='battleAren
  if(t==='shop')showShopSection('packs');
  if(t==='encyclopedia')renderEncyclopedia();
 if(t==='tasks')renderTasks();
+ if(t==='inventory')renderInventory();
 if(t==='battleTeam'){
  renderBattleTeam();
  const startButton=document.getElementById('startBattleButton');
