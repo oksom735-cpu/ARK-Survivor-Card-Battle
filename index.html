@@ -1179,8 +1179,9 @@ button:disabled{
 <div class="cards" id="collectionCards"></div>
 </section>
 <section id="shop" class="hidden">
-<div class="shop-subnav" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 14px">
+<div class="shop-subnav" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 14px">
  <button id="shopTabPacks" class="open" onclick="showShopSection('packs')" style="padding:12px 4px">📦 ПАКУНКИ</button>
+ <button id="shopTabCrystals" onclick="showShopSection('crystals')" style="padding:12px 4px">💎 КРИСТАЛИ</button>
  <button id="shopTabDaily" onclick="showShopSection('daily')" style="padding:12px 4px">🎁 ЩОДЕННІ</button>
  <button id="shopTabPass" onclick="showShopSection('pass')" style="padding:12px 4px">🏆 ПРОПУСК</button>
 </div>
@@ -1192,6 +1193,16 @@ button:disabled{
   <div class="muted" id="packMessage"></div>
  </div>
  <div id="results"></div>
+</div>
+<div id="shopCrystalsSection" class="hidden">
+ <div class="pack" style="border:1px solid #65d9ff;background:linear-gradient(145deg,#142b46,#091522)">
+  <div style="font-size:26px">💎</div><h2 style="color:#8be5ff">КРИСТАЛЬНИЙ МАГАЗИН</h2>
+  <p class="muted">Ексклюзивні міфічні істоти. Картка одразу додається до колекції.</p>
+  <div class="notice" style="margin:8px 0">🔥 Небесний фенікс — 10 💎<br><button class="reward" onclick="purchaseCrystalCreature('celestial_phoenix')">КУПИТИ</button></div>
+  <div class="notice" style="margin:8px 0">🐲 Демонічний дракон — 15 💎<br><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
+  <div class="notice" style="margin:8px 0">🐉 Астральна виверна — 20 💎<br><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
+  <div class="muted">Баланс кристалів відображається у верхній панелі.</div>
+ </div>
 </div>
 <div id="shopDailySection" class="hidden">
  <div class="pack">
@@ -2160,7 +2171,7 @@ function renderTaskGroup(period){
   const progress=Math.min(task.target,Number(data.progress[task.id])||0);
   const claimed=data.claimed.includes(task.id);
   const reward=task.reward;
-  const rewardText=[reward.amber?reward.amber+' 🟠':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':''].filter(Boolean).join(' + ');
+  const rewardText=[reward.amber?reward.amber+' 🟠':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':'',period==='weekly'&&reward.crystals?reward.crystals+' 💎':''].filter(Boolean).join(' + ');
   return '<div class="notice" style="margin:8px 0;padding:12px">'+
    '<b>'+task.title+'</b><div style="margin:6px 0;color:#9eb2c8">'+progress+' / '+task.target+' '+task.unit+'</div>'+
    '<div style="height:7px;background:#071321;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(progress/task.target*100)+'%;background:linear-gradient(90deg,#168be0,#55d8ff)"></div></div>'+
@@ -2598,6 +2609,22 @@ function showPackPurchasePopup(){
  const overlay=document.createElement('div');
  overlay.className='season-reward-overlay';
  overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка успішна"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">📦</div><div class="season-reward-title">НАБІР ДОДАНО!</div><div class="season-reward-details"><div>🎒 Набір знаходиться в інвентарі.</div><div>🟠 Списано 25 бурштину</div><div>📦 Усього наборів: '+(Number(state.packs)||0)+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+ overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
+ document.body.appendChild(overlay);
+}
+function purchaseCrystalCreature(id){
+ const offers={celestial_phoenix:10,demonic_dragon:15,astral_wyvern:20};
+ const cost=offers[id];
+ const creature=creatures.find(c=>c&&c.id===id);
+ if(!cost||!creature||isBossCreature(creature))return;
+ if((Number(state.crystals)||0)<cost){alert('Недостатньо кристалів!');return;}
+ state.crystals-=cost;
+ state.owned[id]=(Number(state.owned[id])||0)+1;
+ save();
+ const overlay=document.createElement('div');
+ overlay.className='season-reward-overlay';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка за кристали"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">'+(creature.emoji||'💎')+'</div><div class="season-reward-title">'+creature.name+'</div><div class="season-reward-details"><div>🃏 Картку додано до колекції!</div><div>💎 Списано '+cost+' кристалів</div><div>💎 Залишок: '+state.crystals+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -3259,12 +3286,12 @@ function toggleBattleTeam(id){
  renderBattleTeam();
 }
 function showShopSection(section){
- const sections={packs:'shopPacksSection',daily:'shopDailySection',pass:'shopPassSection'};
+ const sections={packs:'shopPacksSection',crystals:'shopCrystalsSection',daily:'shopDailySection',pass:'shopPassSection'};
  Object.keys(sections).forEach(key=>{
   const el=document.getElementById(sections[key]);
   if(el)el.classList.toggle('hidden',key!==section);
  });
- const buttons={packs:'shopTabPacks',daily:'shopTabDaily',pass:'shopTabPass'};
+ const buttons={packs:'shopTabPacks',crystals:'shopTabCrystals',daily:'shopTabDaily',pass:'shopTabPass'};
  Object.keys(buttons).forEach(key=>{
   const el=document.getElementById(buttons[key]);
   if(!el)return;
