@@ -1150,24 +1150,39 @@ button:disabled{
 <div class="cards" id="collectionCards"></div>
 </section>
 <section id="shop" class="hidden">
-<div class="pack">
-<div class="crate">📦</div><b>Пакунок постачання</b>
-<p class="muted">5 випадкових карток різної рідкості.</p>
-<button class="open" id="openPackButton" onclick="openPack()">ВІДКРИТИ ЗА 25 🟠</button>
-<button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ОТРИМАТИ ЩОДЕННУ НАГОРОДУ</button>
-<div class="muted" id="dailyStatus"></div><div class="muted" id="packMessage"></div>
-<div id="dailyCalendar" class="daily-calendar"></div>
-<div class="pack" id="seasonPassPanel" style="margin-top:18px;border:1px solid #c99b42;background:linear-gradient(145deg,#17283b,#091522)">
- <div style="font-size:24px">🏆</div><h2 style="color:#ffd875;margin:6px 0">БЕЗКОШТОВНИЙ СЕЗОННИЙ ПРОПУСК</h2>
- <div id="seasonPassLevel" style="font-weight:900;color:#fff">Рівень 1 / 30</div>
- <div style="height:12px;background:#071321;border:1px solid #52708b;border-radius:20px;overflow:hidden;margin:10px 0"><div id="seasonPassBar" style="height:100%;width:0;background:linear-gradient(90deg,#d18b25,#ffe08a)"></div></div>
- <div id="seasonPassProgress" class="muted">0 / 100 XP</div>
- <div id="seasonPassNextReward" style="margin-top:10px;color:#ffe5a3"></div>
- <div id="seasonPassRewards" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px"></div>
- <p class="muted" style="margin-top:12px">XP за перемоги над босами та отримання нагород за щоденні й щотижневі завдання.</p>
+<div class="shop-subnav" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 14px">
+ <button id="shopTabPacks" class="open" onclick="showShopSection('packs')" style="padding:12px 4px">📦 ПАКУНКИ</button>
+ <button id="shopTabDaily" onclick="showShopSection('daily')" style="padding:12px 4px">🎁 ЩОДЕННІ</button>
+ <button id="shopTabPass" onclick="showShopSection('pass')" style="padding:12px 4px">🏆 ПРОПУСК</button>
 </div>
+<div id="shopPacksSection">
+ <div class="pack">
+  <div class="crate">📦</div><b>Пакунок постачання</b>
+  <p class="muted">5 випадкових карток різної рідкості.</p>
+  <button class="open" id="openPackButton" onclick="openPack()">ВІДКРИТИ ЗА 25 🟠</button>
+  <div class="muted" id="packMessage"></div>
+ </div>
+ <div id="results"></div>
 </div>
-<div id="results"></div>
+<div id="shopDailySection" class="hidden">
+ <div class="pack">
+  <h2>🎁 ЩОДЕННІ НАГОРОДИ</h2>
+  <button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ОТРИМАТИ ЩОДЕННЮ НАГОРОДУ</button>
+  <div class="muted" id="dailyStatus"></div>
+  <div id="dailyCalendar" class="daily-calendar"></div>
+ </div>
+</div>
+<div id="shopPassSection" class="hidden">
+ <div class="pack" id="seasonPassPanel" style="margin-top:8px;border:1px solid #c99b42;background:linear-gradient(145deg,#17283b,#091522)">
+  <div style="font-size:24px">🏆</div><h2 style="color:#ffd875;margin:6px 0">БЕЗКОШТОВНИЙ СЕЗОННИЙ ПРОПУСК</h2>
+  <div id="seasonPassLevel" style="font-weight:900;color:#fff">Рівень 1 / 30</div>
+  <div style="height:12px;background:#071321;border:1px solid #52708b;border-radius:20px;overflow:hidden;margin:10px 0"><div id="seasonPassBar" style="height:100%;width:0;background:linear-gradient(90deg,#d18b25,#ffe08a)"></div></div>
+  <div id="seasonPassProgress" class="muted">0 / 100 XP</div>
+  <div id="seasonPassNextReward" style="margin-top:10px;color:#ffe5a3"></div>
+  <div id="seasonPassRewards" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px"></div>
+  <p class="muted" style="margin-top:12px">XP за перемоги над босами та отримання нагород за щоденні й щотижневі завдання.</p>
+ </div>
+</div>
 </section>
 <section id="orbitalDrops" class="hidden">
   <div class="pack">
@@ -3135,6 +3150,21 @@ function toggleBattleTeam(id){
  save();
  renderBattleTeam();
 }
+function showShopSection(section){
+ const sections={packs:'shopPacksSection',daily:'shopDailySection',pass:'shopPassSection'};
+ Object.keys(sections).forEach(key=>{
+  const el=document.getElementById(sections[key]);
+  if(el)el.classList.toggle('hidden',key!==section);
+ });
+ const buttons={packs:'shopTabPacks',daily:'shopTabDaily',pass:'shopTabPass'};
+ Object.keys(buttons).forEach(key=>{
+  const el=document.getElementById(buttons[key]);
+  if(!el)return;
+  el.classList.toggle('open',key===section);
+  el.style.opacity=key===section?'1':'0.72';
+ });
+ if(section==='pass')renderSeasonPass();
+}
 function showTab(t){
  document.getElementById('mainMenu').classList.add('hidden');
  document.querySelector('.stats').classList.remove('hidden');
@@ -3151,6 +3181,7 @@ document.body.classList.toggle('battle-screen',t==='battleTeam'||t==='battleAren
   document.getElementById(x).classList.toggle('hidden',x!==t);
  });
 
+ if(t==='shop')showShopSection('packs');
  if(t==='encyclopedia')renderEncyclopedia();
 if(t==='tasks')renderTasks();
 if(t==='battleTeam'){
