@@ -1149,6 +1149,20 @@ button:disabled{
 .player-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#168be0,#55d8ff);border-radius:20px;transition:width .3s}
 
 .amber-icon{display:inline-block;vertical-align:middle;flex:none;}
+
+/* Crystal shop premium offer cards */
+#shopCrystalsSection .crystal-shop-panel{padding:16px 12px;border:1px solid #8c65d8;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#45236d 0%,#21153c 48%,#0b1022 100%);box-shadow:0 12px 30px #0009,0 0 24px #9c5cff30,inset 0 1px #ffffff24}
+#shopCrystalsSection .crystal-shop-heading{margin:5px 0;color:#e6d5ff;font-size:23px;font-weight:1000;text-shadow:0 0 15px #a65cff88}
+#shopCrystalsSection .crystal-shop-subtitle{color:#c9b6e8;font-size:12px;line-height:1.5;margin:0 auto 15px}
+#shopCrystalsSection .crystal-offer{position:relative;display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;align-items:center;margin:12px 0;padding:12px;border:1px solid #9866d8;border-radius:16px;background:linear-gradient(135deg,#352052,#17162e 70%);box-shadow:0 7px 18px #0007,inset 0 1px #ffffff18;overflow:hidden}
+#shopCrystalsSection .crystal-offer:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#e7c6ff,#8e48ff,#55d8ff)}
+#shopCrystalsSection .crystal-offer-art{display:grid;place-items:center;width:78px;height:82px;border:1px solid #c18aff66;border-radius:14px;background:radial-gradient(circle,#a85cff55,#27153f 70%);font-size:43px;filter:drop-shadow(0 0 8px #bb79ff55)}
+#shopCrystalsSection .crystal-offer-name{margin:0 0 4px;color:#f2e8ff;font-size:15px;font-weight:1000}
+#shopCrystalsSection .crystal-offer-rarity{display:inline-block;margin-bottom:7px;padding:3px 7px;border:1px solid #b985ff88;border-radius:12px;color:#d9baff;background:#4a287066;font-size:9px;font-weight:900;letter-spacing:.7px}
+#shopCrystalsSection .crystal-offer-price{color:#d8c6f2;font-size:12px;font-weight:900;margin-bottom:7px}
+#shopCrystalsSection .crystal-offer .reward{min-width:110px;padding:9px 12px;border:1px solid #d8aaff;border-radius:10px;background:linear-gradient(180deg,#a75cff,#6426a9);color:white;font-weight:1000;box-shadow:0 4px 13px #8e3bdf55}
+#shopCrystalsSection .crystal-shop-note{margin-top:12px;color:#b8a5d5;font-size:10px}
+
 </style>
 </head>
 <body>
@@ -1220,13 +1234,23 @@ button:disabled{
  <div id="results"></div>
 </div>
 <div id="shopCrystalsSection" class="hidden">
- <div class="pack" style="border:1px solid #65d9ff;background:linear-gradient(145deg,#142b46,#091522)">
-  <div style="font-size:26px">💎</div><h2 style="color:#8be5ff">КРИСТАЛЬНИЙ МАГАЗИН</h2>
-  <p class="muted">Ексклюзивні міфічні істоти. Картка одразу додається до колекції.</p>
-  <div class="notice" style="margin:8px 0">🔥 Небесний фенікс — 10 💎<br><button class="reward" onclick="purchaseCrystalCreature('celestial_phoenix')">КУПИТИ</button></div>
-  <div class="notice" style="margin:8px 0">🐲 Демонічний дракон — 15 💎<br><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
-  <div class="notice" style="margin:8px 0">🐉 Астральна виверна — 20 💎<br><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
-  <div class="muted">Баланс кристалів відображається у верхній панелі.</div>
+ <div class="pack crystal-shop-panel">
+  <div style="font-size:30px;filter:drop-shadow(0 0 10px #c58aff)">💎</div>
+  <h2 class="crystal-shop-heading">КРИСТАЛЬНИЙ МАГАЗИН</h2>
+  <p class="crystal-shop-subtitle">Особливі істоти, доступні лише за кристали. Кожна придбана картка одразу потрапляє до твоєї колекції.</p>
+  <div class="crystal-offer">
+   <div class="crystal-offer-art">🔥</div>
+   <div><div class="crystal-offer-rarity">НЕБЕСНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Небесний фенікс</h3><div class="crystal-offer-price">💎 10 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('celestial_phoenix')">КУПИТИ</button></div>
+  </div>
+  <div class="crystal-offer">
+   <div class="crystal-offer-art">🐲</div>
+   <div><div class="crystal-offer-rarity">ДЕМОНІЧНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Демонічний дракон</h3><div class="crystal-offer-price">💎 15 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
+  </div>
+  <div class="crystal-offer">
+   <div class="crystal-offer-art">🐉</div>
+   <div><div class="crystal-offer-rarity">АСТРАЛЬНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Астральна виверна</h3><div class="crystal-offer-price">💎 20 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
+  </div>
+  <div class="crystal-shop-note">Баланс кристалів відображається у верхній панелі.</div>
  </div>
 </div>
 <div id="shopDailySection" class="hidden">
