@@ -65,10 +65,6 @@ jobs:
           cp index.html project/app/src/main/assets/index.html
           mkdir -p project/app/src/main/assets/assets/common-creatures
           cp -r assets/common-creatures/. project/app/src/main/assets/assets/common-creatures/
-          cp assets/supply-drop.png project/app/src/main/assets/assets/supply-drop.png
-          test -s project/app/src/main/assets/assets/supply-drop.png
-          cp assets/1798583109476.png project/app/src/main/assets/assets/1798583109476.png
-          test -s project/app/src/main/assets/assets/1798583109476.png
           test "$(find project/app/src/main/assets/assets/common-creatures -maxdepth 1 -type f -name '*.jpg' | wc -l)" -eq 20
           cp menu-bg.png project/app/src/main/assets/menu-bg.png
           cp play-bg.png project/app/src/main/assets/play-bg.png
