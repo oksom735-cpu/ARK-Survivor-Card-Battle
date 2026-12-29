@@ -1099,6 +1099,12 @@ button:disabled{
  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.08))!important;
  border:0!important;white-space:normal!important;pointer-events:none!important;
 }
+.player-progress{margin:12px 0 16px;padding:12px 14px;border:1px solid #47769a;border-radius:13px;background:linear-gradient(135deg,#0b2034dd,#153c56dd);box-shadow:0 5px 18px #0005;text-align:left}
+.player-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:900}
+.player-progress-level{font-size:18px;color:#ffd66b}
+.player-progress-xp{font-size:12px;color:#c5d9ec;white-space:nowrap}
+.player-progress-track{height:10px;margin-top:9px;border-radius:20px;overflow:hidden;background:#071321;border:1px solid #315779}
+.player-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#168be0,#55d8ff);border-radius:20px;transition:width .3s}
 </style>
 </head>
 <body>
@@ -1112,6 +1118,10 @@ button:disabled{
 
 <div id="mainMenu">
 <h1>ГОЛОВНЕ МЕНЮ</h1>
+<div class="player-progress">
+ <div class="player-progress-head"><span class="player-progress-level" id="playerLevel">⭐ РІВЕНЬ 1</span><span class="player-progress-xp" id="playerXp">0 / 150 XP</span></div>
+ <div class="player-progress-track"><div class="player-progress-fill" id="playerXpBar"></div></div>
+</div>
 <div class="menu-grid">
 <button onclick="showTab('collection')">🎴 КОЛЕКЦІЯ</button>
 <button onclick="showTab('shop')">🛒 МАГАЗИН</button>
@@ -1865,6 +1875,8 @@ if(!state.battlePlayerHp||typeof state.battlePlayerHp!=='object')state.battlePla
 if(typeof state.battleEnemyHp!=='number')state.battleEnemyHp=0;
 if(typeof state.battleDefending!=='boolean')state.battleDefending=false;
 if(typeof state.packs!=='number')state.packs=0;
+if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
+if(!Number.isFinite(state.playerXp)||state.playerXp<0)state.playerXp=0;
 if(!Number.isFinite(state.amber))state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 if(!Number.isInteger(state.dailyRewardDay)||state.dailyRewardDay<0||state.dailyRewardDay>=30)state.dailyRewardDay=0;
@@ -2253,6 +2265,10 @@ function showDamage(card){
      localStorage.setItem('arkCardSave',data);
      localStorage.setItem('arkCardSaveBackup',data);
      document.getElementById('amberCount').textContent=state.amber;
+const xpNeeded=100+state.playerLevel*50;
+document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
+document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
+document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
      defeated.textContent='ПОБЕДА! +'+reward+' 🟠';
     }else{
      defeated.textContent='НАГРАДА УЖЕ ПОЛУЧЕНА';
