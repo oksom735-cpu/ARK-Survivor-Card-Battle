@@ -195,6 +195,17 @@ font-size:12px;
 border-radius:8px;
 }
 #shop .pack{background:transparent;border:0;box-shadow:none}
+#shop .shop-subnav{position:sticky;top:0;z-index:20;padding:8px;border:1px solid #45617a;border-radius:14px;background:linear-gradient(145deg,#0b1c2dcc,#142d43ee);box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px)}
+#shop .shop-subnav button{min-height:44px;border:1px solid #45617a;background:linear-gradient(180deg,#1a3851,#0b1b2b);color:#c8d9e8;font-weight:900;letter-spacing:.3px;box-shadow:inset 0 1px #ffffff18;transition:filter .2s,transform .2s}
+#shop .shop-subnav button.open{border:1px solid #ffe08a;background:linear-gradient(180deg,#d49b35,#805316);color:#fff7dc;box-shadow:0 0 14px #d49b3566,inset 0 1px #fff8}
+#shopPacksSection>.pack,#shopDailySection .pack,#seasonPassPanel{border:1px solid #54718a!important;border-radius:18px!important;background:linear-gradient(145deg,#142b40ee,#071321f2)!important;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff12!important}
+#shopPacksSection .crate{filter:drop-shadow(0 0 16px #56caff)}
+#seasonPassPanel{border:1px solid #c99b42!important;box-shadow:0 0 22px #d69b3333,inset 0 1px #ffe5a333!important}
+#seasonPassRewards>div{min-height:91px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-radius:11px!important;box-shadow:inset 0 1px #ffffff12,0 3px 8px #0005;line-height:1.35}
+#seasonPassRewards>div:nth-child(5n){border-color:#f1c75c!important;box-shadow:0 0 10px #dba63844,inset 0 1px #fff4}
+#seasonPassRewards>div button{min-height:28px;border-radius:7px;border:1px solid #f3d47b;background:linear-gradient(180deg,#d39b36,#805316);color:#fff8df;font-weight:900}
+#shopDailySection .reward{border-radius:12px;box-shadow:0 0 12px #c18b2244}
+@media(max-width:380px){#shop .shop-subnav{gap:5px!important;padding:6px}#shop .shop-subnav button{font-size:10px;padding:9px 2px!important}#seasonPassRewards>div{font-size:10px!important;min-height:84px}}
 @media(min-width:600px){main,.stats,nav{max-width:760px;margin-left:auto;margin-right:auto}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:190px}}
 @keyframes cardAttack{
 0%{transform:scale(1) translateY(0)}
