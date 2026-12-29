@@ -2780,7 +2780,7 @@ function showDailyDay(index){
 function showPackPurchasePopup(){
  const overlay=document.createElement('div');
  overlay.className='ark-pack-overlay';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • SUPPLY DROP COLLECTION</div><div class="ark-pack-visual"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><img src="assets/supply-drop.png" alt="ARK Supply Drop Genesis booster pack"></div><i class="ark-pack-seal">SEALED</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • SUPPLY DROP COLLECTION</div><div class="ark-pack-visual"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><span>ARK</span><strong>📦</strong><small>НОВЫЙ НАБІР</small></div><i class="ark-pack-seal">SEALED</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
  const close=()=>overlay.remove();
  overlay.querySelector('.ark-pack-action').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -2836,7 +2836,7 @@ function openPack(){
  if(results)results.innerHTML='<div class="notice">Набір відкрито! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твои 5 карточек:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
  const overlay=document.createElement('div');
  overlay.className='ark-pack-overlay ark-pack-opening';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP</div><div class="ark-pack-visual opening"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><img src="assets/supply-drop.png" alt="ARK Supply Drop Genesis booster pack"></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ОТКРЫВАЕМ НАБОР...</h2><p>Подготовка твоих карточек</p><button type="button" class="ark-pack-action">ПОКАЗАТЬ КАРТОЧКИ</button></div>';
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP</div><div class="ark-pack-visual opening"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><span>ARK</span><strong>📦</strong><small>НОВЫЙ НАБІР</small></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ОТКРЫВАЕМ НАБОР...</h2><p>Подготовка твоих карточек</p><button type="button" class="ark-pack-action">ПОКАЗАТЬ КАРТОЧКИ</button></div>';
  const close=()=>overlay.remove();
  overlay.querySelector('.ark-pack-action').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
