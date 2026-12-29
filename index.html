@@ -2261,15 +2261,24 @@ function showDamage(card){
     if(!state.defeatedBosses.includes(bossId)){
      state.defeatedBosses.push(bossId);
      state.amber+=reward;
+     let xpReward=['primordial_destroyer','darkness_emperor'].includes(bossId)||boss&&boss.level>=660?300:boss&&boss.level>=630?200:100;
+     state.playerXp+=xpReward;
+     let levelsGained=0;
+     while(state.playerXp>=100+state.playerLevel*50){
+      state.playerXp-=100+state.playerLevel*50;
+      state.playerLevel++;
+      state.amber+=100;
+      levelsGained++;
+     }
      let data=JSON.stringify(state);
      localStorage.setItem('arkCardSave',data);
      localStorage.setItem('arkCardSaveBackup',data);
      document.getElementById('amberCount').textContent=state.amber;
-const xpNeeded=100+state.playerLevel*50;
-document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
-document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
-document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
-     defeated.textContent='ПОБЕДА! +'+reward+' 🟠';
+     const xpNeeded=100+state.playerLevel*50;
+     document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
+     document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
+     document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
+     defeated.textContent='ПОБЕДА! +'+reward+' 🟠 +'+xpReward+' XP'+(levelsGained?' | УРОВЕНЬ ПОВЫШЕН! +'+(levelsGained*100)+' 🟠':'');
     }else{
      defeated.textContent='НАГРАДА УЖЕ ПОЛУЧЕНА';
     }
@@ -2332,6 +2341,10 @@ function handleCardTap(card){
 function render(){
 let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
 document.getElementById('amberCount').textContent=state.amber;
+const xpNeeded=100+state.playerLevel*50;
+document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
+document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
+document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
 document.getElementById('packCount').textContent=state.packs;
 document.getElementById('uniqueCount').textContent=owned.length+'/'+creatures.length;
 document.getElementById('cardCount').textContent=Object.values(state.owned).reduce((a,b)=>a+b,0);
