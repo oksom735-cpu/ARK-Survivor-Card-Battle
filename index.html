@@ -1177,6 +1177,33 @@ button:disabled{
 #shopCrystalsSection .crystal-offer .reward{min-width:110px;padding:9px 12px;border:1px solid #d8aaff;border-radius:10px;background:linear-gradient(180deg,#a75cff,#6426a9);color:white;font-weight:1000;box-shadow:0 4px 13px #8e3bdf55}
 #shopCrystalsSection .crystal-shop-note{margin-top:12px;color:#b8a5d5;font-size:10px}
 
+
+/* Mobile-safe ARK pack layout */
+#shopPacksSection{width:100%;min-width:0;box-sizing:border-box;padding:0 8px}
+#shopPacksSection>.pack.supply-pack-card{
+  display:block!important;width:100%!important;max-width:380px!important;
+  height:auto!important;min-height:0!important;box-sizing:border-box!important;
+  margin:12px auto!important;padding:16px 12px!important;overflow:hidden!important;
+}
+#shopPacksSection .supply-pack-art.card-booster-art{
+  display:flex!important;position:relative!important;flex:0 0 176px;
+  width:100%!important;max-width:250px!important;height:176px!important;
+  box-sizing:border-box!important;margin:10px auto 14px!important;overflow:hidden!important;
+}
+#shopPacksSection .booster-pack{width:96px!important;height:138px!important;padding:8px 6px!important;box-sizing:border-box!important}
+#shopPacksSection .booster-pack .booster-creature{font-size:48px!important}
+#shopPacksSection .booster-card{width:66px!important;height:96px!important;font-size:27px!important}
+#shopPacksSection .booster-card.left{transform:translate(-45px,7px) rotate(-15deg)!important}
+#shopPacksSection .booster-card.right{transform:translate(45px,7px) rotate(15deg)!important}
+#shopPacksSection .booster-seal{top:7px!important;right:7px!important}
+#shopPacksSection .supply-pack-title{font-size:clamp(17px,5vw,21px)!important;line-height:1.25!important;overflow-wrap:anywhere}
+#shopPacksSection .supply-pack-desc{width:100%;max-width:290px;box-sizing:border-box;font-size:12px;overflow-wrap:anywhere}
+#shopPacksSection .supply-pack-contents{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:100%;box-sizing:border-box}
+#shopPacksSection .supply-pack-contents span{min-width:0;padding:8px 2px!important;font-size:9px!important;overflow-wrap:anywhere}
+#shopPacksSection .supply-pack-contents b{font-size:15px!important}
+#shopPacksSection .supply-pack-card .open{display:block;width:100%;max-width:100%;box-sizing:border-box;white-space:normal}
+#shopPacksSection .supply-pack-foot{max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+
 </style>
 </head>
 <body>
