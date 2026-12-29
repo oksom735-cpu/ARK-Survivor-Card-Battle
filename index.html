@@ -1127,6 +1127,7 @@ button:disabled{
 <button onclick="showTab('shop')">🛒 МАГАЗИН</button>
 <button onclick="showTab('encyclopedia')">📖 ЕНЦИКЛОПЕДІЯ</button>
 <button onclick="showTab('bosses')">☠️ БОСИ</button>
+<button onclick="showTab('tasks')">📋 ЗАВДАННЯ</button>
 
 </div>
 <button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБІТАЛЬНЫЕ ДРОПЫ</button>
@@ -1193,6 +1194,17 @@ button:disabled{
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
+</section>
+<section id="tasks" class="hidden">
+ <div class="pack">
+  <h2>📋 ЗАВДАННЯ</h2>
+  <div class="muted" id="tasksDailyReset"></div>
+  <h3>☀️ ЩОДЕННІ ЗАВДАННЯ</h3>
+  <div id="dailyTasksList"></div>
+  <div class="muted" id="tasksWeeklyReset" style="margin-top:18px"></div>
+  <h3>🏆 ЩОТИЖНЕВІ ЗАВДАННЯ</h3>
+  <div id="weeklyTasksList"></div>
+ </div>
 </section>
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
@@ -1882,6 +1894,7 @@ if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 if(!Number.isInteger(state.dailyRewardDay)||state.dailyRewardDay<0||state.dailyRewardDay>=30)state.dailyRewardDay=0;
 if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
 if(!Array.isArray(state.xpRewardedBosses))state.xpRewardedBosses=[];
+if(!state.taskProgress||typeof state.taskProgress!=='object')state.taskProgress={};
 if(typeof state.orbitalDropsClaimed!=='number')state.orbitalDropsClaimed=0;
 if(typeof state.orbitalDropsDay!=='string')state.orbitalDropsDay=todayKey();
 if(typeof state.orbitalNextDropAt!=='number')state.orbitalNextDropAt=Date.now()+8*60*60*1000;
@@ -1961,6 +1974,81 @@ save();
  }
 }
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function taskWeekKey(){
+ const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);
+ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+const taskDefinitions={
+ daily:[
+  {id:'pack',title:'Відкрий 1 пакунок',target:1,unit:'пакунок',reward:{amber:50,packs:0,xp:25}},
+  {id:'boss',title:'Переможи 1 боса',target:1,unit:'бос',reward:{amber:0,packs:1,xp:50}},
+  {id:'cards',title:'Знайди 3 нові картки',target:3,unit:'картки',reward:{amber:75,packs:0,xp:25}}
+ ],
+ weekly:[
+  {id:'pack',title:'Відкрий 5 пакунків',target:5,unit:'пакунків',reward:{amber:150,packs:1,xp:100}},
+  {id:'boss',title:'Переможи 5 босів',target:5,unit:'босів',reward:{amber:200,packs:2,xp:150}},
+  {id:'cards',title:'Знайди 10 нових карток',target:10,unit:'карток',reward:{amber:250,packs:2,xp:150}}
+ ]
+};
+function ensureTaskPeriods(){
+ const day=todayKey(),week=taskWeekKey();
+ if(!state.taskProgress.daily||state.taskProgress.daily.period!==day)
+  state.taskProgress.daily={period:day,progress:{pack:0,boss:0,cards:0},claimed:[]};
+ if(!state.taskProgress.weekly||state.taskProgress.weekly.period!==week)
+  state.taskProgress.weekly={period:week,progress:{pack:0,boss:0,cards:0},claimed:[]};
+}
+function addTaskProgress(type,amount){
+ ensureTaskPeriods();
+ for(const period of ['daily','weekly']){
+  const data=state.taskProgress[period];
+  data.progress[type]=Math.min(999,(Number(data.progress[type])||0)+amount);
+ }
+}
+function addPlayerXp(amount){
+ state.playerXp=(Number(state.playerXp)||0)+amount;
+ while(state.playerXp>=100+state.playerLevel*50){
+  state.playerXp-=100+state.playerLevel*50;
+  state.playerLevel++;
+  state.amber+=100;
+  if(state.playerLevel%5===0)state.packs+=2;
+ }
+}
+function renderTaskGroup(period){
+ const data=state.taskProgress[period],defs=taskDefinitions[period];
+ return defs.map(task=>{
+  const progress=Math.min(task.target,Number(data.progress[task.id])||0);
+  const claimed=data.claimed.includes(task.id);
+  const reward=task.reward;
+  const rewardText=[reward.amber?reward.amber+' 🟠':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':''].filter(Boolean).join(' + ');
+  return '<div class="notice" style="margin:8px 0;padding:12px">'+
+   '<b>'+task.title+'</b><div style="margin:6px 0;color:#9eb2c8">'+progress+' / '+task.target+' '+task.unit+'</div>'+
+   '<div style="height:7px;background:#071321;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(progress/task.target*100)+'%;background:linear-gradient(90deg,#168be0,#55d8ff)"></div></div>'+
+   '<div style="margin:8px 0;color:#ffe5a3">Нагорода: '+rewardText+'</div>'+
+   (claimed?'<button disabled style="width:100%;opacity:.65">✅ ОТРИМАНО</button>':
+    '<button '+(progress<task.target?'disabled style="width:100%;opacity:.5"':'style="width:100%"')+' onclick="claimTaskReward(\''+period+'\',\''+task.id+'\')">'+(progress>=task.target?'🎁 ЗАБРАТИ НАГОРОДУ':'🔒 ЩЕ НЕ ВИКОНАНО')+'</button>')+
+   '</div>';
+ }).join('');
+}
+function renderTasks(){
+ ensureTaskPeriods();
+ const d=document.getElementById('dailyTasksList'),w=document.getElementById('weeklyTasksList');
+ if(!d||!w)return;
+ d.innerHTML=renderTaskGroup('daily');
+ w.innerHTML=renderTaskGroup('weekly');
+ document.getElementById('tasksDailyReset').textContent='Оновлення щоденних завдань: опівночі.';
+ document.getElementById('tasksWeeklyReset').textContent='Щотижневі завдання оновлюються щопонеділка.';
+}
+function claimTaskReward(period,id){
+ ensureTaskPeriods();
+ const data=state.taskProgress[period],task=taskDefinitions[period].find(x=>x.id===id);
+ if(!task||data.claimed.includes(id)||(Number(data.progress[id])||0)<task.target)return;
+ data.claimed.push(id);
+ state.amber+=task.reward.amber;
+ state.packs+=task.reward.packs;
+ addPlayerXp(task.reward.xp);
+ save();
+ renderTasks();
+}
 let orbitalReadyNotified=false;
 function updateOrbitalTimer(){
  const now=Date.now();
@@ -2323,6 +2411,7 @@ const xpNeeded=100+state.playerLevel*50;
 document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
 document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
 document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
+if(document.getElementById('tasks')&&!document.getElementById('tasks').classList.contains('hidden'))renderTasks();
 document.getElementById('packCount').textContent=state.packs;
 document.getElementById('uniqueCount').textContent=owned.length+'/'+creatures.length;
 document.getElementById('cardCount').textContent=Object.values(state.owned).reduce((a,b)=>a+b,0);
@@ -2364,14 +2453,17 @@ function openPack(){
 if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
 state.amber-=25;state.packs++;
 let pulled=[];
+let newlyCollected=0;
 for(let i=0;i<5;i++){
 let total=creatures.reduce((s,c)=>s+c.weight,0);
 let r=Math.random()*total,chosen=creatures[0];
 for(const c of creatures){r-=c.weight;if(r<=0){chosen=c;break}}
-if(state.owned[chosen.id]){state.amber+=2}else{state.owned[chosen.id]=0}
+if(state.owned[chosen.id]){state.amber+=2}else{state.owned[chosen.id]=0;newlyCollected++}
 state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
 pulled.push(chosen);
 }
+addTaskProgress('pack',1);
+if(newlyCollected)addTaskProgress('cards',newlyCollected);
 save();
 document.getElementById('packMessage').textContent='Пакунок відкрито! Дублікати обміняно на 2 бурштину.';
 document.getElementById('results').innerHTML='<div class="result revealing"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
@@ -2936,6 +3028,7 @@ function grantBossVictoryRewards(bossId,boss){
 }
 function finishBossBattle(enemy){
  state.battleStarted=false;
+ addTaskProgress('boss',1);
  const rewards=grantBossVictoryRewards(enemy.id,enemy);
  document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! '+rewards.message;
 }
@@ -2993,11 +3086,12 @@ function showTab(t){
 document.body.classList.toggle('bosses-screen',t==='bosses');
 document.body.classList.toggle('orbital-screen',t==='orbitalDrops');
 document.body.classList.toggle('battle-screen',t==='battleTeam'||t==='battleArenaTab');
-['collection','shop','encyclopedia','bosses','orbitalDrops','battleTeam','battleArenaTab'].forEach(x=>{
+['collection','shop','encyclopedia','bosses','tasks','orbitalDrops','battleTeam','battleArenaTab'].forEach(x=>{
   document.getElementById(x).classList.toggle('hidden',x!==t);
  });
 
  if(t==='encyclopedia')renderEncyclopedia();
+if(t==='tasks')renderTasks();
 if(t==='battleTeam'){
  renderBattleTeam();
  const startButton=document.getElementById('startBattleButton');
