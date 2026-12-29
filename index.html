@@ -1267,6 +1267,28 @@ button:disabled{
 .ark-pack-opening .ark-pack-modal-image{transition:filter .35s ease}
 .ark-pack-opening .ark-pack-burst{pointer-events:none}
 .ark-pack-opening .ark-pack-action:disabled{opacity:.65;filter:grayscale(.35);cursor:wait}
+.ark-pack-dialog.ark-pack-dialog-reveal{width:min(100%,520px);max-height:92dvh;overflow-y:auto}
+.ark-pack-swipe-hint{margin:8px 0 12px!important;color:#ffe49a!important;font-weight:900;letter-spacing:.4px;animation:arkSwipeHint 1s ease-in-out infinite alternate}
+.ark-pack-opening .ark-pack-visual{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.ark-pack-opening .ark-pack-visual:active{cursor:grabbing}
+.ark-pack-opening.ark-pack-torn .ark-pack-wrapper{animation:arkPackTear .42s ease-in forwards}
+.ark-pack-reveal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 4px}
+.ark-pack-reveal-grid .card{min-width:0;animation:arkCardShoot .65s cubic-bezier(.16,.8,.25,1) both}
+.ark-pack-reveal-grid .card:nth-child(2){animation-delay:.1s}
+.ark-pack-reveal-grid .card:nth-child(3){animation-delay:.2s}
+.ark-pack-reveal-grid .card:nth-child(4){animation-delay:.3s}
+.ark-pack-reveal-grid .card:nth-child(5){animation-delay:.4s}
+.ark-pack-reveal-grid .art{height:105px}
+.ark-pack-reveal-grid .creature{font-size:48px}
+.ark-pack-reveal-grid .info{padding:7px}
+.ark-pack-reveal-grid .name{font-size:12px}
+.ark-pack-reveal-grid .statsline{font-size:10px}
+.ark-pack-done{width:100%;margin-top:12px;min-height:46px;border:1px solid #8be2ff;background:linear-gradient(180deg,#20a9e4,#08649e);font-weight:1000}
+@keyframes arkSwipeHint{from{transform:translateX(-5px);opacity:.7}to{transform:translateX(5px);opacity:1}}
+@keyframes arkPackTear{0%{transform:scale(1) rotate(0);opacity:1}35%{transform:scale(1.12) rotate(7deg)}100%{transform:translateY(-55px) scale(.25) rotate(-18deg);opacity:0}}
+@keyframes arkCardShoot{0%{opacity:0;transform:translateY(100px) scale(.35) rotate(-8deg)}65%{opacity:1;transform:translateY(-10px) scale(1.06) rotate(2deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@media(max-width:380px){.ark-pack-dialog.ark-pack-dialog-reveal{padding:14px 10px}.ark-pack-reveal-grid{gap:6px}.ark-pack-reveal-grid .art{height:88px}}
+
 .ark-pack-opening .ark-pack-card-back{animation:arkPackSpread 1.5s ease-out forwards}
 .ark-pack-opening .ark-pack-burst{position:absolute;inset:0;display:grid;place-items:center;color:#fff0a6;font-size:130px;text-shadow:0 0 28px #6bdcff;opacity:0;animation:arkPackFlash 1.5s ease-out forwards}
 .ark-pack-opening-title{animation:arkPackPulse .8s ease-in-out infinite alternate}
@@ -2834,26 +2856,45 @@ function purchasePack(type='normal'){
  showPackPurchasePopup(type);
 }
 function openPack(type='normal'){
- const packTypes={normal:{field:'packs',image:'normal-pack.png',label:'ЗВИЧАЙНИЙ'},legendary:{field:'legendaryPacks',image:'legendary-pack.png',label:'ЛЕГЕНДАРНИЙ'},epic:{field:'epicPacks',image:'epic-pack.png',label:'ЕПІЧНИЙ'}};
- const selected=packTypes[type]||packTypes.normal;
- if((Number(state[selected.field])||0)<1){renderInventory();return}
- const packCreatures=creatures.filter(c=>!isBossCreature(c));
- if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Немає доступних карток. Набір залишився в інвентарі.</div>';return}
- const rarityWeight=c=>{const r=String(c.rarity||'').toLocaleLowerCase();if(r.includes('миф')||r.includes('міф'))return type==='epic'?7:type==='legendary'?5:1;if(r.includes('легенд'))return type==='epic'?4.5:type==='legendary'?3.5:1;if(r.includes('эпич')||r.includes('епіч'))return type==='epic'?2.5:type==='legendary'?2:1;if(r.includes('редк')||r.includes('рідк'))return type==='epic'?1.2:type==='legendary'?1.5:1;if(r.includes('необыч')||r.includes('незвич'))return type==='epic'?.35:type==='legendary'?.65:1;if(r.includes('обыч')||r.includes('звич'))return type==='epic'?.12:type==='legendary'?.3:1;return 1};
- const weights=packCreatures.map(c=>Math.max(0,Number(c.weight)||1)*rarityWeight(c));
- if(!weights.some(w=>w>0)){renderInventory();return}
- state[selected.field]--;let pulled=[];let newlyCollected=0;
- for(let i=0;i<5;i++){const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,chosen=packCreatures[0];for(let n=0;n<packCreatures.length;n++){roll-=weights[n];if(roll<=0){chosen=packCreatures[n];break}}if(state.owned[chosen.id])state.amber+=2;else{state.owned[chosen.id]=0;newlyCollected++}state.owned[chosen.id]=(Number(state.owned[chosen.id])||0)+1;pulled.push(chosen)}
- addTaskProgress('pack',1);if(newlyCollected)addTaskProgress('cards',newlyCollected);save();render();renderInventory();
- const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБІР ВІДКРИТО! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
- const overlay=document.createElement('div');overlay.className='ark-pack-overlay ark-pack-opening';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual opening"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">НАБІР ЗАРЯДЖАЄТЬСЯ...</h2><p>Пакунок тремтить — готуємо картки!</p><button type="button" class="ark-pack-action" disabled>ЗАЧЕКАЙ...</button></div>';
- const action=overlay.querySelector('.ark-pack-action');
- const close=()=>overlay.remove();
- action.addEventListener('click',close);
- overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
- document.body.appendChild(overlay);
- window.setTimeout(()=>{if(overlay.isConnected){overlay.classList.add('ark-pack-revealed');overlay.querySelector('h2').textContent='КАРТКИ ОТРИМАНІ!';overlay.querySelector('p').textContent='Твої 5 карток уже чекають нижче.';action.disabled=false;action.textContent='ПОКАЗАТИ КАРТКИ';}},2700);
+  const packTypes={normal:{field:'packs',image:'normal-pack.png',label:'ЗВИЧАЙНИЙ'},legendary:{field:'legendaryPacks',image:'legendary-pack.png',label:'ЛЕГЕНДАРНИЙ'},epic:{field:'epicPacks',image:'epic-pack.png',label:'ЕПІЧНИЙ'}};
+  const selected=packTypes[type]||packTypes.normal;
+  if((Number(state[selected.field])||0)<1){renderInventory();return}
+  const packCreatures=creatures.filter(c=>!isBossCreature(c));
+  if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Немає доступних карток. Набір залишився в інвентарі.</div>';return}
+  const rarityWeight=c=>{const r=String(c.rarity||'').toLocaleLowerCase();if(r.includes('миф')||r.includes('міф'))return type==='epic'?7:type==='legendary'?5:1;if(r.includes('легенд'))return type==='epic'?4.5:type==='legendary'?3.5:1;if(r.includes('эпич')||r.includes('епіч'))return type==='epic'?2.5:type==='legendary'?2:1;if(r.includes('редк')||r.includes('рідк'))return type==='epic'?1.2:type==='legendary'?1.5:1;if(r.includes('необыч')||r.includes('незвич'))return type==='epic'?.35:type==='legendary'?.65:1;if(r.includes('обыч')||r.includes('звич'))return type==='epic'?.12:type==='legendary'?.3:1;return 1};
+  const weights=packCreatures.map(c=>Math.max(0,Number(c.weight)||1)*rarityWeight(c));
+  if(!weights.some(w=>w>0)){renderInventory();return}
+  state[selected.field]--;let pulled=[];let newlyCollected=0;
+  for(let i=0;i<5;i++){const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,chosen=packCreatures[0];for(let n=0;n<packCreatures.length;n++){roll-=weights[n];if(roll<=0){chosen=packCreatures[n];break}}if(state.owned[chosen.id])state.amber+=2;else{state.owned[chosen.id]=0;newlyCollected++}state.owned[chosen.id]=(Number(state.owned[chosen.id])||0)+1;pulled.push(chosen)}
+  addTaskProgress('pack',1);if(newlyCollected)addTaskProgress('cards',newlyCollected);save();render();renderInventory();
+  const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБІР ВІДКРИТО! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
+  const overlay=document.createElement('div');overlay.className='ark-pack-overlay ark-pack-opening';
+  overlay.innerHTML='<div class="ark-pack-dialog ark-pack-dialog-reveal"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">ПРОВЕДИ</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ПРОВЕДИ ПАЛЬЦЕМ ПО НАБОРУ</h2><p class="ark-pack-swipe-hint">← ЗРОБИ СВАЙП ПО УПАКОВЦІ →</p><div class="ark-pack-reveal-grid" hidden></div><button type="button" class="ark-pack-done" hidden>ГОТОВО</button></div>';
+  const visual=overlay.querySelector('.ark-pack-visual');
+  const grid=overlay.querySelector('.ark-pack-reveal-grid');
+  const done=overlay.querySelector('.ark-pack-done');
+  let swipeStart=null,revealed=false;
+  const close=()=>overlay.remove();
+  const reveal=()=>{
+    if(revealed)return;
+    revealed=true;
+    overlay.classList.add('ark-pack-torn');
+    overlay.querySelector('.ark-pack-swipe-hint').textContent='НАБІР ВІДКРИТО!';
+    overlay.querySelector('h2').textContent='ОСЬ ЯКІ КАРТКИ ВИПАЛИ!';
+    window.setTimeout(()=>{
+      if(!overlay.isConnected)return;
+      visual.remove();
+      grid.innerHTML=pulled.map(c=>card(c,state.owned[c.id])).join('');
+      grid.hidden=false;
+      done.hidden=false;
+    },420);
+  };
+  visual.addEventListener('pointerdown',e=>{swipeStart={x:e.clientX,y:e.clientY};try{visual.setPointerCapture(e.pointerId)}catch(err){}});
+  visual.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>35||Math.abs(dy)>45)reveal()});
+  visual.addEventListener('pointercancel',()=>{swipeStart=null});
+  done.addEventListener('click',close);
+  overlay.addEventListener('click',e=>{if(e.target===overlay&&revealed)close()});
+  document.body.appendChild(overlay);
 }
 function inventoryPackControls(){
  const packs=[{type:'normal',name:'Звичайні',image:'normal-pack.png',count:Number(state.packs)||0},{type:'legendary',name:'Легендарні',image:'legendary-pack.png',count:Number(state.legendaryPacks)||0},{type:'epic',name:'Епічні',image:'epic-pack.png',count:Number(state.epicPacks)||0}];
