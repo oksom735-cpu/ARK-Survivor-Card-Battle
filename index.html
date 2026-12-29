@@ -1157,6 +1157,15 @@ button:disabled{
 <button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ОТРИМАТИ ЩОДЕННУ НАГОРОДУ</button>
 <div class="muted" id="dailyStatus"></div><div class="muted" id="packMessage"></div>
 <div id="dailyCalendar" class="daily-calendar"></div>
+<div class="pack" id="seasonPassPanel" style="margin-top:18px;border:1px solid #c99b42;background:linear-gradient(145deg,#17283b,#091522)">
+ <div style="font-size:24px">🏆</div><h2 style="color:#ffd875;margin:6px 0">БЕЗКОШТОВНИЙ СЕЗОННИЙ ПРОПУСК</h2>
+ <div id="seasonPassLevel" style="font-weight:900;color:#fff">Рівень 1 / 30</div>
+ <div style="height:12px;background:#071321;border:1px solid #52708b;border-radius:20px;overflow:hidden;margin:10px 0"><div id="seasonPassBar" style="height:100%;width:0;background:linear-gradient(90deg,#d18b25,#ffe08a)"></div></div>
+ <div id="seasonPassProgress" class="muted">0 / 100 XP</div>
+ <div id="seasonPassNextReward" style="margin-top:10px;color:#ffe5a3"></div>
+ <div id="seasonPassRewards" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px"></div>
+ <p class="muted" style="margin-top:12px">XP за перемоги над босами та отримання нагород за щоденні й щотижневі завдання.</p>
+</div>
 </div>
 <div id="results"></div>
 </section>
@@ -1889,6 +1898,8 @@ if(typeof state.battleDefending!=='boolean')state.battleDefending=false;
 if(typeof state.packs!=='number')state.packs=0;
 if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
 if(!Number.isFinite(state.playerXp)||state.playerXp<0)state.playerXp=0;
+if(!Number.isFinite(state.seasonPassXp)||state.seasonPassXp<0)state.seasonPassXp=0;
+if(!Number.isInteger(state.seasonPassLevel)||state.seasonPassLevel<1)state.seasonPassLevel=1;
 if(!Number.isFinite(state.amber))state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 if(!Number.isInteger(state.dailyRewardDay)||state.dailyRewardDay<0||state.dailyRewardDay>=30)state.dailyRewardDay=0;
@@ -2004,6 +2015,33 @@ function addTaskProgress(type,amount){
   data.progress[type]=Math.min(999,(Number(data.progress[type])||0)+amount);
  }
 }
+function addSeasonPassXp(amount){
+ if(state.seasonPassLevel>=30)return;
+ state.seasonPassXp=(Number(state.seasonPassXp)||0)+Math.max(0,Number(amount)||0);
+ while(state.seasonPassLevel<30&&state.seasonPassXp>=100){
+  state.seasonPassXp-=100;
+  state.seasonPassLevel++;
+  state.amber+=50;
+  if(state.seasonPassLevel%5===0)state.packs++;
+ }
+ if(state.seasonPassLevel>=30)state.seasonPassXp=0;
+}
+function renderSeasonPass(){
+ const level=Math.min(30,Math.max(1,Number(state.seasonPassLevel)||1));
+ const xp=Math.max(0,Number(state.seasonPassXp)||0);
+ const needed=100;
+ const levelEl=document.getElementById('seasonPassLevel');
+ const xpEl=document.getElementById('seasonPassProgress');
+ const bar=document.getElementById('seasonPassBar');
+ const next=document.getElementById('seasonPassNextReward');
+ const rewards=document.getElementById('seasonPassRewards');
+ if(!levelEl||!xpEl||!bar||!next||!rewards)return;
+ levelEl.textContent='Рівень '+level+' / 30';
+ xpEl.textContent=level>=30?'СЕЗОН ЗАВЕРШЕНО':xp+' / '+needed+' сезонного XP';
+ bar.style.width=(level>=30?100:Math.min(100,xp/needed*100))+'%';
+ next.textContent=level>=30?'Усі нагороди пропуску отримано!':'Наступна нагорода: +50 🟠'+((level+1)%5===0?' та +1 📦':'');
+ rewards.innerHTML=Array.from({length:30},(_,i)=>{const n=i+1;const done=n<=level;return '<div style="padding:7px 3px;border:1px solid '+(done?'#c99b42':'#38516a')+';border-radius:7px;background:'+(done?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Рівень '+n+'</b><br>'+(n%5===0?'50 🟠 + 1 📦':'50 🟠')+'<br>'+(done?'✅':'🔒')+'</div>';}).join('');
+}
 function addPlayerXp(amount){
  state.playerXp=(Number(state.playerXp)||0)+amount;
  while(state.playerXp>=100+state.playerLevel*50){
@@ -2046,6 +2084,7 @@ function claimTaskReward(period,id){
  state.amber+=task.reward.amber;
  state.packs+=task.reward.packs;
  addPlayerXp(task.reward.xp);
+ addSeasonPassXp(task.reward.xp);
  save();
  renderTasks();
 }
@@ -2411,6 +2450,7 @@ const xpNeeded=100+state.playerLevel*50;
 document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
 document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
 document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
+renderSeasonPass();
 if(document.getElementById('tasks')&&!document.getElementById('tasks').classList.contains('hidden'))renderTasks();
 document.getElementById('packCount').textContent=state.packs;
 document.getElementById('uniqueCount').textContent=owned.length+'/'+creatures.length;
@@ -3030,6 +3070,8 @@ function finishBossBattle(enemy){
  state.battleStarted=false;
  addTaskProgress('boss',1);
  const rewards=grantBossVictoryRewards(enemy.id,enemy);
+ const seasonXp=['primordial_destroyer','darkness_emperor'].includes(enemy.id)||enemy.level>=660?300:enemy.level>=630?200:100;
+ addSeasonPassXp(seasonXp);
  document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! '+rewards.message;
 }
 function selectBossForArena(id){
