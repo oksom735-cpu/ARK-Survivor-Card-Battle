@@ -1130,8 +1130,6 @@ button:disabled{
 
 </div>
 <button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБІТАЛЬНЫЕ ДРОПЫ</button>
-<button onclick="testXpProgress()" style="width:100%;margin:8px 0;background:linear-gradient(90deg,#59421a,#a87924);border:1px solid #ffd66b">🧪 ТЕСТ XP (+100)</button>
-<div id="xpTestResult" style="display:none;margin:0 0 12px;padding:10px;border:1px solid #c99a45;border-radius:10px;background:#172638;color:#ffe5a3;font-size:12px;font-weight:800;text-align:center"></div>
 <div class="menu-save">
 <button onclick="exportSave()">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
 <button onclick="restoreSave()">📂 ВІДНОВИТИ ПРОГРЕС</button>
@@ -1888,22 +1886,6 @@ if(typeof state.orbitalDropsClaimed!=='number')state.orbitalDropsClaimed=0;
 if(typeof state.orbitalDropsDay!=='string')state.orbitalDropsDay=todayKey();
 if(typeof state.orbitalNextDropAt!=='number')state.orbitalNextDropAt=Date.now()+8*60*60*1000;
 
-function testXpProgress(){
- if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
- state.playerXp=(Number(state.playerXp)||0)+100;
- let levelsGained=0;
- while(state.playerXp>=100+state.playerLevel*50){
-  state.playerXp-=100+state.playerLevel*50;
-  state.playerLevel++;
-  state.amber+=100;
-  levelsGained++;
- }
- save();
- const needed=100+state.playerLevel*50;
- const result=document.getElementById('xpTestResult');
- result.style.display='block';
- result.textContent='🧪 Додано 100 XP!'+(levelsGained?' Рівень підвищено до '+state.playerLevel+'! Бонус: +'+(levelsGained*100)+' бурштину.':' До наступного рівня залишилось '+Math.ceil(needed-state.playerXp)+' XP.')+' Прогрес збережено.';
-}
 function save(){
 let data=JSON.stringify(state);
 localStorage.setItem('arkCardSaveBackup',data);
@@ -2932,14 +2914,20 @@ function grantBossVictoryRewards(bossId,boss){
   state.xpRewardedBosses.push(id);
   state.playerXp+=xpReward;
   let levelsGained=0;
+  let milestonePacks=0;
   while(state.playerXp>=100+state.playerLevel*50){
    state.playerXp-=100+state.playerLevel*50;
    state.playerLevel++;
    state.amber+=100;
    levelsGained++;
+   if(state.playerLevel%5===0){
+    state.packs+=2;
+    milestonePacks+=2;
+   }
   }
   message.push('+'+xpReward+' XP');
   if(levelsGained)message.push('НОВЫЙ УРОВЕНЬ '+state.playerLevel+' (+'+(levelsGained*100)+' 🟠)');
+  if(milestonePacks)message.push('НАГРАДА ЗА РУБЕЖ: +'+milestonePacks+' 📦');
  }else{
   message.push('XP за этого босса уже получен');
  }
