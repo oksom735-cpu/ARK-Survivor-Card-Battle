@@ -3072,7 +3072,8 @@ function finishBossBattle(enemy){
  const rewards=grantBossVictoryRewards(enemy.id,enemy);
  const seasonXp=['primordial_destroyer','darkness_emperor'].includes(enemy.id)||enemy.level>=660?300:enemy.level>=630?200:100;
  addSeasonPassXp(seasonXp);
- document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! '+rewards.message;
+ save();
+ document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! '+rewards.message+' | +'+seasonXp+' сезонного XP';
 }
 function selectBossForArena(id){
  try{
