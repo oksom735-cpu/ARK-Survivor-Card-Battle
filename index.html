@@ -202,7 +202,20 @@ border-radius:8px;
 #inventory .inventory-open-button{display:block;width:100%;min-height:54px;margin:0 0 10px;font-size:16px;letter-spacing:.4px}
 #inventory .inventory-pack-count{margin:0;text-align:center;font-size:14px}
 #inventory .inventory-empty{padding:14px;text-align:center;border:1px dashed #54718a;border-radius:10px;margin-bottom:10px}
-#shopPacksSection>.pack,#shopDailySection .pack,#seasonPassPanel{border:1px solid #54718a!important;border-radius:18px!important;background:linear-gradient(145deg,#142b40ee,#071321f2)!important;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff12!important}
+#shopPacksSection>.pack,#shopDailySection .pack,
+  #shopPacksSection .card-booster-art{height:190px;width:100%;max-width:290px;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid #6acfff44;border-radius:18px;background:radial-gradient(ellipse,#24577a88,#07132100 72%);overflow:hidden}
+  #shopPacksSection .booster-card{position:absolute;width:82px;height:116px;border:2px solid #d7c17b;border-radius:9px;background:linear-gradient(155deg,#245a79,#101c36 58%,#070e1b);box-shadow:0 7px 18px #000b;display:flex;align-items:center;justify-content:center;font-size:34px}
+  #shopPacksSection .booster-card:after{content:"";position:absolute;inset:5px;border:1px solid #9bdfff88;border-radius:5px}
+  #shopPacksSection .booster-card.left{transform:translate(-62px,8px) rotate(-17deg);opacity:.82}
+  #shopPacksSection .booster-card.right{transform:translate(62px,8px) rotate(17deg);opacity:.82}
+  #shopPacksSection .booster-pack{z-index:2;position:relative;width:112px;height:158px;padding:10px 7px 8px;border:2px solid #f1d17b;border-radius:10px;background:linear-gradient(145deg,#163d58 0%,#07182b 48%,#321d39 100%);box-shadow:0 0 24px #43caff66,0 12px 22px #000b,inset 0 0 18px #69d9ff33;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transform:rotate(-2deg);overflow:hidden}
+  #shopPacksSection .booster-pack:before{content:"";position:absolute;inset:5px;border:1px solid #f6dc8a99;border-radius:6px;pointer-events:none}
+  #shopPacksSection .booster-pack .booster-brand{font-size:11px;font-weight:1000;letter-spacing:2px;color:#ffe7a0;text-shadow:0 1px 5px #000}
+  #shopPacksSection .booster-pack .booster-creature{font-size:58px;line-height:1.1;filter:drop-shadow(0 3px 6px #000);animation:packCardReveal 2.8s ease-in-out infinite}
+  #shopPacksSection .booster-pack .booster-count{font-size:9px;font-weight:1000;letter-spacing:1px;color:#eaf8ff;background:#061321cc;border:1px solid #8adfff88;border-radius:12px;padding:4px 8px}
+  #shopPacksSection .booster-seal{position:absolute;top:8px;right:8px;z-index:3;padding:3px 5px;border-radius:5px;background:linear-gradient(135deg,#f8df91,#a76b24);color:#24170a;font-size:8px;font-weight:1000;transform:rotate(8deg)}
+  #shopPacksSection .supply-pack-tag{border-color:#e2bd68aa;background:#2a1c27;color:#ffe5a0}
+#seasonPassPanel{border:1px solid #54718a!important;border-radius:18px!important;background:linear-gradient(145deg,#142b40ee,#071321f2)!important;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff12!important}
 #shopPacksSection .crate{filter:drop-shadow(0 0 16px #56caff)}
 
  #shopPacksSection>.pack.supply-pack-card{position:relative;overflow:hidden;padding:18px 15px 16px!important;border:1px solid #4c9bc7!important;border-radius:20px!important;background:radial-gradient(ellipse at 50% 0%,#24577a 0%,#142b40 48%,#071321 100%)!important;box-shadow:0 12px 30px #0009,0 0 20px #238ac044,inset 0 1px #ffffff25!important}
@@ -1219,10 +1232,15 @@ button:disabled{
 </div>
 <div id="shopPacksSection">
  <div class="pack supply-pack-card">
-  <div class="supply-pack-tag">ARK SUPPLY DROP</div>
-  <div class="supply-pack-art"><span>📦</span></div>
-  <div class="supply-pack-title">Пакунок постачання</div>
-  <p class="supply-pack-desc">Відкрий контейнер із припасами та отримай 5 випадкових карток істот. Усі картки потраплять до твоєї колекції.</p>
+  <div class="supply-pack-tag">ЭКСКЛЮЗИВНЫЙ НАБОР ARK</div>
+  <div class="supply-pack-art card-booster-art">
+   <div class="booster-card left">🦅</div>
+   <div class="booster-card right">🐉</div>
+   <div class="booster-pack"><span class="booster-brand">ARK</span><span class="booster-creature">🦖</span><span class="booster-count">5 КАРТОЧЕК</span></div>
+   <span class="booster-seal">DROP</span>
+  </div>
+  <div class="supply-pack-title">Набор карточек ARK</div>
+  <p class="supply-pack-desc">Коллекционный набор с 5 случайными картами существ. Внутри могут встретиться карты разной редкости!</p>
   <div class="supply-pack-contents">
    <span><b>5</b>КАРТОК</span>
    <span><b>🎲</b>ВИПАДКОВО</span>
