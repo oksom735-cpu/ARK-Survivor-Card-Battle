@@ -1205,6 +1205,16 @@ button:disabled{
 #shopPacksSection .supply-pack-foot{max-width:100%;overflow-wrap:anywhere;line-height:1.4}
 
 
+/* Keep daily rewards shop panel inside the mobile viewport */
+#shopDailySection{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:0 8px;overflow:hidden}
+#shopDailySection>.pack{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:8px auto;padding:14px 12px!important;overflow:hidden}
+#shopDailySection h2{max-width:100%;overflow-wrap:anywhere;text-align:center;font-size:clamp(16px,4.5vw,21px);line-height:1.3}
+#shopDailySection #dailyRewardButton{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:12px 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#shopDailySection #dailyStatus{width:100%;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
+#shopDailySection .daily-calendar{width:100%;max-width:100%;min-width:0;box-sizing:border-box;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#shopDailySection .daily-day{min-width:0;box-sizing:border-box;padding:7px 2px;overflow-wrap:anywhere;font-size:clamp(10px,2.8vw,12px)}
+#shopDailySection .daily-day small{font-size:clamp(8px,2.3vw,10px);overflow-wrap:anywhere}
+@media(max-width:380px){#shopDailySection>.pack{padding:12px 8px!important}#shopDailySection .daily-calendar{gap:4px}}
 /* ARK booster purchase and opening animation */
 .ark-pack-overlay{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 42%,#173b59dd,#020711f5 72%);backdrop-filter:blur(7px);animation:arkPackFade .25s ease}
 .ark-pack-dialog{width:min(100%,360px);box-sizing:border-box;padding:18px 16px 20px;text-align:center;border:1px solid #66cfff;border-radius:22px;background:linear-gradient(155deg,#173b56,#091525 65%,#21182c);box-shadow:0 0 34px #29baff55,inset 0 1px #ffffff22;overflow:hidden}
