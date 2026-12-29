@@ -1132,6 +1132,8 @@ button:disabled{
 .player-progress-xp{font-size:12px;color:#c5d9ec;white-space:nowrap}
 .player-progress-track{height:10px;margin-top:9px;border-radius:20px;overflow:hidden;background:#071321;border:1px solid #315779}
 .player-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#168be0,#55d8ff);border-radius:20px;transition:width .3s}
+
+.amber-icon{display:inline-block;vertical-align:middle;flex:none;}
 </style>
 </head>
 <body>
@@ -1166,7 +1168,7 @@ button:disabled{
 <input type="file" id="saveFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px" onchange="if(this.files[0])importSave(this.files[0])">
 </div>
 <div class="stats hidden">
-<div class="stat"><b id="amberCount">100</b><small>🟠 Бурштин</small></div>
+<div class="stat"><b id="amberCount">100</b><small><img src="assets/amber.svg" class="amber-icon" alt="Амбер" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"> Амбер</small></div>
 <div class="stat"><b id="crystalCount">0</b><small>💎 Кристали</small></div>
 <div class="stat"><b id="packCount">0</b><small>Кількість пакунків</small></div>
 <div class="stat"><b id="uniqueCount">0/616</b><small>Зібрано</small></div>
@@ -1189,7 +1191,7 @@ button:disabled{
  <div class="pack">
   <div class="crate">📦</div><b>Пакунок постачання</b>
   <p class="muted">5 випадкових карток різної рідкості.</p>
-  <button class="open" id="openPackButton" onclick="purchasePack()">КУПИТИ НАБІР ЗА 25 🟠</button>
+  <button class="open" id="openPackButton" onclick="purchasePack()">КУПИТИ НАБІР ЗА 25 <img src="assets/amber.svg" class="amber-icon" alt="Амбер" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"></button>
   <div class="muted" id="packMessage"></div>
  </div>
  <div id="results"></div>
@@ -2099,7 +2101,7 @@ function showSeasonRewardPopup(level,special,crystalReward){
  const pack=level%5===0?'<div>📦 +1 пакунок</div>':'';
  const card=special?'<div>🃏 Особлива картка додана в колекцію!</div>':'';
  const crystals=crystalReward?'<div>💎 +'+crystalReward+' кристалів</div>':'';
- overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 РІВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div>🟠 +'+bonus+' бурштину</div>'+crystals+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 РІВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div><img src="assets/amber.svg" class="amber-icon" alt="Амбер" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"> +'+bonus+' амберу</div>'+crystals+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -2129,7 +2131,7 @@ function claimSeasonPassReward(level){
  render();
  showSeasonRewardPopup(level,special,crystalReward);
  const msg=document.getElementById('packMessage');
- if(msg)msg.textContent=special?'🏆 Особлива нагорода: '+special.name+' та +'+(50+special.amber)+' 🟠!':'🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
+ if(msg)msg.textContent=special?'🏆 Особлива нагорода: '+special.name+' та +'+(50+special.amber)+' амбер!':'🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
 }
 function renderSeasonPass(){
  const level=Math.min(30,Math.max(1,Number(state.seasonPassLevel)||1));
@@ -2146,12 +2148,12 @@ function renderSeasonPass(){
  xpEl.textContent=level>=30?'СЕЗОН ЗАВЕРШЕНО':xp+' / '+needed+' сезонного XP';
  bar.style.width=(level>=30?100:Math.min(100,xp/needed*100))+'%';
  const available=Array.from({length:level},(_,i)=>i+1).filter(n=>!claimed.includes(n)).length;
- next.textContent=available?'Доступно нагород: '+available:'Наступна нагорода: +50 🟠'+((level+1)%5===0?' та +1 📦':'');
+ next.textContent=available?'Доступно нагород: '+available:'Наступна нагорода: +50 амбер'+((level+1)%5===0?' та +1 📦':'');
  rewards.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1,unlocked=n<=level,done=claimed.includes(n);
-  const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 🟠'},20:{name:'ФЕНІКС',emoji:'🔥',bonus:'+300 🟠'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 🟠'}};
+  const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 амбер'},20:{name:'ФЕНІКС',emoji:'🔥',bonus:'+300 амбер'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 амбер'}};
   const special=specialRewards[n];
-  const reward=n%5===0?'50 🟠 + 1 📦':'50 🟠';
+  const reward=n%5===0?'50 амбер + 1 📦':'50 амбер';
   const action=done?'✅ ОТРИМАНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТИ</button>':'🔒 ЗАКРИТО';
   return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Рівень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
  }).join('');
@@ -2171,7 +2173,7 @@ function renderTaskGroup(period){
   const progress=Math.min(task.target,Number(data.progress[task.id])||0);
   const claimed=data.claimed.includes(task.id);
   const reward=task.reward;
-  const rewardText=[reward.amber?reward.amber+' 🟠':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':'',period==='weekly'&&reward.crystals?reward.crystals+' 💎':''].filter(Boolean).join(' + ');
+  const rewardText=[reward.amber?reward.amber+' ${icon}':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':'',period==='weekly'&&reward.crystals?reward.crystals+' 💎':''].filter(Boolean).join(' + ');
   return '<div class="notice" style="margin:8px 0;padding:12px">'+
    '<b>'+task.title+'</b><div style="margin:6px 0;color:#9eb2c8">'+progress+' / '+task.target+' '+task.unit+'</div>'+
    '<div style="height:7px;background:#071321;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(progress/task.target*100)+'%;background:linear-gradient(90deg,#168be0,#55d8ff)"></div></div>'+
@@ -2539,7 +2541,7 @@ function card(c,count=0,showBossSelect=true){
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
     <div class="antique-stat-row"><span>Біом</span><strong>${c.biome||'Невідомий'}</strong></div>
     <div class="antique-stat-row"><span>Тип</span><strong>${isBoss?'Бос':(c.type||c.category||'Істота')}</strong></div>
-    ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} 🟠</strong></div>`:''}
+    ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} ${icon}</strong></div>`:''}
     ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
     
    </div>
@@ -2589,7 +2591,7 @@ document.getElementById('openPackButton').disabled=state.amber<25;
  document.getElementById('dailyCalendar').innerHTML=rewards.map((reward,i)=>{
   const claimed=i<state.dailyRewardDay;
   const special=[6,12,17,23,29].includes(i);
-  const prize=special?(i===29?'300 🟠 + 2 📦':reward+' 📦'):reward+' 🟠';
+  const prize=special?(i===29?'300 амбер + 2 📦':reward+' 📦'):reward+' амбер';
   return `<div class="daily-day ${claimed?'claimed':''} ${special?'special':''}" onclick="showDailyDay(${i})" style="cursor:pointer">
    <b>День ${i+1}</b><small>${claimed?'✅ Отримано':prize}</small>
   </div>`;
@@ -2598,7 +2600,7 @@ document.getElementById('openPackButton').disabled=state.amber<25;
 function showDailyDay(index){
  const rewards=[10,15,20,25,30,35,1,40,45,50,55,60,1,65,70,75,80,1,85,90,95,100,1,110,120,130,140,150,2,300];
  const special=[6,12,17,23,29].includes(index);
- const prize=special?(index===29?'300 🟠 + 2 📦':rewards[index]+' 📦'):rewards[index]+' 🟠';
+ const prize=special?(index===29?'300 амбер + 2 📦':rewards[index]+' 📦'):rewards[index]+' амбер';
  let message='День '+(index+1)+': '+prize;
  if(index<state.dailyRewardDay)message+=' — уже отримано!';
  else if(index===state.dailyRewardDay)message+=' — наступна нагорода!';
@@ -2608,7 +2610,7 @@ function showDailyDay(index){
 function showPackPurchasePopup(){
  const overlay=document.createElement('div');
  overlay.className='season-reward-overlay';
- overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка успішна"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">📦</div><div class="season-reward-title">НАБІР ДОДАНО!</div><div class="season-reward-details"><div>🎒 Набір знаходиться в інвентарі.</div><div>🟠 Списано 25 бурштину</div><div>📦 Усього наборів: '+(Number(state.packs)||0)+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка успішна"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">📦</div><div class="season-reward-title">НАБІР ДОДАНО!</div><div class="season-reward-details"><div>🎒 Набір знаходиться в інвентарі.</div><div><img src="assets/amber.svg" class="amber-icon" alt="Амбер" style="width:20px;height:20px;object-fit:contain;vertical-align:middle"> Списано 25 амберу</div><div>📦 Усього наборів: '+(Number(state.packs)||0)+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -2630,7 +2632,7 @@ function purchaseCrystalCreature(id){
  document.body.appendChild(overlay);
 }
 function purchasePack(){
- if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо бурштину!';return}
+ if(state.amber<25){document.getElementById('packMessage').textContent='Недостатньо амберу!';return}
  state.amber-=25;
  state.packs=(Number(state.packs)||0)+1;
  save();
@@ -2660,7 +2662,7 @@ function openPack(){
  render();
  renderInventory();
  const results=document.getElementById('inventoryResults');
- if(results)results.innerHTML='<div class="notice">Набір відкрито! Дублікати обміняно на 2 бурштину.</div><div class="result revealing"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
+ if(results)results.innerHTML='<div class="notice">Набір відкрито! Дублікати обміняно на 2 амбери.</div><div class="result revealing"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
 }
 function inventoryPackControls(){
  const count=Number(state.packs)||0;
@@ -2747,9 +2749,9 @@ function showBossHistory(){
  let progress=allBosses.length?Math.round(defeated.length/allBosses.length*100):0;
  let list=defeated.map(boss=>{
   let reward=bossRewardAmount(boss);
-  return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} 🟠</strong></div>`;
+  return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} ${icon}</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>ЯНТАРЯ ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} 🟠</strong><small>АМБЕРА ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
@@ -3199,9 +3201,9 @@ function grantBossVictoryRewards(bossId,boss){
   const amberReward=['primordial_destroyer','darkness_emperor'].includes(id)?1000:boss&&boss.level>=660?500:boss&&boss.level>=630?250:100;
   state.defeatedBosses.push(id);
   state.amber+=amberReward;
-  message.push('+'+amberReward+' 🟠');
+  message.push('+'+amberReward+' амбер');
  }else{
-  message.push('янтарь за этого босса уже получен');
+  message.push('амбер за этого босса уже получен');
  }
  if(!state.crystalsRewardedBosses.map(String).includes(id)){
   const crystalReward=['primordial_destroyer','darkness_emperor'].includes(id)||boss&&boss.level>=660?3:boss&&boss.level>=630?2:1;
@@ -3226,7 +3228,7 @@ function grantBossVictoryRewards(bossId,boss){
    }
   }
   message.push('+'+xpReward+' XP');
-  if(levelsGained)message.push('НОВЫЙ УРОВЕНЬ '+state.playerLevel+' (+'+(levelsGained*100)+' 🟠)');
+  if(levelsGained)message.push('НОВЫЙ УРОВЕНЬ '+state.playerLevel+' (+'+(levelsGained*100)+' амбер)');
   if(milestonePacks)message.push('НАГРАДА ЗА РУБЕЖ: +'+milestonePacks+' 📦');
  }else{
   message.push('XP за этого босса уже получен');
