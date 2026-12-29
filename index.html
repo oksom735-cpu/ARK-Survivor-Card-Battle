@@ -2577,10 +2577,12 @@ if(state.amber<25){document.getElementById('packMessage').textContent='Недо�
 state.amber-=25;state.packs++;
 let pulled=[];
 let newlyCollected=0;
+const packCreatures=creatures.filter(c=>!isBossCreature(c));
+if(!packCreatures.length){state.amber+=25;state.packs--;document.getElementById('packMessage').textContent='Помилка набору: немає доступних звичайних карток. Бурштин повернено.';save();return}
 for(let i=0;i<5;i++){
-let total=creatures.reduce((s,c)=>s+c.weight,0);
-let r=Math.random()*total,chosen=creatures[0];
-for(const c of creatures){r-=c.weight;if(r<=0){chosen=c;break}}
+let total=packCreatures.reduce((s,c)=>s+(Number(c.weight)||0),0);
+let r=Math.random()*total,chosen=packCreatures[0];
+for(const c of packCreatures){r-=(Number(c.weight)||0);if(r<=0){chosen=c;break}}
 if(state.owned[chosen.id]){state.amber+=2}else{state.owned[chosen.id]=0;newlyCollected++}
 state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
 pulled.push(chosen);
