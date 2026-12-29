@@ -1151,6 +1151,7 @@ button:disabled{
 <button onclick="showTab('encyclopedia')">📖 ЕНЦИКЛОПЕДІЯ</button>
 <button onclick="showTab('bosses')">☠️ БОСИ</button>
 <button onclick="showTab('tasks')">📋 ЗАВДАННЯ</button>
+<button onclick="showTab('inventory')">🎒 ІНВЕНТАРЬ</button>
 
 </div>
 <button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБІТАЛЬНЫЕ ДРОПЫ</button>
@@ -1241,6 +1242,13 @@ button:disabled{
 <div class="muted">Обирай супротивника та готуйся до битви!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
+</section>
+<section id="inventory" class="hidden">
+ <div class="pack">
+  <h2>🎒 ІНВЕНТАРЬ</h2>
+  <div class="muted">Тут зберігатимуться твої набори. Система наборів буде підключена наступним кроком.</div>
+  <div id="inventoryPacks"></div>
+ </div>
 </section>
 <section id="tasks" class="hidden">
  <div class="pack">
@@ -3229,7 +3237,7 @@ function showTab(t){
 document.body.classList.toggle('bosses-screen',t==='bosses');
 document.body.classList.toggle('orbital-screen',t==='orbitalDrops');
 document.body.classList.toggle('battle-screen',t==='battleTeam'||t==='battleArenaTab');
-['collection','shop','encyclopedia','bosses','tasks','orbitalDrops','battleTeam','battleArenaTab'].forEach(x=>{
+['collection','shop','encyclopedia','bosses','tasks','inventory','orbitalDrops','battleTeam','battleArenaTab'].forEach(x=>{
   document.getElementById(x).classList.toggle('hidden',x!==t);
  });
 
