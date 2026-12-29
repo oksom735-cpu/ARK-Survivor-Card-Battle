@@ -1889,21 +1889,20 @@ if(typeof state.orbitalDropsDay!=='string')state.orbitalDropsDay=todayKey();
 if(typeof state.orbitalNextDropAt!=='number')state.orbitalNextDropAt=Date.now()+8*60*60*1000;
 
 function testXpProgress(){
- let testLevel=state.playerLevel;
- let testXp=state.playerXp+100;
+ if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
+ state.playerXp=(Number(state.playerXp)||0)+100;
  let levelsGained=0;
- while(testXp>=100+testLevel*50){
-  testXp-=100+testLevel*50;
-  testLevel++;
+ while(state.playerXp>=100+state.playerLevel*50){
+  state.playerXp-=100+state.playerLevel*50;
+  state.playerLevel++;
+  state.amber+=100;
   levelsGained++;
  }
- const needed=100+testLevel*50;
- document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+testLevel+' (ТЕСТ)';
- document.getElementById('playerXp').textContent=Math.floor(testXp)+' / '+needed+' XP';
- document.getElementById('playerXpBar').style.width=Math.min(100,testXp/needed*100)+'%';
+ save();
+ const needed=100+state.playerLevel*50;
  const result=document.getElementById('xpTestResult');
  result.style.display='block';
- result.textContent='🧪 ТЕСТ: +100 XP'+(levelsGained?' | Рівень підвищено до '+testLevel+' | Бонус: +'+(levelsGained*100)+' бурштину':' | До наступного рівня: '+(needed-testXp)+' XP')+'. Реальний прогрес і бурштин не змінено.';
+ result.textContent='🧪 Додано 100 XP!'+(levelsGained?' Рівень підвищено до '+state.playerLevel+'! Бонус: +'+(levelsGained*100)+' бурштину.':' До наступного рівня залишилось '+Math.ceil(needed-state.playerXp)+' XP.')+' Прогрес збережено.';
 }
 function save(){
 let data=JSON.stringify(state);
