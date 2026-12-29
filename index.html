@@ -1224,6 +1224,14 @@ button:disabled{
 .ark-pack-dialog{width:min(100%,360px);box-sizing:border-box;padding:18px 16px 20px;text-align:center;border:1px solid #66cfff;border-radius:22px;background:linear-gradient(155deg,#173b56,#091525 65%,#21182c);box-shadow:0 0 34px #29baff55,inset 0 1px #ffffff22;overflow:hidden}
 .ark-pack-kicker{color:#ffe29a;font-size:11px;font-weight:1000;letter-spacing:3px}
 .ark-pack-visual{height:205px;max-width:290px;margin:8px auto 12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse,#2778a777,#08142100 72%)}
+.ark-pack-modal-image{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 12px #000b)}
+.inventory-pack-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.inventory-pack-card{min-width:0;padding:10px;border:1px solid #54718a;border-radius:14px;background:linear-gradient(145deg,#142b40,#071321);text-align:center}
+.inventory-pack-image{display:block;width:100%;height:105px;object-fit:contain;margin:0 auto 8px}
+.inventory-pack-name{font-size:13px;margin-bottom:8px}
+.inventory-pack-card .inventory-open-button{width:100%;padding:9px 4px;font-size:11px;white-space:normal}
+.inventory-pack-card .inventory-empty{font-size:11px;padding:8px 2px}
+@media(max-width:420px){.inventory-pack-list{grid-template-columns:1fr}.inventory-pack-image{height:130px}}
 .shop-pack-image{display:block;width:min(100%,210px);height:190px;object-fit:contain;margin:10px auto 14px;filter:drop-shadow(0 8px 16px #0009)}
 .ark-pack-wrapper{z-index:2;position:relative;width:132px;height:184px;box-sizing:border-box;padding:13px 8px 11px;border:2px solid #f6d77c;border-radius:8px;background:linear-gradient(110deg,#061b30 0%,#147ca0 18%,#0b2039 38%,#47233d 66%,#0b2740 84%,#06182a 100%);box-shadow:0 0 30px #3bcaff88,0 12px 22px #000b,inset 0 0 18px #9beaff33;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:arkPackFloat 2s ease-in-out infinite;clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,6% 100%,0 94%)}
 .ark-pack-wrapper:before{content:"";position:absolute;inset:5px;border:1px solid #ffe6a099;border-radius:4px;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 13px,#ffffff08 14px 16px,transparent 17px 29px)}
@@ -2134,6 +2142,8 @@ if(!state.battlePlayerHp||typeof state.battlePlayerHp!=='object')state.battlePla
 if(typeof state.battleEnemyHp!=='number')state.battleEnemyHp=0;
 if(typeof state.battleDefending!=='boolean')state.battleDefending=false;
 if(typeof state.packs!=='number')state.packs=0;
+if(!Number.isFinite(state.legendaryPacks)||state.legendaryPacks<0)state.legendaryPacks=0;
+if(!Number.isFinite(state.epicPacks)||state.epicPacks<0)state.epicPacks=0;
 if(!Number.isFinite(state.crystals)||state.crystals<0)state.crystals=0;
 if(!Array.isArray(state.crystalsRewardedBosses))state.crystalsRewardedBosses=[];
 if(state.inventoryPacksInitialized!==true){state.packs=0;state.inventoryPacksInitialized=true;localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));localStorage.setItem('arkCardSave',JSON.stringify(state));}
@@ -2781,10 +2791,12 @@ function showDailyDay(index){
  else message+=' — ще закрито.';
  document.getElementById('packMessage').textContent=message;
 }
-function showPackPurchasePopup(){
+function showPackPurchasePopup(type='normal'){
+ const images={normal:'normal-pack.png',legendary:'legendary-pack.png',epic:'epic-pack.png'};
+ const image=images[type]||images.normal;
  const overlay=document.createElement('div');
  overlay.className='ark-pack-overlay';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • SUPPLY DROP COLLECTION</div><div class="ark-pack-visual"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><span>ARK</span><strong>📦</strong><small>НОВЫЙ НАБІР</small></div><i class="ark-pack-seal">SEALED</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • SUPPLY DROP COLLECTION</div><div class="ark-pack-visual"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">SEALED</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
  const close=()=>overlay.remove();
  overlay.querySelector('.ark-pack-action').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -2816,43 +2828,29 @@ function purchasePack(type='normal'){
  render();
  document.getElementById('packMessage').textContent='Набір додано до інвентаря! Відкрий його там.';
  document.getElementById('results').innerHTML='';
- showPackPurchasePopup();
+ showPackPurchasePopup(type);
 }
-function openPack(){
- if((Number(state.packs)||0)<1){document.getElementById('inventoryPacks').innerHTML='<div class="notice">У тебе поки немає наборів.</div>';return}
- let pulled=[];
- let newlyCollected=0;
+function openPack(type='normal'){
+ const packTypes={normal:{field:'packs',image:'normal-pack.png',label:'ЗВИЧАЙНИЙ'},legendary:{field:'legendaryPacks',image:'legendary-pack.png',label:'ЛЕГЕНДАРНИЙ'},epic:{field:'epicPacks',image:'epic-pack.png',label:'ЕПІЧНИЙ'}};
+ const selected=packTypes[type]||packTypes.normal;
+ if((Number(state[selected.field])||0)<1){renderInventory();return}
  const packCreatures=creatures.filter(c=>!isBossCreature(c));
- if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Немає доступних звичайних карток. Набір залишився в інвентарі.</div>';return}
- state.packs--;
- for(let i=0;i<5;i++){
-  let total=packCreatures.reduce((sum,c)=>sum+(Number(c.weight)||0),0);
-  let r=Math.random()*total,chosen=packCreatures[0];
-  for(const c of packCreatures){r-=(Number(c.weight)||0);if(r<=0){chosen=c;break}}
-  if(state.owned[chosen.id]){state.amber+=2}else{state.owned[chosen.id]=0;newlyCollected++}
-  state.owned[chosen.id]=(state.owned[chosen.id]||0)+1;
-  pulled.push(chosen);
- }
- addTaskProgress('pack',1);
- if(newlyCollected)addTaskProgress('cards',newlyCollected);
- save();
- render();
- renderInventory();
- const results=document.getElementById('inventoryResults');
- if(results)results.innerHTML='<div class="notice">Набір відкрито! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твои 5 карточек:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
- const overlay=document.createElement('div');
- overlay.className='ark-pack-overlay ark-pack-opening';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP</div><div class="ark-pack-visual opening"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><span>ARK</span><strong>📦</strong><small>НОВЫЙ НАБІР</small></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ОТКРЫВАЕМ НАБОР...</h2><p>Подготовка твоих карточек</p><button type="button" class="ark-pack-action">ПОКАЗАТЬ КАРТОЧКИ</button></div>';
- const close=()=>overlay.remove();
- overlay.querySelector('.ark-pack-action').addEventListener('click',close);
- overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
- document.body.appendChild(overlay);
- window.setTimeout(()=>{if(overlay.isConnected){overlay.querySelector('h2').textContent='КАРТОЧКИ ПОЛУЧЕНЫ!';overlay.querySelector('p').textContent='Твои 5 существ уже ждут ниже.';overlay.classList.add('ark-pack-revealed');overlay.querySelector('.ark-pack-action').textContent='СМОТРЕТЬ КАРТОЧКИ';}},1550);
- window.setTimeout(close,4200);
+ if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Немає доступних карток. Набір залишився в інвентарі.</div>';return}
+ const rarityWeight=c=>{const r=String(c.rarity||'').toLocaleLowerCase();if(r.includes('миф')||r.includes('міф'))return type==='epic'?7:type==='legendary'?5:1;if(r.includes('легенд'))return type==='epic'?4.5:type==='legendary'?3.5:1;if(r.includes('эпич')||r.includes('епіч'))return type==='epic'?2.5:type==='legendary'?2:1;if(r.includes('редк')||r.includes('рідк'))return type==='epic'?1.2:type==='legendary'?1.5:1;if(r.includes('необыч')||r.includes('незвич'))return type==='epic'?.35:type==='legendary'?.65:1;if(r.includes('обыч')||r.includes('звич'))return type==='epic'?.12:type==='legendary'?.3:1;return 1};
+ const weights=packCreatures.map(c=>Math.max(0,Number(c.weight)||1)*rarityWeight(c));
+ if(!weights.some(w=>w>0)){renderInventory();return}
+ state[selected.field]--;let pulled=[];let newlyCollected=0;
+ for(let i=0;i<5;i++){const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,chosen=packCreatures[0];for(let n=0;n<packCreatures.length;n++){roll-=weights[n];if(roll<=0){chosen=packCreatures[n];break}}if(state.owned[chosen.id])state.amber+=2;else{state.owned[chosen.id]=0;newlyCollected++}state.owned[chosen.id]=(Number(state.owned[chosen.id])||0)+1;pulled.push(chosen)}
+ addTaskProgress('pack',1);if(newlyCollected)addTaskProgress('cards',newlyCollected);save();render();renderInventory();
+ const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБІР ВІДКРИТО! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
+ const overlay=document.createElement('div');overlay.className='ark-pack-overlay ark-pack-opening';
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual opening"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ВІДКРИВАЄМО НАБІР...</h2><p>Підготовка твоїх карток</p><button type="button" class="ark-pack-action">ПОКАЗАТИ КАРТКИ</button></div>';
+ const close=()=>overlay.remove();overlay.querySelector('.ark-pack-action').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.body.appendChild(overlay);
+ window.setTimeout(()=>{if(overlay.isConnected){overlay.querySelector('h2').textContent='КАРТКИ ОТРИМАНІ!';overlay.querySelector('p').textContent='Твої 5 істот уже чекають нижче.';overlay.classList.add('ark-pack-revealed');overlay.querySelector('.ark-pack-action').textContent='ДИВИТИСЯ КАРТКИ';}},1550);window.setTimeout(close,4200);
 }
 function inventoryPackControls(){
- const count=Number(state.packs)||0;
- return '<div class="inventory-pack-card">'+(count>0?'<button class="open inventory-open-button" onclick="openPack()">🎁 ВІДКРИТИ 1 НАБІР</button>':'<div class="muted inventory-empty">Немає наборів. Купи набір у магазині або отримай його за нагороду.</div>')+'<div class="notice inventory-pack-count">📦 Наборів у сховищі: <b>'+count+'</b></div></div>';
+ const packs=[{type:'normal',name:'Звичайні',image:'normal-pack.png',count:Number(state.packs)||0},{type:'legendary',name:'Легендарні',image:'legendary-pack.png',count:Number(state.legendaryPacks)||0},{type:'epic',name:'Епічні',image:'epic-pack.png',count:Number(state.epicPacks)||0}];
+ return '<div class="inventory-pack-list">'+packs.map(p=>'<div class="inventory-pack-card"><img class="inventory-pack-image" src="assets/'+p.image+'" alt="'+p.name+' набори"><div class="inventory-pack-name">'+p.name+' набори: <b>'+p.count+'</b></div>'+(p.count>0?'<button class="open inventory-open-button" onclick="openPack(\''+p.type+'\')">🎁 ВІДКРИТИ 1 НАБІР</button>':'<div class="muted inventory-empty">Немає наборів цього типу</div>')+'</div>').join('')+'</div>';
 }
 function renderInventory(){
  const box=document.getElementById('inventoryPacks');
