@@ -1167,6 +1167,7 @@ button:disabled{
 </div>
 <div class="stats hidden">
 <div class="stat"><b id="amberCount">100</b><small>🟠 Бурштин</small></div>
+<div class="stat"><b id="crystalCount">0</b><small>💎 Кристали</small></div>
 <div class="stat"><b id="packCount">0</b><small>Кількість пакунків</small></div>
 <div class="stat"><b id="uniqueCount">0/616</b><small>Зібрано</small></div>
 <div class="stat"><b id="cardCount">0</b><small>Усього карт</small></div>
@@ -1946,6 +1947,8 @@ if(!state.battlePlayerHp||typeof state.battlePlayerHp!=='object')state.battlePla
 if(typeof state.battleEnemyHp!=='number')state.battleEnemyHp=0;
 if(typeof state.battleDefending!=='boolean')state.battleDefending=false;
 if(typeof state.packs!=='number')state.packs=0;
+if(!Number.isFinite(state.crystals)||state.crystals<0)state.crystals=0;
+if(!Array.isArray(state.crystalsRewardedBosses))state.crystalsRewardedBosses=[];
 if(state.inventoryPacksInitialized!==true){state.packs=0;state.inventoryPacksInitialized=true;localStorage.setItem('arkCardSaveBackup',JSON.stringify(state));localStorage.setItem('arkCardSave',JSON.stringify(state));}
 if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
 if(!Number.isFinite(state.playerXp)||state.playerXp<0)state.playerXp=0;
@@ -2048,9 +2051,9 @@ const taskDefinitions={
   {id:'cards',title:'Знайди 3 нові картки',target:3,unit:'картки',reward:{amber:75,packs:0,xp:25}}
  ],
  weekly:[
-  {id:'pack',title:'Відкрий 5 пакунків',target:5,unit:'пакунків',reward:{amber:150,packs:1,xp:100}},
-  {id:'boss',title:'Переможи 5 босів',target:5,unit:'босів',reward:{amber:200,packs:2,xp:150}},
-  {id:'cards',title:'Знайди 10 нових карток',target:10,unit:'карток',reward:{amber:250,packs:2,xp:150}}
+  {id:'pack',title:'Відкрий 5 пакунків',target:5,unit:'пакунків',reward:{amber:150,packs:1,xp:100,crystals:5}},
+  {id:'boss',title:'Переможи 5 босів',target:5,unit:'босів',reward:{amber:200,packs:2,xp:150,crystals:5}},
+  {id:'cards',title:'Знайди 10 нових карток',target:10,unit:'карток',reward:{amber:250,packs:2,xp:150,crystals:5}}
  ]
 };
 function ensureTaskPeriods(){
@@ -2076,7 +2079,7 @@ function addSeasonPassXp(amount){
  }
  if(state.seasonPassLevel>=30)state.seasonPassXp=0;
 }
-function showSeasonRewardPopup(level,special){
+function showSeasonRewardPopup(level,special,crystalReward){
  const overlay=document.createElement('div');
  overlay.className='season-reward-overlay';
  const icon=special?(level===10?'🐺':level===20?'🔥':'🐲'):'🏆';
@@ -2084,7 +2087,8 @@ function showSeasonRewardPopup(level,special){
  const bonus=special?50+special.amber:50;
  const pack=level%5===0?'<div>📦 +1 пакунок</div>':'';
  const card=special?'<div>🃏 Особлива картка додана в колекцію!</div>':'';
- overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 РІВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div>🟠 +'+bonus+' бурштину</div>'+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ const crystals=crystalReward?'<div>💎 +'+crystalReward+' кристалів</div>':'';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 РІВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div>🟠 +'+bonus+' бурштину</div>'+crystals+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -2102,6 +2106,9 @@ function claimSeasonPassReward(level){
   30:{amber:500,card:'rockdrake',name:'Рок-дрейк'}
  };
  const special=milestoneRewards[level];
+ const crystalRewards={10:5,20:10,30:20};
+ const crystalReward=crystalRewards[level]||0;
+ state.crystals=(Number(state.crystals)||0)+crystalReward;
  if(special){
   state.amber+=special.amber;
   state.owned[special.card]=(Number(state.owned[special.card])||0)+1;
@@ -2109,7 +2116,7 @@ function claimSeasonPassReward(level){
  state.seasonPassClaimed.push(level);
  save();
  render();
- showSeasonRewardPopup(level,special);
+ showSeasonRewardPopup(level,special,crystalReward);
  const msg=document.getElementById('packMessage');
  if(msg)msg.textContent=special?'🏆 Особлива нагорода: '+special.name+' та +'+(50+special.amber)+' 🟠!':'🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
 }
@@ -2179,6 +2186,7 @@ function claimTaskReward(period,id){
  data.claimed.push(id);
  state.amber+=task.reward.amber;
  state.packs+=task.reward.packs;
+ state.crystals=(Number(state.crystals)||0)+(period==='weekly'?(Number(task.reward.crystals)||0):0);
  addPlayerXp(task.reward.xp);
  addSeasonPassXp(task.reward.xp);
  save();
@@ -2542,6 +2550,7 @@ function handleCardTap(card){
 function render(){
 let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
 document.getElementById('amberCount').textContent=state.amber;
+document.getElementById('crystalCount').textContent=Number(state.crystals)||0;
 const xpNeeded=100+state.playerLevel*50;
 document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
 document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
@@ -3167,6 +3176,12 @@ function grantBossVictoryRewards(bossId,boss){
  }else{
   message.push('янтарь за этого босса уже получен');
  }
+ if(!state.crystalsRewardedBosses.map(String).includes(id)){
+  const crystalReward=['primordial_destroyer','darkness_emperor'].includes(id)||boss&&boss.level>=660?3:boss&&boss.level>=630?2:1;
+  state.crystalsRewardedBosses.push(id);
+  state.crystals=(Number(state.crystals)||0)+crystalReward;
+  message.push('+'+crystalReward+' 💎');
+ }else{message.push('кристали за цього боса вже отримано');}
  if(!state.xpRewardedBosses.map(String).includes(id)){
   const xpReward=['primordial_destroyer','darkness_emperor'].includes(id)||boss&&boss.level>=660?300:boss&&boss.level>=630?200:100;
   state.xpRewardedBosses.push(id);
