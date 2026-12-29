@@ -1881,6 +1881,7 @@ if(!Number.isFinite(state.amber))state.amber=100;
 if(typeof state.lastDailyReward!=='string')state.lastDailyReward='';
 if(!Number.isInteger(state.dailyRewardDay)||state.dailyRewardDay<0||state.dailyRewardDay>=30)state.dailyRewardDay=0;
 if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
+if(!Array.isArray(state.xpRewardedBosses))state.xpRewardedBosses=[];
 if(typeof state.orbitalDropsClaimed!=='number')state.orbitalDropsClaimed=0;
 if(typeof state.orbitalDropsDay!=='string')state.orbitalDropsDay=todayKey();
 if(typeof state.orbitalNextDropAt!=='number')state.orbitalNextDropAt=Date.now()+8*60*60*1000;
@@ -2257,31 +2258,8 @@ function showDamage(card){
    let bossId=card.dataset.creatureId;
    let boss=creatures.find(c=>c&&c.id===bossId);
    if(card.dataset.isBoss==='true'){
-    let reward=['primordial_destroyer','darkness_emperor'].includes(bossId)?1000:boss&&boss.level>=660?500:boss&&boss.level>=630?250:100;
-    if(!state.defeatedBosses.includes(bossId)){
-     state.defeatedBosses.push(bossId);
-     state.amber+=reward;
-     let xpReward=['primordial_destroyer','darkness_emperor'].includes(bossId)||boss&&boss.level>=660?300:boss&&boss.level>=630?200:100;
-     state.playerXp+=xpReward;
-     let levelsGained=0;
-     while(state.playerXp>=100+state.playerLevel*50){
-      state.playerXp-=100+state.playerLevel*50;
-      state.playerLevel++;
-      state.amber+=100;
-      levelsGained++;
-     }
-     let data=JSON.stringify(state);
-     localStorage.setItem('arkCardSave',data);
-     localStorage.setItem('arkCardSaveBackup',data);
-     document.getElementById('amberCount').textContent=state.amber;
-     const xpNeeded=100+state.playerLevel*50;
-     document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
-     document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
-     document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
-     defeated.textContent='ПОБЕДА! +'+reward+' 🟠 +'+xpReward+' XP'+(levelsGained?' | УРОВЕНЬ ПОВЫШЕН! +'+(levelsGained*100)+' 🟠':'');
-    }else{
-     defeated.textContent='НАГРАДА УЖЕ ПОЛУЧЕНА';
-    }
+    const rewards=grantBossVictoryRewards(bossId,boss);
+    defeated.textContent='ПОБЕДА! '+rewards.message;
    }else{
     defeated.textContent='ПЕРЕМОЖЕНО';
    }
@@ -2916,28 +2894,44 @@ function useAbility(){
  save();
  enemyAttack();
 }
-function finishBossBattle(enemy){
- state.battleStarted=false;
- let reward=['primordial_destroyer','darkness_emperor'].includes(enemy.id)?1000:enemy.level>=660?500:enemy.level>=630?250:100;
+function grantBossVictoryRewards(bossId,boss){
+ const id=String(bossId);
  if(!Array.isArray(state.defeatedBosses))state.defeatedBosses=[];
- if(!state.defeatedBosses.includes(enemy.id)){
-  state.defeatedBosses.push(enemy.id);
-  state.amber+=reward;
-  let xpReward=['primordial_destroyer','darkness_emperor'].includes(enemy.id)||enemy.level>=660?300:enemy.level>=630?200:100;
-  state.playerXp=(Number(state.playerXp)||0)+xpReward;
+ if(!Array.isArray(state.xpRewardedBosses))state.xpRewardedBosses=[];
+ if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
+ if(!Number.isFinite(state.playerXp)||state.playerXp<0)state.playerXp=0;
+ let message=[];
+ if(!state.defeatedBosses.map(String).includes(id)){
+  const amberReward=['primordial_destroyer','darkness_emperor'].includes(id)?1000:boss&&boss.level>=660?500:boss&&boss.level>=630?250:100;
+  state.defeatedBosses.push(id);
+  state.amber+=amberReward;
+  message.push('+'+amberReward+' 🟠');
+ }else{
+  message.push('янтарь за этого босса уже получен');
+ }
+ if(!state.xpRewardedBosses.map(String).includes(id)){
+  const xpReward=['primordial_destroyer','darkness_emperor'].includes(id)||boss&&boss.level>=660?300:boss&&boss.level>=630?200:100;
+  state.xpRewardedBosses.push(id);
+  state.playerXp+=xpReward;
   let levelsGained=0;
-  if(!Number.isInteger(state.playerLevel)||state.playerLevel<1)state.playerLevel=1;
   while(state.playerXp>=100+state.playerLevel*50){
    state.playerXp-=100+state.playerLevel*50;
    state.playerLevel++;
    state.amber+=100;
    levelsGained++;
   }
-  document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Получено '+reward+' янтаря 🟠 и '+xpReward+' XP'+(levelsGained?' | Новый уровень: '+state.playerLevel+'! Бонус +'+(levelsGained*100)+' янтаря.':'');
+  message.push('+'+xpReward+' XP');
+  if(levelsGained)message.push('НОВЫЙ УРОВЕНЬ '+state.playerLevel+' (+'+(levelsGained*100)+' 🟠)');
  }else{
-  document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! Награда за него уже получена.';
+  message.push('XP за этого босса уже получен');
  }
  save();
+ return {message:message.join(' | ')};
+}
+function finishBossBattle(enemy){
+ state.battleStarted=false;
+ const rewards=grantBossVictoryRewards(enemy.id,enemy);
+ document.getElementById('battleLog').textContent='🏆 Победа! '+enemy.name+' повержен! '+rewards.message;
 }
 function selectBossForArena(id){
  try{
