@@ -1273,6 +1273,7 @@ button:disabled{
 .ark-pack-opening .ark-pack-visual:active{cursor:grabbing}
 .ark-pack-opening.ark-pack-torn .ark-pack-wrapper{animation:arkPackTear .42s ease-in forwards}
 .ark-pack-reveal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 4px}
+.ark-pack-reveal-grid[hidden],.ark-pack-done[hidden]{display:none!important}
 .ark-pack-reveal-grid .card{min-width:0;animation:arkCardShoot .65s cubic-bezier(.16,.8,.25,1) both}
 .ark-pack-reveal-grid .card:nth-child(2){animation-delay:.1s}
 .ark-pack-reveal-grid .card:nth-child(3){animation-delay:.2s}
