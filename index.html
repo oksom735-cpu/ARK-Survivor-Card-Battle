@@ -1215,19 +1215,25 @@ button:disabled{
 #shopDailySection .daily-day{min-width:0;box-sizing:border-box;padding:7px 2px;overflow-wrap:anywhere;font-size:clamp(10px,2.8vw,12px)}
 #shopDailySection .daily-day small{font-size:clamp(8px,2.3vw,10px);overflow-wrap:anywhere}
 @media(max-width:380px){#shopDailySection>.pack{padding:12px 8px!important}#shopDailySection .daily-calendar{gap:4px}}
+/* Daily rewards: show all 30 days, not only the first row */
+#shopDailySection>.pack{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#shopDailySection #dailyCalendar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:minmax(66px,auto);height:auto!important;max-height:none!important;overflow:visible!important;align-content:start}
+#shopDailySection #dailyCalendar .daily-day{height:auto!important;min-height:66px;max-height:none!important}
 /* ARK booster purchase and opening animation */
 .ark-pack-overlay{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 42%,#173b59dd,#020711f5 72%);backdrop-filter:blur(7px);animation:arkPackFade .25s ease}
 .ark-pack-dialog{width:min(100%,360px);box-sizing:border-box;padding:18px 16px 20px;text-align:center;border:1px solid #66cfff;border-radius:22px;background:linear-gradient(155deg,#173b56,#091525 65%,#21182c);box-shadow:0 0 34px #29baff55,inset 0 1px #ffffff22;overflow:hidden}
 .ark-pack-kicker{color:#ffe29a;font-size:11px;font-weight:1000;letter-spacing:3px}
 .ark-pack-visual{height:205px;max-width:290px;margin:8px auto 12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse,#2778a777,#08142100 72%)}
-.ark-pack-wrapper{z-index:2;position:relative;width:126px;height:178px;box-sizing:border-box;padding:12px 8px;border:2px solid #f6d77c;border-radius:9px;background:linear-gradient(115deg,#0b243b 0%,#147ca0 28%,#10213c 54%,#5a263e 82%,#10213b 100%);box-shadow:0 0 30px #3bcaff88,0 12px 22px #000b,inset 0 0 18px #9beaff33;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:arkPackFloat 2s ease-in-out infinite;clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,6% 100%,0 94%)}
-.ark-pack-wrapper:before{content:"";position:absolute;inset:5px;border:1px solid #ffe6a099;border-radius:5px;pointer-events:none}
-.ark-pack-wrapper:after{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:repeating-linear-gradient(90deg,#e9d18a 0 3px,#6b5a36 3px 5px);opacity:.85;box-shadow:0 2px 5px #0008}
-.ark-pack-wrapper span{margin-top:7px;padding:3px 13px;border-radius:4px;background:linear-gradient(90deg,#f5d67b,#fff0b1,#b98235);color:#172235;font-size:15px;letter-spacing:4px;text-shadow:none}
+.ark-pack-wrapper{z-index:2;position:relative;width:132px;height:184px;box-sizing:border-box;padding:13px 8px 11px;border:2px solid #f6d77c;border-radius:8px;background:linear-gradient(110deg,#061b30 0%,#147ca0 18%,#0b2039 38%,#47233d 66%,#0b2740 84%,#06182a 100%);box-shadow:0 0 30px #3bcaff88,0 12px 22px #000b,inset 0 0 18px #9beaff33;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:arkPackFloat 2s ease-in-out infinite;clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,6% 100%,0 94%)}
+.ark-pack-wrapper:before{content:"";position:absolute;inset:5px;border:1px solid #ffe6a099;border-radius:4px;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 13px,#ffffff08 14px 16px,transparent 17px 29px)}
+.ark-pack-wrapper:after{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:repeating-linear-gradient(90deg,#f8e5a5 0 2px,#82652e 2px 4px);opacity:.95;box-shadow:0 2px 5px #0008}
+.ark-pack-wrapper span{margin-top:7px;padding:3px 14px;border-radius:3px;background:linear-gradient(90deg,#f5d67b,#fff0b1,#b98235);color:#172235;font-size:16px;font-weight:1000;letter-spacing:4px;text-shadow:none;box-shadow:0 2px 6px #0008}
 .ark-pack-wrapper strong{font-size:68px;line-height:1.05;filter:drop-shadow(0 4px 7px #000);text-shadow:0 2px 0 #000}
-.ark-pack-wrapper small{padding:4px 8px;border:1px solid #ffe19a;border-radius:4px;background:#071321ef;color:#fff0b8;font-size:9px;font-weight:1000;letter-spacing:1px}
-.ark-pack-wrapper .pack-edition{position:absolute;top:38px;left:0;right:0;color:#fff;font-size:8px;letter-spacing:2px;text-shadow:0 2px 4px #000}
-.ark-pack-wrapper .pack-creature{margin-top:22px;width:88px;height:72px;display:grid;place-items:center;border:1px solid #9feaff99;border-radius:50%;background:radial-gradient(circle,#60c7e966,#07132100 70%);font-size:57px}
+.ark-pack-wrapper small{padding:4px 8px;border:1px solid #ffe19a;border-radius:3px;background:linear-gradient(90deg,#071321f2,#18314a);color:#fff0b8;font-size:9px;font-weight:1000;letter-spacing:1px;box-shadow:0 2px 6px #0008}
+.ark-pack-wrapper .pack-edition{position:absolute;top:39px;left:0;right:0;color:#bfefff;font-size:7px;font-weight:900;letter-spacing:1.5px;text-shadow:0 2px 4px #000}
+.ark-pack-wrapper .pack-creature{margin-top:25px;width:91px;height:76px;display:grid;place-items:center;border:1px solid #9feaff99;border-radius:48%;background:radial-gradient(ellipse,#60c7e988,#07132100 72%);font-size:59px;filter:drop-shadow(0 0 9px #52cfff)}
+.ark-pack-wrapper .pack-rarity{position:absolute;left:10px;bottom:42px;color:#ffe49a;font-size:7px;font-weight:1000;letter-spacing:1px;text-shadow:0 1px 4px #000}
+.ark-pack-wrapper .pack-side-mark{position:absolute;right:8px;top:64px;writing-mode:vertical-rl;color:#d7efff99;font-size:6px;letter-spacing:2px}
 .ark-pack-card-back{position:absolute;width:82px;height:120px;display:grid;place-items:center;border:2px solid #d7c17b;border-radius:10px;background:linear-gradient(155deg,#245a79,#101c36 58%,#070e1b);box-shadow:0 7px 18px #000b;font-size:34px}
 .ark-pack-card-back.left{transform:translate(-82px,12px) rotate(-17deg)}
 .ark-pack-card-back.right{transform:translate(82px,12px) rotate(17deg)}
@@ -2754,7 +2760,7 @@ function showDailyDay(index){
 function showPackPurchasePopup(){
  const overlay=document.createElement('div');
  overlay.className='ark-pack-overlay';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • КОЛЛЕКЦИОННЫЙ НАБОР</div><div class="ark-pack-visual"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><span>ARK</span><div class="pack-edition">SURVIVOR CARD BATTLE</div><div class="pack-creature">🦖</div><small>5 КАРТОЧЕК • RANDOM</small></div><i class="ark-pack-seal">NEW</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • КОЛЛЕКЦИОННЫЙ НАБОР</div><div class="ark-pack-visual"><div class="ark-pack-card-back left">🦅</div><div class="ark-pack-card-back right">🐉</div><div class="ark-pack-wrapper"><span>ARK</span><div class="pack-edition">SURVIVOR CARD BATTLE</div><div class="pack-side-mark">GENESIS SERIES</div><div class="pack-creature">🦖</div><div class="pack-rarity">RARE CREATURES</div><small>5 КАРТОЧЕК • RANDOM</small></div><i class="ark-pack-seal">NEW</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
  const close=()=>overlay.remove();
  overlay.querySelector('.ark-pack-action').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
