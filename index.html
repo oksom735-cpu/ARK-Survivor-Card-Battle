@@ -2058,10 +2058,21 @@ function claimSeasonPassReward(level){
  if(state.seasonPassClaimed.includes(level))return;
  state.amber=(Number(state.amber)||0)+50;
  if(level%5===0)state.packs=(Number(state.packs)||0)+1;
+ const milestoneRewards={
+  10:{amber:150,card:'fenrir',name:'Фенрир'},
+  20:{amber:300,card:'phoenix',name:'Фенікс'},
+  30:{amber:500,card:'rockdrake',name:'Рок-дрейк'}
+ };
+ const special=milestoneRewards[level];
+ if(special){
+  state.amber+=special.amber;
+  state.owned[special.card]=(Number(state.owned[special.card])||0)+1;
+ }
  state.seasonPassClaimed.push(level);
  save();
+ render();
  const msg=document.getElementById('packMessage');
- if(msg)msg.textContent='🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
+ if(msg)msg.textContent=special?'🏆 Особлива нагорода: '+special.name+' та +'+(50+special.amber)+' 🟠!':'🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
 }
 function renderSeasonPass(){
  const level=Math.min(30,Math.max(1,Number(state.seasonPassLevel)||1));
@@ -2081,9 +2092,11 @@ function renderSeasonPass(){
  next.textContent=available?'Доступно нагород: '+available:'Наступна нагорода: +50 🟠'+((level+1)%5===0?' та +1 📦':'');
  rewards.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1,unlocked=n<=level,done=claimed.includes(n);
+  const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 🟠'},20:{name:'ФЕНІКС',emoji:'🔥',bonus:'+300 🟠'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 🟠'}};
+  const special=specialRewards[n];
   const reward=n%5===0?'50 🟠 + 1 📦':'50 🟠';
   const action=done?'✅ ОТРИМАНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТИ</button>':'🔒 ЗАКРИТО';
-  return '<div style="padding:7px 3px;border:1px solid '+(done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Рівень '+n+'</b><br>'+reward+'<br>'+action+'</div>';
+  return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Рівень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
  }).join('');
 }
 function addPlayerXp(amount){
