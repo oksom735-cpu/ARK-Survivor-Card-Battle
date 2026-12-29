@@ -1240,15 +1240,15 @@ button:disabled{
   <p class="crystal-shop-subtitle">Особливі істоти, доступні лише за кристали. Кожна придбана картка одразу потрапляє до твоєї колекції.</p>
   <div class="crystal-offer">
    <div class="crystal-offer-art">🔥</div>
-   <div><div class="crystal-offer-rarity">НЕБЕСНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Небесний фенікс</h3><div class="crystal-offer-price">💎 10 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('celestial_phoenix')">КУПИТИ</button></div>
+   <div><div class="crystal-offer-rarity">НЕБЕСНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Небесний фенікс</h3><div class="crystal-offer-price">💎 100 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('celestial_phoenix')">КУПИТИ</button></div>
   </div>
   <div class="crystal-offer">
    <div class="crystal-offer-art">🐲</div>
-   <div><div class="crystal-offer-rarity">ДЕМОНІЧНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Демонічний дракон</h3><div class="crystal-offer-price">💎 15 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
+   <div><div class="crystal-offer-rarity">ДЕМОНІЧНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Демонічний дракон</h3><div class="crystal-offer-price">💎 150 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
   </div>
   <div class="crystal-offer">
    <div class="crystal-offer-art">🐉</div>
-   <div><div class="crystal-offer-rarity">АСТРАЛЬНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Астральна виверна</h3><div class="crystal-offer-price">💎 20 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
+   <div><div class="crystal-offer-rarity">АСТРАЛЬНА РІДКІСТЬ</div><h3 class="crystal-offer-name">Астральна виверна</h3><div class="crystal-offer-price">💎 200 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
   </div>
   <div class="crystal-shop-note">Баланс кристалів відображається у верхній панелі.</div>
  </div>
@@ -2663,7 +2663,7 @@ function showPackPurchasePopup(){
  document.body.appendChild(overlay);
 }
 function purchaseCrystalCreature(id){
- const offers={celestial_phoenix:10,demonic_dragon:15,astral_wyvern:20};
+ const offers={celestial_phoenix:100,demonic_dragon:150,astral_wyvern:200};
  const cost=offers[id];
  const creature=creatures.find(c=>c&&c.id===id);
  if(!cost||!creature||isBossCreature(creature))return;
