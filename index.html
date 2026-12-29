@@ -1263,7 +1263,10 @@ button:disabled{
 .ark-pack-dialog h2{margin:8px 0;color:#ffe49a;font-size:21px;font-weight:1000}
 .ark-pack-dialog p{margin:5px 0 15px;color:#c6d9e9;font-size:13px}
 .ark-pack-action{width:100%;min-height:48px;border:1px solid #8be2ff;border-radius:12px;background:linear-gradient(180deg,#20a9e4,#08649e);color:white;font-weight:1000;letter-spacing:.5px}
-.ark-pack-opening .ark-pack-wrapper{animation:arkPackShake .48s ease-in-out 2,arkPackBurst 1.55s ease-in forwards}
+.ark-pack-opening .ark-pack-wrapper{transform-origin:50% 65%;animation:arkPackShake .42s ease-in-out 3,arkPackBurst 1.65s 1.05s ease-in forwards}
+.ark-pack-opening .ark-pack-modal-image{transition:filter .35s ease}
+.ark-pack-opening .ark-pack-burst{pointer-events:none}
+.ark-pack-opening .ark-pack-action:disabled{opacity:.65;filter:grayscale(.35);cursor:wait}
 .ark-pack-opening .ark-pack-card-back{animation:arkPackSpread 1.5s ease-out forwards}
 .ark-pack-opening .ark-pack-burst{position:absolute;inset:0;display:grid;place-items:center;color:#fff0a6;font-size:130px;text-shadow:0 0 28px #6bdcff;opacity:0;animation:arkPackFlash 1.5s ease-out forwards}
 .ark-pack-opening-title{animation:arkPackPulse .8s ease-in-out infinite alternate}
@@ -2844,9 +2847,13 @@ function openPack(type='normal'){
  addTaskProgress('pack',1);if(newlyCollected)addTaskProgress('cards',newlyCollected);save();render();renderInventory();
  const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБІР ВІДКРИТО! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
  const overlay=document.createElement('div');overlay.className='ark-pack-overlay ark-pack-opening';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual opening"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ВІДКРИВАЄМО НАБІР...</h2><p>Підготовка твоїх карток</p><button type="button" class="ark-pack-action">ПОКАЗАТИ КАРТКИ</button></div>';
- const close=()=>overlay.remove();overlay.querySelector('.ark-pack-action').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.body.appendChild(overlay);
- window.setTimeout(()=>{if(overlay.isConnected){overlay.querySelector('h2').textContent='КАРТКИ ОТРИМАНІ!';overlay.querySelector('p').textContent='Твої 5 істот уже чекають нижче.';overlay.classList.add('ark-pack-revealed');overlay.querySelector('.ark-pack-action').textContent='ДИВИТИСЯ КАРТКИ';}},1550);window.setTimeout(close,4200);
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual opening"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">DROP</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">НАБІР ЗАРЯДЖАЄТЬСЯ...</h2><p>Пакунок тремтить — готуємо картки!</p><button type="button" class="ark-pack-action" disabled>ЗАЧЕКАЙ...</button></div>';
+ const action=overlay.querySelector('.ark-pack-action');
+ const close=()=>overlay.remove();
+ action.addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.body.appendChild(overlay);
+ window.setTimeout(()=>{if(overlay.isConnected){overlay.classList.add('ark-pack-revealed');overlay.querySelector('h2').textContent='КАРТКИ ОТРИМАНІ!';overlay.querySelector('p').textContent='Твої 5 карток уже чекають нижче.';action.disabled=false;action.textContent='ПОКАЗАТИ КАРТКИ';}},2700);
 }
 function inventoryPackControls(){
  const packs=[{type:'normal',name:'Звичайні',image:'normal-pack.png',count:Number(state.packs)||0},{type:'legendary',name:'Легендарні',image:'legendary-pack.png',count:Number(state.legendaryPacks)||0},{type:'epic',name:'Епічні',image:'epic-pack.png',count:Number(state.epicPacks)||0}];
