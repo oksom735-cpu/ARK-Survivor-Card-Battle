@@ -1595,7 +1595,7 @@ const creatures=[
 {id:'argentavis',name:'Аргентавис',level:280,rarity:'Эпическая',color:'#299cff',atk:100,hp:280,emoji:'🦅',biome:'Горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
 {id:'arthropluera',name:'Артроплевра',level:260,rarity:'Эпическая',color:'#299cff',atk:88,hp:203,emoji:'🐛',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
 {id:'astrocetus',name:'Астроцетус',level:480,rarity:'Легендарная',color:'#b65cff',atk:163,hp:374,emoji:'🐋',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
-{id:'astrodelphis',name:'Астродельфіс',level:460,rarity:'Легендарная',color:'#b65cff',atk:156,hp:359,emoji:'🐬',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
+{id:'astrodelphis',name:'Астродельфин',level:460,rarity:'Легендарная',color:'#b65cff',atk:156,hp:359,emoji:'🐬',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
 {id:'baryonyx',name:'Барионикс',level:260,rarity:'Эпическая',color:'#299cff',atk:90,hp:240,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
 {id:'basilisk',name:'Василиск',level:440,rarity:'Легендарная',color:'#b65cff',atk:150,hp:350,emoji:'🐍',biome:'Абберация',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
 {id:'basilosaurus',name:'Базилозавр',level:280,rarity:'Эпическая',color:'#299cff',atk:95,hp:218,emoji:'🐋',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
@@ -2338,7 +2338,7 @@ const taskDefinitions={
   {id:'cards',title:'Найди 3 новые карты',target:3,unit:'картки',reward:{amber:75,packs:0,xp:25}}
  ],
  weekly:[
-  {id:'pack',title:'Открой 5 наборов',target:5,unit:'пакунків',reward:{amber:150,packs:1,xp:100,crystals:5}},
+  {id:'pack',title:'Открой 5 наборов',target:5,unit:'наборов',reward:{amber:150,packs:1,xp:100,crystals:5}},
   {id:'boss',title:'Переможи 5 боссов',target:5,unit:'боссов',reward:{amber:200,packs:2,xp:150,crystals:5}},
   {id:'cards',title:'Знайди 10 нових карток',target:10,unit:'карток',reward:{amber:250,packs:2,xp:150,crystals:5}}
  ]
@@ -2389,7 +2389,7 @@ function claimSeasonPassReward(level){
  if(level%5===0)state.packs=(Number(state.packs)||0)+1;
  const milestoneRewards={
   10:{amber:150,card:'fenrir',name:'Фенрир'},
-  20:{amber:300,card:'phoenix',name:'Фенікс'},
+  20:{amber:300,card:'phoenix',name:'Феникс'},
   30:{amber:500,card:'rockdrake',name:'Рок-дрейк'}
  };
  const special=milestoneRewards[level];
@@ -2405,7 +2405,7 @@ function claimSeasonPassReward(level){
  render();
  showSeasonRewardPopup(level,special,crystalReward);
  const msg=document.getElementById('packMessage');
- if(msg)msg.textContent=special?'🏆 Особлива нагорода: '+special.name+' та +'+(50+special.amber)+' амбер!':'🏆 Нагороду сезонного пропуску за рівень '+level+' отримано!';
+ if(msg)msg.textContent=special?'🏆 Особая награда: '+special.name+' и +'+(50+special.amber)+' амбер!':'🏆 Награда сезонного пропуска за уровень '+level+' получена!';
 }
 function renderSeasonPass(){
  const level=Math.min(30,Math.max(1,Number(state.seasonPassLevel)||1));
@@ -2425,7 +2425,7 @@ function renderSeasonPass(){
  next.textContent=available?'Доступно нагород: '+available:'Наступна нагорода: +50 амбер'+((level+1)%5===0?' та +1 📦':'');
  rewards.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1,unlocked=n<=level,done=claimed.includes(n);
-  const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 амбер'},20:{name:'ФЕНІКС',emoji:'🔥',bonus:'+300 амбер'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 амбер'}};
+  const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 амбер'},20:{name:'ФЕНИКС',emoji:'🔥',bonus:'+300 амбер'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 амбер'}};
   const special=specialRewards[n];
   const reward=n%5===0?'50 амбер + 1 📦':'50 амбер';
   const action=done?'✅ ОТРИМАНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТИ</button>':'🔒 ЗАКРИТО';
@@ -2927,7 +2927,7 @@ function purchaseCrystalCreature(id){
  save();
  const overlay=document.createElement('div');
  overlay.className='season-reward-overlay';
- overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка за кристали"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">'+(creature.emoji||'💎')+'</div><div class="season-reward-title">'+creature.name+'</div><div class="season-reward-details"><div>🃏 Карта добавлена в коллекцию!</div><div>💎 Списано '+cost+' кристаллов</div><div>💎 Остаток: '+state.crystals+'</div></div><button class="season-reward-close" type="button">ОТЛИЧНО!</button></div>';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка за кристаллы"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">'+(creature.emoji||'💎')+'</div><div class="season-reward-title">'+creature.name+'</div><div class="season-reward-details"><div>🃏 Карта добавлена в коллекцию!</div><div>💎 Списано '+cost+' кристаллов</div><div>💎 Остаток: '+state.crystals+'</div></div><button class="season-reward-close" type="button">ОТЛИЧНО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -2986,7 +2986,7 @@ function openPack(type='normal'){
   document.body.appendChild(overlay);
 }
 function inventoryPackControls(){
- const packs=[{type:'normal',name:'Звичайні',image:'normal-pack.png',count:Number(state.packs)||0},{type:'legendary',name:'Легендарні',image:'legendary-pack.png',count:Number(state.legendaryPacks)||0},{type:'epic',name:'Епічні',image:'epic-pack.png',count:Number(state.epicPacks)||0}];
+ const packs=[{type:'normal',name:'Обычные',image:'normal-pack.png',count:Number(state.packs)||0},{type:'legendary',name:'Легендарные',image:'legendary-pack.png',count:Number(state.legendaryPacks)||0},{type:'epic',name:'Эпические',image:'epic-pack.png',count:Number(state.epicPacks)||0}];
  return '<div class="inventory-pack-list">'+packs.map(p=>'<div class="inventory-pack-card"><img class="inventory-pack-image" src="assets/'+p.image+'" alt="'+p.name+' набори"><div class="inventory-pack-name">'+p.name+' набори: <b>'+p.count+'</b></div>'+(p.count>0?'<button class="open inventory-open-button" onclick="openPack(\''+p.type+'\')">🎁 ОТКРЫТЬ 1 НАБОР</button>':'<div class="muted inventory-empty">Нет наборов этого типа</div>')+'</div>').join('')+'</div>';
 }
 function renderInventory(){
@@ -3072,7 +3072,7 @@ function showBossHistory(){
   let reward=bossRewardAmount(boss);
   return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Победа записана</small></span><strong>+${reward} ${icon}</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОССОВ ПОБЕЖДЕНО</small></div><div><strong>${total} <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"></strong><small>АМБЕРА ЗАРАБОТАНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогресс арены: ${progress}%</div><div class="boss-history-list-title">ТВОИ ПОБЕДЫ</div>${list||'<div class="notice">Пока побед нет. Выбери босса и начинай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ИСТОРИЯ ПОБЕД</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОССОВ ПОБЕЖДЕНО</small></div><div><strong>${total} <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"></strong><small>АМБЕРА ЗАРАБОТАНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогресс арены: ${progress}%</div><div class="boss-history-list-title">ТВОИ ПОБЕДЫ</div>${list||'<div class="notice">Пока побед нет. Выбери босса и начинай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
@@ -3162,7 +3162,7 @@ function getCreatureAbility(creature){
   king_titan:['heavy','Апокалиптический удар','☄️'],
   rockwell:['support','Мутационное заражение','🧬'],
   rockwell_prime:['fire','Пульс абсолютной мутации','☣️'],
-  master_controller:['power','Контроль свідомості','🧠'],
+  master_controller:['power','Контроль сознания','🧠'],
   ice_titan:['guard','Крижана фортеця','🧊'],
   forest_titan:['support','Пробуждение леса','🌳'],
   desert_titan:['rapid','Буря песчаных копий','🌪️'],
@@ -3179,7 +3179,7 @@ function getCreatureAbility(creature){
   titan_rex:['heavy','Грохот титана','🦴'],
   titan_spino:['double','Припливна лють','🌊'],
   titan_giga:['heavy','Разлом земли','💢'],
-  titan_wyvern:['fire','Шторм стихій','🌩️'],
+  titan_wyvern:['fire','Шторм стихий','🌩️'],
   titan_griffin:['rapid','Небесное пике','🦅'],
   titan_mammoth:['guard','Бастион бивней','🦣'],
   titan_megalodon:['double','Беспощадная пасть бездны','🦈'],
@@ -3197,11 +3197,11 @@ function getCreatureAbility(creature){
   toxic_behemoth:['support','Токсичное восстановление','☣️'],
   thunder_colossus:['rapid','Громовий розряд','⚡'],
   ancient_mammoth_king:['guard','Стародавня крижана броня','🦣'],
-  ocean_leviathan:['heavy','Цунамі левіафана','🐋'],
+  ocean_leviathan:['heavy','Цунами левиафана','🐋'],
   demonic_spider_queen:['support','Диявольський виводок','🕷️'],
   mutant_hydra:['double','Укус девяти голов','🐉'],
   crystal_titan:['guard','Кристальний резонанс','💎'],
-  darkness_emperor:['power','Поглинання світла','🌑'],
+  darkness_emperor:['power','Поглощение света','🌑'],
   primordial_destroyer:['heavy','Конец первобытного мира','☠️']
  };
  if(bossSignature[id]){const a=bossSignature[id];return {type:a[0],name:a[1],symbol:a[2]};}
@@ -3228,8 +3228,8 @@ function getCreatureAbility(creature){
  const a=variants[hash%variants.length];
  const creatureName=(creature&&creature.name)||'Существо';
  const uniqueNames={
-  heavy:' нищівний удар',double:' подвійна атака',rapid:' шквал атак',
-  guard:' незламний захист',fire:' стихійний спалах',support:' сила зграї',power:' первісний імпульс'
+  heavy:' сокрушительный удар',double:' двойная атака',rapid:' шквал атак',
+  guard:' несокрушимая защита',fire:' стихийная вспышка',support:' сила стаи',power:' первобытный импульс'
  };
  return {type:a[0],name:creatureName+uniqueNames[a[0]],symbol:a[2]};
 }
