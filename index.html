@@ -1386,6 +1386,7 @@ button:disabled{
 #inventory{position:relative;isolation:isolate;min-height:calc(100dvh - 70px);width:100%;margin:0;padding:1px 0 24px;background:transparent!important;overflow:visible} #inventory::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#06132122,#06132155),url('assets/inventory-bg.jpg') center center/cover no-repeat} #inventory>.pack{min-height:calc(100dvh - 90px);margin:0;padding:16px;background:transparent!important;box-shadow:none!important}
 #inventory>.pack{background:transparent!important;box-shadow:none!important}
 #inventory .inventory-pack-card{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none}
+#inventory .inventory-back-menu{display:block!important;position:relative;z-index:5;width:100%;min-height:48px;margin:8px 0 12px;padding:10px 14px;border:1px solid #7892a8;border-radius:12px;background:#10243acc;color:#fff;font-size:14px;font-weight:800;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -1543,6 +1544,7 @@ button:disabled{
 <div class="cards" id="bossCards"></div>
 </section>
 <section id="inventory" class="hidden">
+ <button type="button" class="inventory-back-menu" onclick="showMainMenu()">🏠 ВЕРНУТЬСЯ В МЕНЮ</button>
  <div class="pack">
   <h2>🎒 ИНВЕНТАРЬ</h2>
   <div id="inventoryPacks"></div>
