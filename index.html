@@ -2370,7 +2370,7 @@ function showSeasonRewardPopup(level,special,crystalReward){
  const overlay=document.createElement('div');
  overlay.className='season-reward-overlay';
  const icon=special?(level===10?'🐺':level===20?'🔥':'🐲'):'🏆';
- const title=special?special.name:'НАГОРОДУ ОТРИМАНО!';
+ const title=special?special.name:'НАГРАДА ПОЛУЧЕНА!';
  const bonus=special?50+special.amber:50;
  const pack=level%5===0?'<div>📦 +1 пакунок</div>':'';
  const card=special?'<div>🃏 Особая карта добавлена в коллекцию!</div>':'';
@@ -2428,7 +2428,7 @@ function renderSeasonPass(){
   const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 амбер'},20:{name:'ФЕНИКС',emoji:'🔥',bonus:'+300 амбер'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 амбер'}};
   const special=specialRewards[n];
   const reward=n%5===0?'50 амбер + 1 📦':'50 амбер';
-  const action=done?'✅ ОТРИМАНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТИ</button>':'🔒 ЗАКРИТО';
+  const action=done?'✅ ПОЛУЧЕНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТЬ</button>':'🔒 ЗАКРЫТО';
   return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Уровень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
  }).join('');
 }
@@ -2452,8 +2452,8 @@ function renderTaskGroup(period){
    '<b>'+task.title+'</b><div style="margin:6px 0;color:#9eb2c8">'+progress+' / '+task.target+' '+task.unit+'</div>'+
    '<div style="height:7px;background:#071321;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(progress/task.target*100)+'%;background:linear-gradient(90deg,#168be0,#55d8ff)"></div></div>'+
    '<div style="margin:8px 0;color:#ffe5a3">Нагорода: '+rewardText+'</div>'+
-   (claimed?'<button disabled style="width:100%;opacity:.65">✅ ОТРИМАНО</button>':
-    '<button '+(progress<task.target?'disabled style="width:100%;opacity:.5"':'style="width:100%"')+' onclick="claimTaskReward(\''+period+'\',\''+task.id+'\')">'+(progress>=task.target?'🎁 ЗАБРАТИ НАГОРОДУ':'🔒 ЩЕ НЕ ВИКОНАНО')+'</button>')+
+   (claimed?'<button disabled style="width:100%;opacity:.65">✅ ПОЛУЧЕНО</button>':
+    '<button '+(progress<task.target?'disabled style="width:100%;opacity:.5"':'style="width:100%"')+' onclick="claimTaskReward(\''+period+'\',\''+task.id+'\')">'+(progress>=task.target?'🎁 ЗАБРАТЬ НАГОРОДУ':'🔒 ЩЕ НЕ ВИКОНАНО')+'</button>')+
    '</div>';
  }).join('');
 }
@@ -2677,7 +2677,7 @@ function showDailyRewardAnimation(reward,day){
  const popup=document.createElement('div');
  popup.id='dailyRewardPopup';
  popup.className='daily-reward-pop';
- popup.innerHTML='<div class="daily-reward-card"><div class="daily-reward-icon">'+icon+'</div><div class="daily-reward-title">НАГОРОДУ ОТРИМАНО!</div><div class="daily-reward-detail">'+detail+'</div><button class="daily-reward-close" onclick="closeDailyRewardAnimation()">ОТЛИЧНО!</button></div>';
+ popup.innerHTML='<div class="daily-reward-card"><div class="daily-reward-icon">'+icon+'</div><div class="daily-reward-title">НАГРАДА ПОЛУЧЕНА!</div><div class="daily-reward-detail">'+detail+'</div><button class="daily-reward-close" onclick="closeDailyRewardAnimation()">ОТЛИЧНО!</button></div>';
  popup.addEventListener('click',e=>{if(e.target===popup)closeDailyRewardAnimation()});
  document.body.appendChild(popup);
 }
@@ -2883,15 +2883,15 @@ document.getElementById('collectionCards').innerHTML=creatures.filter(c=>(state.
  document.getElementById('dailyRewardButton').disabled=
   state.lastDailyReward===todayKey()||dailyDone>=30;
  document.getElementById('dailyRewardButton').textContent=
-  dailyDone>=30?'🏆 УСІ НАГОРОДИ ОТРИМАНО':
-  state.lastDailyReward===todayKey()?'✅ НАГОРОДУ ОТРИМАНО':'🎁 ЗАБРАТИ НАГОРОДУ';
+  dailyDone>=30?'🏆 ВСЕ НАГРАДЫ ПОЛУЧЕНЫ':
+  state.lastDailyReward===todayKey()?'✅ НАГОРОДУ ПОЛУЧЕНО':'🎁 ЗАБРАТЬ НАГОРОДУ';
  document.getElementById('dailyCalendar').innerHTML=rewards.map((reward,i)=>{
   const claimed=i<dailyDone;
   const special=[6,12,17,23,29].includes(i);
   const current=i===dailyDone;
   const prize=special?(i===29?'300 амбер + 2 📦':reward+' 📦'):reward+' амбер';
   return `<div class="daily-day ${claimed?'claimed':''} ${special?'special':''} ${current?'current':''} ${!claimed&&!current?'locked':''}" onclick="showDailyDay(${i})">
-   <b>${claimed?'✓ ':''}ДЕНЬ ${i+1}</b><small>${claimed?'ОТРИМАНО':prize}</small>
+   <b>${claimed?'✓ ':''}ДЕНЬ ${i+1}</b><small>${claimed?'ПОЛУЧЕНО':prize}</small>
   </div>`;
  }).join('');
 }
@@ -2900,7 +2900,7 @@ function showDailyDay(index){
  const special=[6,12,17,23,29].includes(index);
  const prize=special?(index===29?'300 амбер + 2 📦':rewards[index]+' 📦'):rewards[index]+' амбер';
  let message='День '+(index+1)+': '+prize;
- if(index<state.dailyRewardDay)message+=' — уже отримано!';
+ if(index<state.dailyRewardDay)message+=' — уже получено!';
  else if(index===state.dailyRewardDay)message+=' — наступна нагорода!';
  else message+=' — ще закрито.';
  document.getElementById('packMessage').textContent=message;
@@ -3531,7 +3531,7 @@ function grantBossVictoryRewards(bossId,boss){
   state.crystalsRewardedBosses.push(id);
   state.crystals=(Number(state.crystals)||0)+crystalReward;
   message.push('+'+crystalReward+' кристаллов');
- }else{message.push('кристали за цього боса вже отримано');}
+ }else{message.push('кристаллы за этого босса уже получены');}
  if(!state.xpRewardedBosses.map(String).includes(id)){
   const xpReward=['primordial_destroyer','darkness_emperor'].includes(id)||boss&&boss.level>=660?300:boss&&boss.level>=630?200:100;
   state.xpRewardedBosses.push(id);
