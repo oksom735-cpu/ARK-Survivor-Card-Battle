@@ -3011,11 +3011,14 @@ function renderInventory(){
 let currentEncyclopediaRarity = '';
 
 function openEncyclopediaSection(rarity){
- currentEncyclopediaRarity=rarity;
- document.getElementById('encyclopediaSections').classList.add('hidden');
- document.getElementById('encyclopediaList').classList.remove('hidden');
- document.getElementById('encyclopediaSectionTitle').textContent='📖 '+rarity.toUpperCase();
+ currentEncyclopediaRarity=normalizeCreatureRarity(rarity);
+ const sections=document.getElementById('encyclopediaSections');
+ const list=document.getElementById('encyclopediaList');
+ if(sections)sections.classList.add('hidden');
+ if(list)list.classList.remove('hidden');
+ document.getElementById('encyclopediaSectionTitle').textContent='📖 '+currentEncyclopediaRarity.toUpperCase();
  document.getElementById('encyclopediaSearch').value='';
+ document.getElementById('encyclopediaCards').innerHTML='';
  renderEncyclopedia();
 }
 
@@ -3677,7 +3680,14 @@ document.body.classList.toggle('battle-screen',t==='battleTeam'||t==='battleAren
  });
 
  if(t==='shop')showShopSection('packs');
- if(t==='encyclopedia')renderEncyclopedia();
+ if(t==='encyclopedia'){
+  currentEncyclopediaRarity='';
+  document.getElementById('encyclopediaList').classList.add('hidden');
+  document.getElementById('encyclopediaSections').classList.remove('hidden');
+  document.getElementById('encyclopediaCards').innerHTML='';
+  document.getElementById('encyclopediaCount').textContent='';
+ }
+
 if(t==='tasks')renderTasks();
  if(t==='inventory')renderInventory();
 if(t==='battleTeam'){
@@ -3692,10 +3702,12 @@ if(t==='battleTeam'){
 }
 if(t==='orbitalDrops')updateOrbitalTimer();
 if(t==='bosses'){
+ document.getElementById('encyclopedia').classList.add('hidden');
+ document.getElementById('bosses').classList.remove('hidden');
  document.getElementById('bossHistory').classList.add('hidden');
-document.getElementById('bossCards').classList.remove('hidden');
-     let bosses=creatures.filter(isBossCreature);
-  document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('');
+ document.getElementById('bossCards').classList.remove('hidden');
+ const bosses=creatures.filter(c=>isBossCreature(c));
+ document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">Боссы пока не найдены.</div>';
   const bossCards=document.getElementById('bossCards');
   if(bossCards){
    bossCards.onclick=function(event){
