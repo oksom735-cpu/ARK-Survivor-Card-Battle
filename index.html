@@ -3060,23 +3060,24 @@ function backToEncyclopediaSections(){
 }
 
 function renderEncyclopedia(){
- const searchBox=document.getElementById('encyclopediaSearch');
- const q=(searchBox&&searchBox.value||'').trim().toLocaleLowerCase();
- const selected=normalizeCreatureRarity(currentEncyclopediaRarity);
- const list=creatures.filter(c=>{
-  if(!c)return false;
-  const boss=isBossCreature(c);
-  const rarity=boss?'Босс':normalizeCreatureRarity(c.rarity);
-  const name=String(c.name||'').toLocaleLowerCase();
-  const biome=String(c.biome||'').toLocaleLowerCase();
-  const matchesRarity=selected==='Босс'?boss:!boss&&rarity===selected;
-  const matchesSearch=!q||name.includes(q)||biome.includes(q);
-  return matchesRarity&&matchesSearch;
- });
- const count=document.getElementById('encyclopediaCount');
- const cards=document.getElementById('encyclopediaCards');
- if(count)count.textContent='Знайдено: '+list.length+' карток';
- if(cards)cards.innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">В этом разделе пока нет карт.</div>';
+  const searchBox=document.getElementById('encyclopediaSearch');
+  const q=(searchBox&&searchBox.value||'').trim().toLocaleLowerCase();
+  const selected=normalizeCreatureRarity(currentEncyclopediaRarity);
+  const isBossSection=String(currentEncyclopediaRarity||'').trim().toLocaleLowerCase()==='босс';
+  const list=creatures.filter(c=>{
+   if(!c)return false;
+   const boss=isBossCreature(c);
+   const rarity=normalizeCreatureRarity(c.rarity);
+   const name=String(c.name||'').toLocaleLowerCase();
+   const biome=String(c.biome||'').toLocaleLowerCase();
+   const matchesRarity=isBossSection?boss:(!boss&&rarity===selected);
+   const matchesSearch=!q||name.includes(q)||biome.includes(q);
+   return matchesRarity&&matchesSearch;
+  });
+  const count=document.getElementById('encyclopediaCount');
+  const cards=document.getElementById('encyclopediaCards');
+  if(count)count.textContent='Знайдено: '+list.length+' карток';
+  if(cards)cards.innerHTML=list.map(c=>card(c,Number(state.owned&&state.owned[c.id])||0,false)).join('')||'<div class="notice">В этом разделе пока нет карт.</div>';
 }
 let androidTabHistory=[];
 let androidCurrentTab='mainMenu';
