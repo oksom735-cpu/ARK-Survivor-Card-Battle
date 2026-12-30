@@ -1426,7 +1426,7 @@ button:disabled{
 </section>
 <section id="shop" class="hidden">
 <div class="shop-subnav" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 14px">
- <button id="shopTabPacks" class="open" onclick="showShopSection('packs')" style="padding:12px 4px">📦 ПАКУНКИ</button>
+ <button id="shopTabPacks" class="open" onclick="showShopSection('packs')" style="padding:12px 4px">📦 НАБОРЫ</button>
  <button id="shopTabCrystals" onclick="showShopSection('crystals')" style="padding:12px 4px"><img src="assets/crystal.png" class="crystal-icon" alt=""> КРИСТАЛИ</button>
  <button id="shopTabDaily" onclick="showShopSection('daily')" style="padding:12px 4px">🎁 ЕЖЕДНЕВНЫЕ</button>
  <button id="shopTabPass" onclick="showShopSection('pass')" style="padding:12px 4px">🏆 ПРОПУСК</button>
@@ -2673,7 +2673,7 @@ function showDailyRewardAnimation(reward,day){
  const isPack=[6,12,17,23].includes(day);
  const isFinal=day===29;
  const icon=isPack?'📦':isFinal?'🎁':'🟠';
- const detail=isPack?'+'+reward+' пакунок'+(reward===1?'':'и'):isFinal?'+300 амбер та +2 пакунки':'+'+reward+' амбер';
+ const detail=isPack?'+'+reward+' набор'+(reward===1?'':'а'):isFinal?'+300 амбер и +2 набора':'+'+reward+' амбер';
  const popup=document.createElement('div');
  popup.id='dailyRewardPopup';
  popup.className='daily-reward-pop';
