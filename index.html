@@ -2423,12 +2423,13 @@ function renderSeasonPass(){
  xpEl.textContent=level>=30?'СЕЗОН ЗАВЕРШЕНО':xp+' / '+needed+' сезонного XP';
  bar.style.width=(level>=30?100:Math.min(100,xp/needed*100))+'%';
  const available=Array.from({length:level},(_,i)=>i+1).filter(n=>!claimed.includes(n)).length;
- next.textContent=available?'Доступно нагород: '+available:'Наступна нагорода: +50 амбер'+((level+1)%5===0?' та +1 📦':'');
+ next.innerHTML=available?'Доступно наград: '+available:'Следующая награда: +50 <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер">'+((level+1)%5===0?' и +1 📦':'');
  rewards.innerHTML=Array.from({length:30},(_,i)=>{
   const n=i+1,unlocked=n<=level,done=claimed.includes(n);
-  const specialRewards={10:{name:'ФЕНРІР',emoji:'🐺',bonus:'+150 амбер'},20:{name:'ФЕНИКС',emoji:'🔥',bonus:'+300 амбер'},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 амбер'}};
+  const amberImg='<img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер">';
+  const specialRewards={10:{name:'ФЕНРИР',emoji:'🐺',bonus:'+150 '+amberImg},20:{name:'ФЕНИКС',emoji:'🔥',bonus:'+300 '+amberImg},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 '+amberImg}};
   const special=specialRewards[n];
-  const reward=n%5===0?'50 амбер + 1 📦':'50 амбер';
+  const reward=n%5===0?'50 '+amberImg+' + 1 📦':'50 '+amberImg;
   const action=done?'✅ ПОЛУЧЕНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТЬ</button>':'🔒 ЗАКРЫТО';
   return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Уровень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
  }).join('');
