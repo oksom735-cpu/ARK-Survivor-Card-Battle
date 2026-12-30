@@ -551,6 +551,15 @@ text-shadow:0 0 12px #ffd700,0 0 25px orange;
 #shopDailySection .daily-progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#159bd8,#7be4ff);box-shadow:0 0 12px #38caff;transition:width .35s ease}
 #shopDailySection #dailyRewardButton{min-height:54px;border:1px solid #ffe08a;border-radius:13px;background:linear-gradient(180deg,#d69d38,#805316);color:#fff8df;font-size:14px;font-weight:1000;letter-spacing:.3px;box-shadow:0 6px 16px #c18b2244,inset 0 1px #fff8}
 #shopDailySection #dailyRewardButton:disabled{opacity:.72;filter:saturate(.65);box-shadow:none}
+.daily-reward-pop{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:#020914d9;backdrop-filter:blur(5px);animation:dailyFadeIn .22s ease}
+.daily-reward-card{width:min(310px,90vw);padding:24px 18px 20px;text-align:center;border:2px solid #e8bd59;border-radius:20px;background:radial-gradient(circle at 50% 0,#42536a,#101c2c 68%);box-shadow:0 0 35px #e5b84b55,0 18px 50px #000b;animation:dailyRewardPop .55s cubic-bezier(.16,1.35,.35,1)}
+.daily-reward-icon{font-size:58px;line-height:1.2;animation:dailyRewardBounce .8s ease-in-out infinite alternate}
+.daily-reward-title{margin:10px 0 6px;color:#ffe39a;font-size:22px;font-weight:1000;text-shadow:0 2px 12px #e4a92d88}
+.daily-reward-detail{color:#fff;font-size:18px;font-weight:900;margin:8px 0 17px}
+.daily-reward-close{width:100%;padding:12px;border:1px solid #ffe6a2;border-radius:11px;background:linear-gradient(180deg,#e4b84f,#98651c);color:#fff;font-weight:1000}
+@keyframes dailyFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dailyRewardPop{0%{transform:scale(.55) translateY(35px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes dailyRewardBounce{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-9px) rotate(7deg)}}
 
 .daily-day.claimed{
   border-color:#4caf50;
@@ -2655,6 +2664,23 @@ crate.style.overflow='visible';
  },1500);
 }
 
+function closeDailyRewardAnimation(){
+ const popup=document.getElementById('dailyRewardPopup');
+ if(popup)popup.remove();
+}
+function showDailyRewardAnimation(reward,day){
+ closeDailyRewardAnimation();
+ const isPack=[6,12,17,23].includes(day);
+ const isFinal=day===29;
+ const icon=isPack?'📦':isFinal?'🎁':'🟠';
+ const detail=isPack?'+'+reward+' пакунок'+(reward===1?'':'и'):isFinal?'+300 амбер та +2 пакунки':'+'+reward+' амбер';
+ const popup=document.createElement('div');
+ popup.id='dailyRewardPopup';
+ popup.className='daily-reward-pop';
+ popup.innerHTML='<div class="daily-reward-card"><div class="daily-reward-icon">'+icon+'</div><div class="daily-reward-title">НАГОРОДУ ОТРИМАНО!</div><div class="daily-reward-detail">'+detail+'</div><button class="daily-reward-close" onclick="closeDailyRewardAnimation()">ЧУДОВО!</button></div>';
+ popup.addEventListener('click',e=>{if(e.target===popup)closeDailyRewardAnimation()});
+ document.body.appendChild(popup);
+}
 function claimDailyReward(){
  if(state.lastDailyReward===todayKey()){
   document.getElementById('dailyStatus').textContent='Сьогодні нагороду вже отримано!';
@@ -2691,6 +2717,7 @@ function claimDailyReward(){
  render();
  document.getElementById('dailyStatus').textContent=
   '🎉 Нагороду за день '+state.dailyRewardDay+' отримано! Завтра чекає наступна.';
+  showDailyRewardAnimation(reward,day);
 }
 function playHitSound(critical){
 let ctx=new (window.AudioContext||window.webkitAudioContext)();
