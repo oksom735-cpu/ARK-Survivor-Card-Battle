@@ -1401,6 +1401,11 @@ button:disabled{
 .card.mythic .antique-card-frame{border-color:#b85b16!important;box-shadow:inset 0 0 0 2px #ffd0a6,inset 0 0 0 5px #8a3e0b!important}
 .card.boss .card-face{border-color:#ff4545!important;box-shadow:0 0 15px #ff454599,inset 0 0 0 2px #7c1717!important}
 .card.boss .antique-card-frame{border-color:#a92727!important;box-shadow:inset 0 0 0 2px #ffb0a8,inset 0 0 0 5px #7c1717!important}
+/* Мифические карты всегда оранжевые, старые эффекты не должны окрашивать их в красный */
+.card.mythic{border-color:#ff922e!important;box-shadow:0 0 16px #ff922eaa,0 0 28px #b85b16!important}
+.card.mythic .card-face{border-color:#ff922e!important;box-shadow:0 0 16px #ff922eaa,inset 0 0 0 2px #8a3e0b!important}
+.card.mythic .antique-card-frame{border-color:#b85b16!important;box-shadow:inset 0 0 0 2px #ffd0a6,inset 0 0 0 5px #8a3e0b!important}
+
 /* Набори використовують ті самі кольори рідкості */
 .ark-pack-reveal-grid .card.legendary{border-color:#b66cff!important;animation:packLegendaryPulse 1.1s ease-in-out infinite}
 .ark-pack-reveal-grid .card.epic{border-color:#299cff!important;animation:packEpicPulse 1.1s ease-in-out infinite}
@@ -2836,7 +2841,7 @@ function showDamage(card){
    }
 }
 const BOSS_IDS = new Set(["broodmother","moeder","dragon_boss","megapithecus","overseer","manticore","king_titan","rockwell","rockwell_prime","master_controller","ice_titan","forest_titan","desert_titan","fenrisulfr","beyla","steinbjorn","hati_skoll","dinopithecus_king","ice_titan_king","forest_titan_king","desert_titan_king","king_titan_emperor","titan_raptor","titan_rex","titan_spino","titan_giga","titan_wyvern","titan_griffin","titan_mammoth","titan_megalodon","titan_therizino","titan_dragon","primal_king_titan","titan_king_colossus","magma_golem","abyssal_serpent","obsidian_behemoth","lunar_wyrm","volcanic_titan","abyss_kraken","frost_wyvern_king","toxic_behemoth","thunder_colossus","ancient_mammoth_king","ocean_leviathan","demonic_spider_queen","crystal_titan","mutant_hydra","darkness_emperor","primordial_destroyer"]);
-function isBossCreature(c){return !!c&&(c.rarity==='Босс'||BOSS_IDS.has(String(c.id))||String(c.id)==='crystal_wyvern_queen');}
+function isBossCreature(c){return !!c&&(normalizeCreatureRarity(c.rarity)==='Босс'||BOSS_IDS.has(String(c.id))||String(c.id)==='crystal_wyvern_queen');}
 function normalizeCreatureRarity(value){const r=String(value||'').trim().toLocaleLowerCase();if(r==='босс')return 'Босс';if(r==='обычная'||r==='звичайна')return 'Обычная';if(r==='необычная'||r==='незвичайна')return 'Необычная';if(r==='редкая'||r==='рідкісна')return 'Редкая';if(r==='эпическая'||r==='епічна')return 'Эпическая';if(r==='легендарная'||r==='легендарна')return 'Легендарная';if(r==='мифическая'||r==='міфічна')return 'Мифическая';return String(value||'').trim();}
 function creatureMaxHp(c){return c.hp*(isBossCreature(c)?200:100);}
 const creatureImages={
