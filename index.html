@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -1385,73 +1385,73 @@ button:disabled{
 <div class="logo">🦖</div>
 <div>
 <div class="brand">ARK: SURVIVOR<br>CARD BATTLE</div>
-<div class="sub">THE ULTIMATE COLLECTION</div>
+<div class="sub">КОЛЛЕКЦИОННАЯ ИГРА ПО ARK</div>
 </div>
 </header>
 
 <div id="mainMenu">
-<h1>ГОЛОВНЕ МЕНЮ</h1>
+<h1>ГЛАВНОЕ МЕНЮ</h1>
 <div class="player-progress">
- <div class="player-progress-head"><span class="player-progress-level" id="playerLevel">⭐ РІВЕНЬ 1</span><span class="player-progress-xp" id="playerXp">0 / 150 XP</span></div>
+ <div class="player-progress-head"><span class="player-progress-level" id="playerLevel">⭐ УРОВЕНЬ 1</span><span class="player-progress-xp" id="playerXp">0 / 150 XP</span></div>
  <div class="player-progress-track"><div class="player-progress-fill" id="playerXpBar"></div></div>
 </div>
 <div class="menu-grid">
-<button onclick="showTab('collection')">🎴 КОЛЕКЦІЯ</button>
+<button onclick="showTab('collection')">🎴 КОЛЛЕКЦИЯ</button>
 <button onclick="showTab('shop')">🛒 МАГАЗИН</button>
-<button onclick="showTab('encyclopedia')">📖 ЕНЦИКЛОПЕДІЯ</button>
+<button onclick="showTab('encyclopedia')">📖 ЭНЦИКЛОПЕДИЯ</button>
 <button onclick="showTab('bosses')">☠️ БОСИ</button>
-<button onclick="showTab('tasks')">📋 ЗАВДАННЯ</button>
-<button onclick="showTab('inventory')">🎒 ІНВЕНТАРЬ</button>
+<button onclick="showTab('tasks')">📋 ЗАДАНИЯ</button>
+<button onclick="showTab('inventory')">🎒 ИНВЕНТАРЬ</button>
 
 </div>
-<button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБІТАЛЬНЫЕ ДРОПЫ</button>
+<button onclick="showTab('orbitalDrops')" style="width:100%;margin:12px 0;background:linear-gradient(90deg,#164b80,#0878d8);border:1px solid #55caff">☄️ ОРБИТАЛЬНЫЕ ПОСЫЛКИ</button>
 <div class="menu-save">
-<button onclick="exportSave()">💾 ЗБЕРЕГТИ ПРОГРЕС</button>
-<button onclick="restoreSave()">📂 ВІДНОВИТИ ПРОГРЕС</button>
+<button onclick="exportSave()">💾 СОХРАНИТЬ ПРОГРЕСС</button>
+<button onclick="restoreSave()">📂 ВОССТАНОВИТЬ ПРОГРЕСС</button>
 </div>
 <input type="file" id="saveFile" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px" onchange="if(this.files[0])importSave(this.files[0])">
 </div>
 <div class="stats hidden">
 <div class="stat"><b id="amberCount">100</b><small><img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"> Амбер</small></div>
 <div class="stat"><b id="crystalCount">0</b><small><img src="assets/crystal.png" class="crystal-icon" alt="Кристали"> Кристали</small></div>
-<div class="stat"><b id="packCount">0</b><small>Кількість пакунків</small></div>
-<div class="stat"><b id="uniqueCount">0/616</b><small>Зібрано</small></div>
-<div class="stat"><b id="cardCount">0</b><small>Усього карт</small></div>
+<div class="stat"><b id="packCount">0</b><small>Количество наборов</small></div>
+<div class="stat"><b id="uniqueCount">0/616</b><small>Собрано</small></div>
+<div class="stat"><b id="cardCount">0</b><small>Всего карт</small></div>
 </div>
 <main class="hidden">
-<button id="backToMenu" class="hidden" onclick="showMainMenu()">🏠 ГОЛОВНЕ МЕНЮ</button>
+<button id="backToMenu" class="hidden" onclick="showMainMenu()">🏠 ГЛАВНОЕ МЕНЮ</button>
 <section id="collection">
-<div class="muted" id="progressText">Збери свою команду з усіх карт ARK</div>
+<div class="muted" id="progressText">Собери свою команду из всех карт ARK</div>
 <div class="cards" id="collectionCards"></div>
 </section>
 <section id="shop" class="hidden">
 <div class="shop-subnav" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 14px">
  <button id="shopTabPacks" class="open" onclick="showShopSection('packs')" style="padding:12px 4px">📦 ПАКУНКИ</button>
  <button id="shopTabCrystals" onclick="showShopSection('crystals')" style="padding:12px 4px"><img src="assets/crystal.png" class="crystal-icon" alt=""> КРИСТАЛИ</button>
- <button id="shopTabDaily" onclick="showShopSection('daily')" style="padding:12px 4px">🎁 ЩОДЕННІ</button>
+ <button id="shopTabDaily" onclick="showShopSection('daily')" style="padding:12px 4px">🎁 ЕЖЕДНЕВНЫЕ</button>
  <button id="shopTabPass" onclick="showShopSection('pass')" style="padding:12px 4px">🏆 ПРОПУСК</button>
 </div>
 <div id="shopPacksSection">
  <div class="pack supply-pack-card pack-normal">
-  <div class="supply-pack-tag">ЗВИЧАЙНИЙ НАБІР ARK</div>
-  <img class="shop-pack-image" src="assets/normal-pack.png" alt="Звичайний набір ARK">
-  <div class="supply-pack-title">Звичайний набір</div>
-  <p class="supply-pack-desc">5 випадкових карток істот. Можуть трапитися різні рідкості.</p>
-  <button class="open pack-buy-button" onclick="purchasePack('normal')"><span>КУПИТИ НАБІР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">100</span></button>
+  <div class="supply-pack-tag">ОБЫЧНЫЙ НАБОР ARK</div>
+  <img class="shop-pack-image" src="assets/normal-pack.png" alt="Обычный набор ARK">
+  <div class="supply-pack-title">Обычный набор</div>
+  <p class="supply-pack-desc">5 случайных карт существ. Возможны разные уровни редкости.</p>
+  <button class="open pack-buy-button" onclick="purchasePack('normal')"><span>КУПИТЬ НАБОР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">100</span></button>
  </div>
  <div class="pack supply-pack-card pack-legendary">
-  <div class="supply-pack-tag">ЛЕГЕНДАРНИЙ НАБІР ARK</div>
-  <img class="shop-pack-image" src="assets/legendary-pack.png" alt="Легендарний набір ARK">
-  <div class="supply-pack-title">Легендарний набір</div>
-  <p class="supply-pack-desc">5 карток із підвищеним шансом отримати рідкісних істот.</p>
-  <button class="open pack-buy-button" onclick="purchasePack('legendary')"><span>КУПИТИ НАБІР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">200</span></button>
+  <div class="supply-pack-tag">ЛЕГЕНДАРНЫЙ НАБОР ARK</div>
+  <img class="shop-pack-image" src="assets/legendary-pack.png" alt="Легендарный набор ARK">
+  <div class="supply-pack-title">Легендарный набор</div>
+  <p class="supply-pack-desc">5 карт с повышенным шансом получить редких существ.</p>
+  <button class="open pack-buy-button" onclick="purchasePack('legendary')"><span>КУПИТЬ НАБОР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">200</span></button>
  </div>
  <div class="pack supply-pack-card pack-epic">
-  <div class="supply-pack-tag">ЕПІЧНИЙ НАБІР ARK</div>
-  <img class="shop-pack-image" src="assets/epic-pack.png" alt="Епічний набір ARK">
-  <div class="supply-pack-title">Епічний набір</div>
-  <p class="supply-pack-desc">5 карток із найвищим шансом отримати топових істот.</p>
-  <button class="open pack-buy-button" onclick="purchasePack('epic')"><span>КУПИТИ НАБІР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">300</span></button>
+  <div class="supply-pack-tag">ЭПИЧЕСКИЙ НАБОР ARK</div>
+  <img class="shop-pack-image" src="assets/epic-pack.png" alt="Эпический набор ARK">
+  <div class="supply-pack-title">Эпический набор</div>
+  <p class="supply-pack-desc">5 карт с наивысшим шансом получить сильных существ.</p>
+  <button class="open pack-buy-button" onclick="purchasePack('epic')"><span>КУПИТЬ НАБОР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">300</span></button>
  </div>
  <div class="muted" id="packMessage"></div>
  <div id="results"></div>
@@ -1468,20 +1468,20 @@ button:disabled{
   </div>
   <div class="crystal-offer">
    <div class="crystal-offer-art">🐲</div>
-   <div><div class="crystal-offer-rarity">ДЕМОНИЧЕСКАЯ РЕДКОСТЬ</div><h3 class="crystal-offer-name">Демонический дракон</h3><div class="crystal-offer-price"><img src="assets/crystal.png" class="crystal-icon" alt=""> 150 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
+   <div><div class="crystal-offer-rarity">ДЕМОНИЧЕСКАЯ РЕДКОСТЬ</div><h3 class="crystal-offer-name">Демонический дракон</h3><div class="crystal-offer-price"><img src="assets/crystal.png" class="crystal-icon" alt=""> 150 КРИСТАЛЛОВ</div><button class="reward" onclick="purchaseCrystalCreature('demonic_dragon')">КУПИТИ</button></div>
   </div>
   <div class="crystal-offer">
    <div class="crystal-offer-art">🐉</div>
-   <div><div class="crystal-offer-rarity">АСТРАЛЬНАЯ РЕДКОСТЬ</div><h3 class="crystal-offer-name">Астральная виверна</h3><div class="crystal-offer-price"><img src="assets/crystal.png" class="crystal-icon" alt=""> 200 КРИСТАЛІВ</div><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
+   <div><div class="crystal-offer-rarity">АСТРАЛЬНАЯ РЕДКОСТЬ</div><h3 class="crystal-offer-name">Астральная виверна</h3><div class="crystal-offer-price"><img src="assets/crystal.png" class="crystal-icon" alt=""> 200 КРИСТАЛЛОВ</div><button class="reward" onclick="purchaseCrystalCreature('astral_wyvern')">КУПИТИ</button></div>
   </div>
   <div class="crystal-shop-note">Баланс кристаллов отображается на верхней панели.</div>
  </div>
 </div>
 <div id="shopDailySection" class="hidden">
  <div class="pack">
-  <h2>🎁 ЩОДЕННІ НАГОРОДИ</h2>
-  <button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ОТРИМАТИ ЩОДЕННЮ НАГОРОДУ</button>
-  <div class="daily-progress"><div class="daily-progress-top"><span>ПРОГРЕС 30-ДЕННОЇ СЕРІЇ</span><span id="dailyProgressCount">0 / 30</span></div><div class="daily-progress-track"><div class="daily-progress-fill" id="dailyProgressFill"></div></div></div>
+  <h2>🎁 ЕЖЕДНЕВНЫЕ НАГОРОДИ</h2>
+  <button class="reward" id="dailyRewardButton" onclick="claimDailyReward()">🎁 ПОЛУЧИТЬ ЕЖЕДНЕВНУЮ НАГРАДУ</button>
+  <div class="daily-progress"><div class="daily-progress-top"><span>ПРОГРЕСС 30-ДНЕВНОЙ СЕРИИ</span><span id="dailyProgressCount">0 / 30</span></div><div class="daily-progress-track"><div class="daily-progress-fill" id="dailyProgressFill"></div></div></div>
   <div class="muted" id="dailyStatus"></div>
   <div id="dailyCalendar" class="daily-calendar"></div>
  </div>
@@ -1489,20 +1489,20 @@ button:disabled{
 <div id="shopPassSection" class="hidden">
  <div class="pack" id="seasonPassPanel" style="margin-top:8px;border:1px solid #c99b42;background:linear-gradient(145deg,#17283b,#091522)">
   <div style="font-size:24px">🏆</div><h2 style="color:#ffd875;margin:6px 0">БЕЗКОШТОВНИЙ СЕЗОННИЙ ПРОПУСК</h2>
-  <div id="seasonPassLevel" style="font-weight:900;color:#fff">Рівень 1 / 30</div>
+  <div id="seasonPassLevel" style="font-weight:900;color:#fff">Уровень 1 / 30</div>
   <div style="height:12px;background:#071321;border:1px solid #52708b;border-radius:20px;overflow:hidden;margin:10px 0"><div id="seasonPassBar" style="height:100%;width:0;background:linear-gradient(90deg,#d18b25,#ffe08a)"></div></div>
   <div id="seasonPassProgress" class="muted">0 / 100 XP</div>
   <div id="seasonPassNextReward" style="margin-top:10px;color:#ffe5a3"></div>
   <div id="seasonPassRewards" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px"></div>
-  <p class="muted" style="margin-top:12px">XP за перемоги над босами та отримання нагород за щоденні й щотижневі завдання.</p>
+  <p class="muted" style="margin-top:12px">Опыт за победы над боссами и выполнение ежедневных и еженедельных заданий.</p>
  </div>
 </div>
 </section>
 <section id="orbitalDrops" class="hidden">
   <div class="pack">
     <div class="crate">☄️</div>
-    <h2>ОРБІТАЛЬНЫЕ ДРОПЫ</h2>
-    <p class="muted">Следующий дроп через:</p>
+    <h2>ОРБИТАЛЬНЫЕ ПОСЫЛКИ</h2>
+    <p class="muted">Следующая посылка через:</p>
     <div id="orbitalTimer">Загрузка таймера...</div>
     <div id="orbitalStatus" class="muted"></div>
     <div id="orbitalNotification" class="notice hidden"></div>
@@ -1511,50 +1511,50 @@ button:disabled{
 </section>
 <section id="encyclopedia" class="hidden">
 <div id="encyclopediaSections" class="cards">
-<button onclick="openEncyclopediaSection('Звичайна')">⚪ ЗВИЧАЙНІ</button>
-<button onclick="openEncyclopediaSection('Незвичайна')">🟢 НЕЗВИЧАЙНІ</button>
-<button onclick="openEncyclopediaSection('Рідкісна')">💠 РІДКІСНІ</button>
-<button onclick="openEncyclopediaSection('Епічна')">🔵 ЕПІЧНІ</button>
-<button onclick="openEncyclopediaSection('Легендарна')">🟣 ЛЕГЕНДАРНІ</button>
-<button onclick="openEncyclopediaSection('Міфічна')">🟠 МІФІЧНІ</button>
-<button onclick="openEncyclopediaSection('Бос')">☠️ БОСИ</button>
+<button onclick="openEncyclopediaSection('Обычная')">⚪ ОБЫЧНЫЕ</button>
+<button onclick="openEncyclopediaSection('Необычная')">🟢 НЕОБЫЧНЫЕ</button>
+<button onclick="openEncyclopediaSection('Редкая')">💠 РЕДКИЕ</button>
+<button onclick="openEncyclopediaSection('Эпическая')">🔵 ЭПИЧЕСКИЕ</button>
+<button onclick="openEncyclopediaSection('Легендарнаяя')">🟣 ЛЕГЕНДАРНЫЕ</button>
+<button onclick="openEncyclopediaSection('Мифическая')">🟠 МИФИЧЕСКИЕ</button>
+<button onclick="openEncyclopediaSection('Боссс')">☠️ БОСИ</button>
 </div>
 <div id="encyclopediaList" class="hidden">
-<button onclick="backToEncyclopediaSections()">⬅️ НАЗАД ДО РОЗДІЛІВ</button>
+<button onclick="backToEncyclopediaSections()">⬅️ НАЗАД К РАЗДЕЛАМ</button>
 <div class="section-title" id="encyclopediaSectionTitle"></div>
-<input id="encyclopediaSearch" type="search" placeholder="Пошук істоти..." oninput="renderEncyclopedia()">
+<input id="encyclopediaSearch" type="search" placeholder="Поиск существа..." oninput="renderEncyclopedia()">
 <div class="muted" id="encyclopediaCount"></div>
 <div class="cards" id="encyclopediaCards"></div>
 </div>
 </section>
 <section id="bosses" class="hidden">
 <button id="bossHistoryButton" type="button" data-boss-history onclick="openBossHistoryFromButton()" onpointerup="openBossHistoryFromButton()" style="display:block;width:100%;min-height:52px;margin:10px 0;position:relative;z-index:99999;isolation:isolate;pointer-events:auto;touch-action:manipulation">🏆 ИСТОРИЯ ПОБЕД</button>  
-<div class="muted">Обирай супротивника та готуйся до битви!</div>
+<div class="muted">Выбирай противника и готовься к битве!</div>
 <div id="bossHistory" class="hidden"></div>
 <div class="cards" id="bossCards"></div>
 </section>
 <section id="inventory" class="hidden">
  <div class="pack">
-  <h2>🎒 ІНВЕНТАРЬ</h2>
+  <h2>🎒 ИНВЕНТАРЬ</h2>
   <div id="inventoryPacks"></div>
   <div id="inventoryResults"></div>
  </div>
 </section>
 <section id="tasks" class="hidden">
  <div class="pack">
-  <h2>📋 ЗАВДАННЯ</h2>
+  <h2>📋 ЗАДАНИЯ</h2>
   <div class="muted" id="tasksDailyReset"></div>
-  <h3>☀️ ЩОДЕННІ ЗАВДАННЯ</h3>
+  <h3>☀️ ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</h3>
   <div id="dailyTasksList"></div>
   <div class="muted" id="tasksWeeklyReset" style="margin-top:18px"></div>
-  <h3>🏆 ЩОТИЖНЕВІ ЗАВДАННЯ</h3>
+  <h3>🏆 ЩОТИЖНЕВІ ЗАДАНИЯ</h3>
   <div id="weeklyTasksList"></div>
  </div>
 </section>
 <section id="battleTeam" class="hidden">
   <h2>⚔️ ПОДГОТОВКА К БОЮ</h2>
    <button id="startBattleButton" type="button" onclick="startBattle()" style="display:block;position:relative;z-index:999999;isolation:isolate;pointer-events:auto;touch-action:manipulation;width:100%;min-height:60px;margin:12px 0 18px;box-shadow:0 0 18px #ff8c00">⚔️ НАЧАТЬ БОЙ</button>
-  <div id="battleSelectedBoss" class="notice">Босс не выбран.</div>
+  <div id="battleSelectedBoss" class="notice">Боссс не выбран.</div>
   
   <button onclick="showTab('bosses')" style="width:100%;margin:8px 0">↩️ ВЕРНУТЬСЯ К БОССАМ</button>
   <div class="muted">Выбери до 5 существ из своей коллекции.</div>
@@ -1572,278 +1572,278 @@ button:disabled{
     <div id="battleEnemyField" class="battle-enemy-field"></div>
     <div id="battlePlayerField" class="battle-player-field"></div>
     <div id="battleLog" class="battle-log">Битва ещё не началась.</div>
-    <div id="battleActions" class="battle-auto-status">⚔️ АВТОБОЙ — СУЩЕСТВА АТАКУЮТ САМИ</div>
+    <div id="battleActions" class="battle-auto-status">⚔️ АВТОБОЙ — СУЩЕСТВА АТАКУЮТ АВТОМАТИЧЕСКИ</div>
   </div>
 </section>
 </main>
 <div id="orbitalReadyToast" class="orbital-ready-toast hidden">
-  🔔 ОРБІТАЛЬНЫЙ ДРОП ГОТОВ! Можно забрать награду.
+  🔔 ОРБИТАЛЬНАЯ ПОСЫЛКА ГОТОВА! Можно забрать награду.
 </div>
-<footer>Прототип 0.4 · Прогрес зберігається на цьому пристрої</footer>
+<footer>Прототип 0.4 · Прогресс сохраняется на этом устройстве</footer>
 <script>
 const creatures=[
   
-{id:'achatina',name:'Ахатина',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:25,hp:110,emoji:'🐌',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'allosaurus',name:'Аллозавр',level:300,rarity:'Епічна',color:'#299cff',atk:105,hp:260,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'♛',weight:8},
-{id:'amargasaurus',name:'Амаргазавр',level:360,rarity:'Епічна',color:'#299cff',atk:120,hp:300,emoji:'🦕',biome:'Загублений острів',b1:'#a9cbdc',b2:'#263d60',sigil:'♛',weight:8},
+{id:'achatina',name:'Ахатина',level:140,rarity:'Обычная',color:'#9aa5b1',atk:25,hp:110,emoji:'🐌',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'allosaurus',name:'Аллозавр',level:300,rarity:'Эпическая',color:'#299cff',atk:105,hp:260,emoji:'🦖',biome:'Горы',b1:'#6d4d39',b2:'#241d24',sigil:'♛',weight:8},
+{id:'amargasaurus',name:'Амаргазавр',level:360,rarity:'Эпическая',color:'#299cff',atk:120,hp:300,emoji:'🦕',biome:'Затерянный остров',b1:'#a9cbdc',b2:'#263d60',sigil:'♛',weight:8},
 ,
-{id:'andrewsarchus',name:'Эндрюсарх',level:340,rarity:'Епічна',color:'#299cff',atk:115,hp:280,emoji:'🐗',biome:'Фьордур',b1:'#a9cbdc',b2:'#263d60',sigil:'♛',weight:8},
-{id:'anglerfish',name:'Вудильник',level:360,rarity:'Епічна',color:'#299cff',atk:120,hp:290,emoji:'🐟',biome:'Глибокий океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
-{id:'ankylo',name:'Анкилозавр',level:220,rarity:'Незвичайна',color:'#20c879',atk:65,hp:220,emoji:'🦕',biome:'Гори',b1:'#697c45',b2:'#283a29',sigil:'♧',weight:16},
-{id:'araneo',name:'Аранео',level:200,rarity:'Незвичайна',color:'#20c879',atk:68,hp:156,emoji:'🕷️',biome:'Печери',b1:'#49336d',b2:'#101d3d',sigil:'♧',weight:16},
-{id:'archaeopteryx',name:'Археоптерикс',level:180,rarity:'Звичайна',color:'#9aa5b1',atk:45,hp:120,emoji:'🦅',biome:'Секвої',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'argentavis',name:'Аргентавис',level:280,rarity:'Епічна',color:'#299cff',atk:100,hp:280,emoji:'🦅',biome:'Гори',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
-{id:'arthropluera',name:'Артроплевра',level:260,rarity:'Епічна',color:'#299cff',atk:88,hp:203,emoji:'🐛',biome:'Печери',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
-{id:'astrocetus',name:'Астроцетус',level:480,rarity:'Легендарна',color:'#b65cff',atk:163,hp:374,emoji:'🐋',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
-{id:'astrodelphis',name:'Астродельфіс',level:460,rarity:'Легендарна',color:'#b65cff',atk:156,hp:359,emoji:'🐬',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
-{id:'baryonyx',name:'Барионикс',level:260,rarity:'Епічна',color:'#299cff',atk:90,hp:240,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
-{id:'basilisk',name:'Василиск',level:440,rarity:'Легендарна',color:'#b65cff',atk:150,hp:350,emoji:'🐍',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
-{id:'basilosaurus',name:'Базилозавр',level:280,rarity:'Епічна',color:'#299cff',atk:95,hp:218,emoji:'🐋',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
-{id:'beelzebufo',name:'Жаба',level:180,rarity:'Незвичайна',color:'#20c879',atk:55,hp:140,emoji:'🐸',biome:'Болота',b1:'#638c50',b2:'#263e2c',sigil:'♧',weight:16},
-{id:'bloodstalker',name:'Кровопивця',level:420,rarity:'Легендарна',color:'#b65cff',atk:143,hp:328,emoji:'🕷️',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
-{id:'brontosaurus',name:'Бронтозавр',level:340,rarity:'Епічна',color:'#299cff',atk:116,hp:265,emoji:'🦕',biome:'Рівнини',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'broodmother',name:'Праматерь',level:640,rarity:'Бос',color:'#ff414d',atk:262,hp:499,emoji:'🕷️',biome:'Арена босів',b1:'#527a4b',b2:'#1c342b',sigil:'☠',weight:0.5},
-{id:'bulbdog',name:'Лампадог',level:220,rarity:'Незвичайна',color:'#20c879',atk:55,hp:170,emoji:'🐶',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♧',weight:16},
-{id:'carbonemys',name:'Карбонемис',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:35,hp:180,emoji:'🐢',biome:'Пляжі',b1:'#6e8b63',b2:'#2c493e',sigil:'◉',weight:30},
-{id:'carcharodontosaurus',name:'Кархародонтозавр',level:580,rarity:'Міфічна',color:'#ffb52e',atk:197,hp:452,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
-{id:'carnotaurus',name:'Карнотавр',level:300,rarity:'Епічна',color:'#299cff',atk:102,hp:234,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'♛',weight:8},
-{id:'castoroides',name:'Кастороидес',level:220,rarity:'Незвичайна',color:'#20c879',atk:65,hp:200,emoji:'🦫',biome:'Річки',b1:'#578b70',b2:'#203c36',sigil:'♧',weight:16},
-{id:'chalicotherium',name:'Халикотерий',level:240,rarity:'Епічна',color:'#299cff',atk:80,hp:220,emoji:'🦍',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'compy',name:'Компсогнат',level:80,rarity:'Звичайна',color:'#9aa5b1',atk:18,hp:45,emoji:'🦎',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'andrewsarchus',name:'Эндрюсарх',level:340,rarity:'Эпическая',color:'#299cff',atk:115,hp:280,emoji:'🐗',biome:'Фьордур',b1:'#a9cbdc',b2:'#263d60',sigil:'♛',weight:8},
+{id:'anglerfish',name:'Вудильник',level:360,rarity:'Эпическая',color:'#299cff',atk:120,hp:290,emoji:'🐟',biome:'Глубокий океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
+{id:'ankylo',name:'Анкилозавр',level:220,rarity:'Необычная',color:'#20c879',atk:65,hp:220,emoji:'🦕',biome:'Горы',b1:'#697c45',b2:'#283a29',sigil:'♧',weight:16},
+{id:'araneo',name:'Аранео',level:200,rarity:'Необычная',color:'#20c879',atk:68,hp:156,emoji:'🕷️',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♧',weight:16},
+{id:'archaeopteryx',name:'Археоптерикс',level:180,rarity:'Обычная',color:'#9aa5b1',atk:45,hp:120,emoji:'🦅',biome:'Секвойи',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'argentavis',name:'Аргентавис',level:280,rarity:'Эпическая',color:'#299cff',atk:100,hp:280,emoji:'🦅',biome:'Горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
+{id:'arthropluera',name:'Артроплевра',level:260,rarity:'Эпическая',color:'#299cff',atk:88,hp:203,emoji:'🐛',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
+{id:'astrocetus',name:'Астроцетус',level:480,rarity:'Легендарная',color:'#b65cff',atk:163,hp:374,emoji:'🐋',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
+{id:'astrodelphis',name:'Астродельфіс',level:460,rarity:'Легендарная',color:'#b65cff',atk:156,hp:359,emoji:'🐬',biome:'Космос',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
+{id:'baryonyx',name:'Барионикс',level:260,rarity:'Эпическая',color:'#299cff',atk:90,hp:240,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
+{id:'basilisk',name:'Василиск',level:440,rarity:'Легендарная',color:'#b65cff',atk:150,hp:350,emoji:'🐍',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
+{id:'basilosaurus',name:'Базилозавр',level:280,rarity:'Эпическая',color:'#299cff',atk:95,hp:218,emoji:'🐋',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
+{id:'beelzebufo',name:'Жаба',level:180,rarity:'Необычная',color:'#20c879',atk:55,hp:140,emoji:'🐸',biome:'Болота',b1:'#638c50',b2:'#263e2c',sigil:'♧',weight:16},
+{id:'bloodstalker',name:'Кровопивця',level:420,rarity:'Легендарная',color:'#b65cff',atk:143,hp:328,emoji:'🕷️',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
+{id:'brontosaurus',name:'Бронтозавр',level:340,rarity:'Эпическая',color:'#299cff',atk:116,hp:265,emoji:'🦕',biome:'Равнины',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'broodmother',name:'Праматерь',level:640,rarity:'Босс',color:'#ff414d',atk:262,hp:499,emoji:'🕷️',biome:'Арена босів',b1:'#527a4b',b2:'#1c342b',sigil:'☠',weight:0.5},
+{id:'bulbdog',name:'Лампадог',level:220,rarity:'Необычная',color:'#20c879',atk:55,hp:170,emoji:'🐶',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♧',weight:16},
+{id:'carbonemys',name:'Карбонемис',level:140,rarity:'Обычная',color:'#9aa5b1',atk:35,hp:180,emoji:'🐢',biome:'Пляжи',b1:'#6e8b63',b2:'#2c493e',sigil:'◉',weight:30},
+{id:'carcharodontosaurus',name:'Кархародонтозавр',level:580,rarity:'Мифическая',color:'#ffb52e',atk:197,hp:452,emoji:'🦖',biome:'Горы',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
+{id:'carnotaurus',name:'Карнотавр',level:300,rarity:'Эпическая',color:'#299cff',atk:102,hp:234,emoji:'🦖',biome:'Горы',b1:'#6d4d39',b2:'#241d24',sigil:'♛',weight:8},
+{id:'castoroides',name:'Кастороидес',level:220,rarity:'Необычная',color:'#20c879',atk:65,hp:200,emoji:'🦫',biome:'Реки',b1:'#578b70',b2:'#203c36',sigil:'♧',weight:16},
+{id:'chalicotherium',name:'Халикотерий',level:240,rarity:'Эпическая',color:'#299cff',atk:80,hp:220,emoji:'🦍',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'compy',name:'Компсогнат',level:80,rarity:'Обычная',color:'#9aa5b1',atk:18,hp:45,emoji:'🦎',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
 ,
-{id:'dilophosaur',name:'Дилофозавр',level:100,rarity:'Звичайна',color:'#9aa5b1',atk:28,hp:70,emoji:'🦖',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'dimetrodon',name:'Диметродон',level:180,rarity:'Незвичайна',color:'#20c879',atk:50,hp:160,emoji:'🦎',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'dimorphodon',name:'Диморфодон',level:120,rarity:'Звичайна',color:'#9aa5b1',atk:35,hp:70,emoji:'🦇',biome:'Ліси',b1:'#557b69',b2:'#1b302d',sigil:'◉',weight:30},
-{id:'dinopithecus',name:'Динопитек',level:360,rarity:'Епічна',color:'#299cff',atk:125,hp:310,emoji:'🐒',biome:'Загублений острів',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'diplocaulus',name:'Диплокаул',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:30,hp:100,emoji:'🦎',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'diplodocus',name:'Диплодок',level:300,rarity:'Епічна',color:'#299cff',atk:80,hp:280,emoji:'🦕',biome:'Рівнини',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'direbear',name:'Ужасный медведь',level:320,rarity:'Епічна',color:'#299cff',atk:110,hp:300,emoji:'🐻',biome:'Секвої',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'direwolf',name:'Лютоволк',level:300,rarity:'Епічна',color:'#299cff',atk:105,hp:260,emoji:'🐺',biome:'Снігові гори',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
-{id:'dodo',name:'Додо',level:80,rarity:'Звичайна',color:'#9aa5b1',atk:20,hp:50,emoji:'🐤',biome:'Пляжі',b1:'#96764c',b2:'#285c4c',sigil:'◉',weight:30},
-{id:'doedicurus',name:'Дедикурус',level:200,rarity:'Незвичайна',color:'#20c879',atk:55,hp:190,emoji:'🦔',biome:'Гори',b1:'#8b7654',b2:'#3b3829',sigil:'♧',weight:16},
-{id:'dunkleosteus',name:'Дунклеостей',level:340,rarity:'Епічна',color:'#299cff',atk:115,hp:380,emoji:'🐟',biome:'Океан',b1:'#367b91',b2:'#172e4c',sigil:'♛',weight:8},
-{id:'electrophorus',name:'Электрический угорь',level:200,rarity:'Незвичайна',color:'#20c879',atk:60,hp:140,emoji:'🐍',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
-{id:'equus',name:'Эквус',level:180,rarity:'Незвичайна',color:'#20c879',atk:45,hp:150,emoji:'🐎',biome:'Рівнини',b1:'#96764c',b2:'#285c4c',sigil:'♧',weight:16},
-{id:'eurypterid',name:'Евриптерид',level:180,rarity:'Незвичайна',color:'#20c879',atk:50,hp:130,emoji:'🦂',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
-{id:'ferox',name:'Ферокс',level:340,rarity:'Епічна',color:'#299cff',atk:120,hp:280,emoji:'🐾',biome:'Місячний біом',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
-{id:'gallimimus',name:'Галлимим',level:180,rarity:'Незвичайна',color:'#20c879',atk:50,hp:140,emoji:'🦖',biome:'Рівнини',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'gasbags',name:'Газбагс',level:340,rarity:'Епічна',color:'#299cff',atk:80,hp:300,emoji:'🎈',biome:'Вимирання',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
-{id:'giganotosaurus',name:'Гиганотозавр',level:500,rarity:'Міфічна',color:'#ffb52e',atk:190,hp:420,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
-{id:'gigantopithecus',name:'Гигантопитек',level:260,rarity:'Епічна',color:'#299cff',atk:85,hp:240,emoji:'🦍',biome:'Секвої',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'griffin',name:'Грифон',level:400,rarity:'Легендарна',color:'#b65cff',atk:145,hp:350,emoji:'🦅',biome:'Рагнарок',b1:'#a9cbdc',b2:'#263d60',sigil:'✧',weight:3},
-{id:'hyaenodon',name:'Гиенодон',level:260,rarity:'Епічна',color:'#299cff',atk:85,hp:210,emoji:'🐕',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'♛',weight:8},
-{id:'ichthyornis',name:'Ихтиорнис',level:120,rarity:'Звичайна',color:'#9aa5b1',atk:35,hp:75,emoji:'🐦',biome:'Пляжі',b1:'#71869b',b2:'#26384b',sigil:'◉',weight:30},
-{id:'ichthyosaurus',name:'Ихтиозавр',level:180,rarity:'Незвичайна',color:'#20c879',atk:50,hp:160,emoji:'🐬',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
-{id:'iguanodon',name:'Игуанодон',level:220,rarity:'Незвичайна',color:'#20c879',atk:65,hp:190,emoji:'🦕',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'kairuku',name:'Кайруку',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:25,hp:100,emoji:'🐧',biome:'Снігові гори',b1:'#a9c1d0',b2:'#33465c',sigil:'◉',weight:30},
-{id:'kaprosuchus',name:'Капросух',level:280,rarity:'Епічна',color:'#299cff',atk:95,hp:230,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
-{id:'karkinos',name:'Каркинос',level:420,rarity:'Легендарна',color:'#b65cff',atk:150,hp:390,emoji:'🦀',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
-{id:'kentrosaurus',name:'Кентрозавр',level:280,rarity:'Епічна',color:'#299cff',atk:95,hp:240,emoji:'🦕',biome:'Рівнини',b1:'#697c45',b2:'#283a29',sigil:'♛',weight:8},
-{id:'lymantria',name:'Шелкопряд',level:220,rarity:'Незвичайна',color:'#20c879',atk:55,hp:150,emoji:'🦋',biome:'Пустеля',b1:'#96764c',b2:'#5b3928',sigil:'♧',weight:16},
-{id:'lystrosaurus',name:'Листрозавр',level:100,rarity:'Звичайна',color:'#9aa5b1',atk:15,hp:90,emoji:'🐾',biome:'Рівнини',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'magmasaur',name:'Магмазавр',level:480,rarity:'Легендарна',color:'#b65cff',atk:170,hp:420,emoji:'🌋',biome:'Вулкан',b1:'#9c4b27',b2:'#421b20',sigil:'✧',weight:3},
-{id:'mammoth',name:'Мамонт',level:340,rarity:'Епічна',color:'#299cff',atk:110,hp:350,emoji:'🦣',biome:'Снігові гори',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
-{id:'manta',name:'Манта',level:220,rarity:'Незвичайна',color:'#20c879',atk:65,hp:180,emoji:'🐟',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
-{id:'megalania',name:'Мегалания',level:360,rarity:'Епічна',color:'#299cff',atk:125,hp:300,emoji:'🦎',biome:'Печери',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
-{id:'megaloceros',name:'Мегалоцерос',level:220,rarity:'Незвичайна',color:'#20c879',atk:60,hp:190,emoji:'🦌',biome:'Снігові гори',b1:'#a9c1d0',b2:'#33465c',sigil:'♧',weight:16},
-{id:'megalodon',name:'Мегалодон',level:360,rarity:'Епічна',color:'#299cff',atk:125,hp:330,emoji:'🦈',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
-{id:'megalosaurus',name:'Мегалозавр',level:380,rarity:'Епічна',color:'#299cff',atk:135,hp:320,emoji:'🦖',biome:'Печери',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
-{id:'megatherium',name:'Мегатерий',level:340,rarity:'Епічна',color:'#299cff',atk:115,hp:340,emoji:'🦥',biome:'Секвої',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'mesopithecus',name:'Мезопитек',level:120,rarity:'Звичайна',color:'#9aa5b1',atk:20,hp:80,emoji:'🐒',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'microraptor',name:'Микрораптор',level:180,rarity:'Незвичайна',color:'#20c879',atk:50,hp:120,emoji:'🦖',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'moeder',name:'Модер',level:650,rarity:'Бос',color:'#ff414d',atk:264,hp:520,emoji:'🐙',biome:'Підводна арена',b1:'#277c9b',b2:'#102d50',sigil:'☠',weight:0.5},
-{id:'morellatops',name:'Мореллатопс',level:260,rarity:'Епічна',color:'#299cff',atk:85,hp:260,emoji:'🐪',biome:'Пустеля',b1:'#96764c',b2:'#5b3928',sigil:'♛',weight:8},
-{id:'mosasaurus',name:'Мозазавр',level:500,rarity:'Міфічна',color:'#ffb52e',atk:190,hp:480,emoji:'🦎',biome:'Глибокий океан',b1:'#277c9b',b2:'#102d50',sigil:'✦',weight:1.5},
-{id:'moschops',name:'Мосхопс',level:180,rarity:'Незвичайна',color:'#20c879',atk:45,hp:160,emoji:'🦎',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'nameless',name:'Безымянный',level:420,rarity:'Легендарна',color:'#b65cff',atk:155,hp:350,emoji:'👹',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
-{id:'noglin',name:'Ноглин',level:420,rarity:'Легендарна',color:'#b65cff',atk:145,hp:300,emoji:'👾',biome:'Генезис 2',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
-{id:'onyc',name:'Оник',level:220,rarity:'Незвичайна',color:'#20c879',atk:65,hp:150,emoji:'🦇',biome:'Печери',b1:'#49336d',b2:'#101d3d',sigil:'♧',weight:16},
-{id:'otter',name:'Выдра',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:20,hp:100,emoji:'🦦',biome:'Річки',b1:'#578b70',b2:'#203c36',sigil:'◉',weight:30},
-{id:'oviraptor',name:'Овираптор',level:160,rarity:'Незвичайна',color:'#20c879',atk:40,hp:120,emoji:'🦖',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'ovis',name:'Овис',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:20,hp:110,emoji:'🐑',biome:'Гори',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'pachy',name:'Пахицефалозавр',level:180,rarity:'Незвичайна',color:'#20c879',atk:55,hp:160,emoji:'🦖',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'pachyrhinosaurus',name:'Пахиринозавр',level:240,rarity:'Епічна',color:'#299cff',atk:80,hp:230,emoji:'🦕',biome:'Рівнини',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'paracer',name:'Парацератерий',level:320,rarity:'Епічна',color:'#299cff',atk:100,hp:320,emoji:'🦕',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
-{id:'parasaur',name:'Паразавр',level:140,rarity:'Звичайна',color:'#9aa5b1',atk:35,hp:130,emoji:'🦕',biome:'Пляжі',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
-{id:'pegomastax',name:'Пегомастакс',level:160,rarity:'Незвичайна',color:'#20c879',atk:45,hp:110,emoji:'🦎',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'pelagornis',name:'Пелагорнис',level:180,rarity:'Незвичайна',color:'#20c879',atk:45,hp:140,emoji:'🐦',biome:'Узбережжя',b1:'#71869b',b2:'#26384b',sigil:'♧',weight:16},
-{id:'phiomia',name:'Фиомия',level:120,rarity:'Звичайна',color:'#9aa5b1',atk:25,hp:120,emoji:'🐗',biome:'Рівнини',b1:'#96764c',b2:'#285c4c',sigil:'◉',weight:30},
-{id:'piranha',name:'Пиранья',level:120,rarity:'Звичайна',color:'#9aa5b1',atk:35,hp:65,emoji:'🐟',biome:'Річки',b1:'#277c9b',b2:'#102d50',sigil:'◉',weight:30},
-{id:'plesiosaur',name:'Плезиозавр',level:420,rarity:'Легендарна',color:'#b65cff',atk:150,hp:400,emoji:'🦕',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'✧',weight:3},
-{id:'procoptodon',name:'Прокоптодон',level:280,rarity:'Епічна',color:'#299cff',atk:85,hp:240,emoji:'🦘',biome:'Рівнини',b1:'#96764c',b2:'#285c4c',sigil:'♛',weight:8},
-{id:'pteranodon',name:'Птеранодон',level:220,rarity:'Незвичайна',color:'#20c879',atk:60,hp:170,emoji:'🦅',biome:'Узбережжя',b1:'#71869b',b2:'#26384b',sigil:'♧',weight:16},
-{id:'pulmonoscorpius',name:'Скорпион',level:220,rarity:'Незвичайна',color:'#20c879',atk:70,hp:180,emoji:'🦂',biome:'Печери',b1:'#49336d',b2:'#101d3d',sigil:'♧',weight:16},
-{id:'purlovia',name:'Пурловия',level:260,rarity:'Епічна',color:'#299cff',atk:85,hp:240,emoji:'🦡',biome:'Снігові гори',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
-{id:'quetzal',name:'Кетцаль',level:480,rarity:'Легендарна',color:'#b65cff',atk:160,hp:420,emoji:'🦅',biome:'Гори',b1:'#71869b',b2:'#26384b',sigil:'✧',weight:3},
-{id:'raptor',name:'Раптор',level:220,rarity:'Незвичайна',color:'#20c879',atk:70,hp:170,emoji:'🦖',biome:'Ліси',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
-{id:'ravager',name:'Опустошитель',level:340,rarity:'Епічна',color:'#299cff',atk:115,hp:290,emoji:'🐺',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♛',weight:8},
-{id:'reaperking',name:'Король Жнец',level:520,rarity:'Міфічна',color:'#ffb52e',atk:185,hp:450,emoji:'👹',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✦',weight:1.5},
-{id:'rex',name:'Тиранозавр',level:500,rarity:'Міфічна',color:'#ffb52e',atk:190,hp:440,emoji:'🦖',biome:'Гори',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
-{id:'rollrat',name:'Кротокрыс',level:380,rarity:'Епічна',color:'#299cff',atk:130,hp:340,emoji:'🐀',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♛',weight:8},
-{id:'sabertooth',name:'Саблезуб',level:260,rarity:'Епічна',color:'#299cff',atk:90,hp:230,emoji:'🐅',biome:'Снігові гори',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
-{id:'sarco',name:'Саркозух',level:280,rarity:'Епічна',color:'#299cff',atk:95,hp:260,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
-{id:'seeker',name:'Искатель',level:300,rarity:'Рідкісна',color:'#8b72c8',atk:90,hp:240,emoji:'👾',biome:'Космос',b1:'#44305e',b2:'#171326',sigil:'✦',weight:2},
-{id:'shadowmane',name:'Теневой лев',level:580,rarity:'Епічна',color:'#9b5de5',atk:170,hp:420,emoji:'🦁',biome:'Едем',b1:'#51316d',b2:'#21152f',sigil:'✦',weight:1.5},
-{id:'shinehorn',name:'Светорог',level:250,rarity:'Рідкісна',color:'#8bd3dd',atk:65,hp:210,emoji:'🦌',biome:'Аберрація',b1:'#376a75',b2:'#172f3b',sigil:'◉',weight:3},
-{id:'sinomacrops',name:'Синомакропс',level:280,rarity:'Рідкісна',color:'#d6a6ef',atk:70,hp:220,emoji:'🦇',biome:'Острів',b1:'#76518c',b2:'#30203d',sigil:'◉',weight:3},
-{id:'snowowl',name:'Снежная сова',level:420,rarity:'Епічна',color:'#b9d9ed',atk:130,hp:340,emoji:'🦉',biome:'Снігові гори',b1:'#668ba8',b2:'#263b55',sigil:'✦',weight:2},
-{id:'spino',name:'Спинозавр',level:450,rarity:'Епічна',color:'#e07852',atk:145,hp:390,emoji:'🦖',biome:'Річки',b1:'#914b3d',b2:'#3a2024',sigil:'✦',weight:2},
-{id:'stegosaurus',name:'Стегозавр',level:300,rarity:'Рідкісна',color:'#83b879',atk:85,hp:320,emoji:'🦕',biome:'Ліси',b1:'#527b4b',b2:'#243b2b',sigil:'◉',weight:3},
-{id:'tapejara',name:'Тапежара',level:320,rarity:'Рідкісна',color:'#d18cce',atk:85,hp:230,emoji:'🦅',biome:'Джунглі',b1:'#80517b',b2:'#38233d',sigil:'◉',weight:3},
-{id:'terrorbird',name:'Ужасная птица',level:300,rarity:'Рідкісна',color:'#c78d52',atk:95,hp:260,emoji:'🐦',biome:'Ліси',b1:'#81542e',b2:'#35251c',sigil:'◉',weight:3},
-{id:'therizinosaurus',name:'Теризинозавр',level:480,rarity:'Епічна',color:'#a5bd67',atk:155,hp:400,emoji:'🦖',biome:'Ліси',b1:'#61743c',b2:'#28351e',sigil:'✦',weight:2},
-{id:'thylacoleo',name:'Туликалео',level:400,rarity:'Епічна',color:'#c47b54',atk:125,hp:330,emoji:'🐅',biome:'Редвуди',b1:'#784a35',b2:'#30201b',sigil:'✦',weight:2},
-{id:'titanoboa',name:'Титанобоа',level:280,rarity:'Рідкісна',color:'#a5a34f',atk:90,hp:250,emoji:'🐍',biome:'Болота',b1:'#68652e',b2:'#2c301c',sigil:'◉',weight:3},
-{id:'titanomyrma',name:'Титано-муравей',level:220,rarity:'Незвичайна',color:'#bd8050',atk:65,hp:180,emoji:'🐜',biome:'Ліси',b1:'#80502e',b2:'#35251c',sigil:'◉',weight:4},
-{id:'titanosaur',name:'Титанозавр',level:600,rarity:'Легендарна',color:'#d8a64c',atk:200,hp:600,emoji:'🦕',biome:'Рівнини',b1:'#8a652e',b2:'#3b2b1b',sigil:'✦',weight:1},
-{id:'triceratops',name:'Трицератопс',level:350,rarity:'Рідкісна',color:'#a8a66c',atk:100,hp:330,emoji:'🦏',biome:'Рівнини',b1:'#6c6b3e',b2:'#30311f',sigil:'◉',weight:3},
-{id:'tusoteuthis',name:'Тусотеутис',level:500,rarity:'Епічна',color:'#8c6ab5',atk:160,hp:420,emoji:'🦑',biome:'Океан',b1:'#594275',b2:'#251c3b',sigil:'✦',weight:2},
-{id:'woollyrhino',name:'Шерстистый носорог',level:380,rarity:'Епічна',color:'#b5a18b',atk:120,hp:360,emoji:'🦏',biome:'Снігові гори',b1:'#766657',b2:'#342a27',sigil:'✦',weight:2},
-{id:'wyvern',name:'Виверна',level:550,rarity:'Легендарна',color:'#e58b4d',atk:190,hp:450,emoji:'🐉',biome:'Вулкан',b1:'#9a4e2e',b2:'#3d201b',sigil:'✦',weight:1.5},
-{id:'yutyrannus',name:'Ютираннус',level:420,rarity:'Епічна',color:'#c5a36b',atk:130,hp:380,emoji:'🦖',biome:'Снігові гори',b1:'#80633c',b2:'#352b20',sigil:'✦',weight:2},
-{id:'zom_dodo',name:'Зомби Додо',level:350,rarity:'Епічна',color:'#8d9b70',atk:110,hp:300,emoji:'🧟',biome:'Події',b1:'#52613d',b2:'#252d20',sigil:'✦',weight:2},
-{id:'zom_wyvern',name:'Зомби Виверна',level:500,rarity:'Легендарна',color:'#9cae77',atk:180,hp:430,emoji:'🐉',biome:'Події',b1:'#586d42',b2:'#25301e',sigil:'✦',weight:1.5},
+{id:'dilophosaur',name:'Дилофозавр',level:100,rarity:'Обычная',color:'#9aa5b1',atk:28,hp:70,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'dimetrodon',name:'Диметродон',level:180,rarity:'Необычная',color:'#20c879',atk:50,hp:160,emoji:'🦎',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'dimorphodon',name:'Диморфодон',level:120,rarity:'Обычная',color:'#9aa5b1',atk:35,hp:70,emoji:'🦇',biome:'Леса',b1:'#557b69',b2:'#1b302d',sigil:'◉',weight:30},
+{id:'dinopithecus',name:'Динопитек',level:360,rarity:'Эпическая',color:'#299cff',atk:125,hp:310,emoji:'🐒',biome:'Затерянный остров',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'diplocaulus',name:'Диплокаул',level:140,rarity:'Обычная',color:'#9aa5b1',atk:30,hp:100,emoji:'🦎',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'diplodocus',name:'Диплодок',level:300,rarity:'Эпическая',color:'#299cff',atk:80,hp:280,emoji:'🦕',biome:'Равнины',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'direbear',name:'Ужасный медведь',level:320,rarity:'Эпическая',color:'#299cff',atk:110,hp:300,emoji:'🐻',biome:'Секвойи',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'direwolf',name:'Лютоволк',level:300,rarity:'Эпическая',color:'#299cff',atk:105,hp:260,emoji:'🐺',biome:'Снежные горы',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
+{id:'dodo',name:'Додо',level:80,rarity:'Обычная',color:'#9aa5b1',atk:20,hp:50,emoji:'🐤',biome:'Пляжи',b1:'#96764c',b2:'#285c4c',sigil:'◉',weight:30},
+{id:'doedicurus',name:'Дедикурус',level:200,rarity:'Необычная',color:'#20c879',atk:55,hp:190,emoji:'🦔',biome:'Горы',b1:'#8b7654',b2:'#3b3829',sigil:'♧',weight:16},
+{id:'dunkleosteus',name:'Дунклеостей',level:340,rarity:'Эпическая',color:'#299cff',atk:115,hp:380,emoji:'🐟',biome:'Океан',b1:'#367b91',b2:'#172e4c',sigil:'♛',weight:8},
+{id:'electrophorus',name:'Электрический угорь',level:200,rarity:'Необычная',color:'#20c879',atk:60,hp:140,emoji:'🐍',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
+{id:'equus',name:'Эквус',level:180,rarity:'Необычная',color:'#20c879',atk:45,hp:150,emoji:'🐎',biome:'Равнины',b1:'#96764c',b2:'#285c4c',sigil:'♧',weight:16},
+{id:'eurypterid',name:'Евриптерид',level:180,rarity:'Необычная',color:'#20c879',atk:50,hp:130,emoji:'🦂',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
+{id:'ferox',name:'Ферокс',level:340,rarity:'Эпическая',color:'#299cff',atk:120,hp:280,emoji:'🐾',biome:'Лунный биом',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
+{id:'gallimimus',name:'Галлимим',level:180,rarity:'Необычная',color:'#20c879',atk:50,hp:140,emoji:'🦖',biome:'Равнины',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'gasbags',name:'Газбагс',level:340,rarity:'Эпическая',color:'#299cff',atk:80,hp:300,emoji:'🎈',biome:'Вымирание',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
+{id:'giganotosaurus',name:'Гиганотозавр',level:500,rarity:'Мифическая',color:'#ffb52e',atk:190,hp:420,emoji:'🦖',biome:'Горы',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
+{id:'gigantopithecus',name:'Гигантопитек',level:260,rarity:'Эпическая',color:'#299cff',atk:85,hp:240,emoji:'🦍',biome:'Секвойи',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'griffin',name:'Грифон',level:400,rarity:'Легендарная',color:'#b65cff',atk:145,hp:350,emoji:'🦅',biome:'Рагнарок',b1:'#a9cbdc',b2:'#263d60',sigil:'✧',weight:3},
+{id:'hyaenodon',name:'Гиенодон',level:260,rarity:'Эпическая',color:'#299cff',atk:85,hp:210,emoji:'🐕',biome:'Горы',b1:'#6d4d39',b2:'#241d24',sigil:'♛',weight:8},
+{id:'ichthyornis',name:'Ихтиорнис',level:120,rarity:'Обычная',color:'#9aa5b1',atk:35,hp:75,emoji:'🐦',biome:'Пляжи',b1:'#71869b',b2:'#26384b',sigil:'◉',weight:30},
+{id:'ichthyosaurus',name:'Ихтиозавр',level:180,rarity:'Необычная',color:'#20c879',atk:50,hp:160,emoji:'🐬',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
+{id:'iguanodon',name:'Игуанодон',level:220,rarity:'Необычная',color:'#20c879',atk:65,hp:190,emoji:'🦕',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'kairuku',name:'Кайруку',level:140,rarity:'Обычная',color:'#9aa5b1',atk:25,hp:100,emoji:'🐧',biome:'Снежные горы',b1:'#a9c1d0',b2:'#33465c',sigil:'◉',weight:30},
+{id:'kaprosuchus',name:'Капросух',level:280,rarity:'Эпическая',color:'#299cff',atk:95,hp:230,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
+{id:'karkinos',name:'Каркинос',level:420,rarity:'Легендарная',color:'#b65cff',atk:150,hp:390,emoji:'🦀',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
+{id:'kentrosaurus',name:'Кентрозавр',level:280,rarity:'Эпическая',color:'#299cff',atk:95,hp:240,emoji:'🦕',biome:'Равнины',b1:'#697c45',b2:'#283a29',sigil:'♛',weight:8},
+{id:'lymantria',name:'Шелкопряд',level:220,rarity:'Необычная',color:'#20c879',atk:55,hp:150,emoji:'🦋',biome:'Пустыня',b1:'#96764c',b2:'#5b3928',sigil:'♧',weight:16},
+{id:'lystrosaurus',name:'Листрозавр',level:100,rarity:'Обычная',color:'#9aa5b1',atk:15,hp:90,emoji:'🐾',biome:'Равнины',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'magmasaur',name:'Магмазавр',level:480,rarity:'Легендарная',color:'#b65cff',atk:170,hp:420,emoji:'🌋',biome:'Вулкан',b1:'#9c4b27',b2:'#421b20',sigil:'✧',weight:3},
+{id:'mammoth',name:'Мамонт',level:340,rarity:'Эпическая',color:'#299cff',atk:110,hp:350,emoji:'🦣',biome:'Снежные горы',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
+{id:'manta',name:'Манта',level:220,rarity:'Необычная',color:'#20c879',atk:65,hp:180,emoji:'🐟',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♧',weight:16},
+{id:'megalania',name:'Мегалания',level:360,rarity:'Эпическая',color:'#299cff',atk:125,hp:300,emoji:'🦎',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
+{id:'megaloceros',name:'Мегалоцерос',level:220,rarity:'Необычная',color:'#20c879',atk:60,hp:190,emoji:'🦌',biome:'Снежные горы',b1:'#a9c1d0',b2:'#33465c',sigil:'♧',weight:16},
+{id:'megalodon',name:'Мегалодон',level:360,rarity:'Эпическая',color:'#299cff',atk:125,hp:330,emoji:'🦈',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'♛',weight:8},
+{id:'megalosaurus',name:'Мегалозавр',level:380,rarity:'Эпическая',color:'#299cff',atk:135,hp:320,emoji:'🦖',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♛',weight:8},
+{id:'megatherium',name:'Мегатерий',level:340,rarity:'Эпическая',color:'#299cff',atk:115,hp:340,emoji:'🦥',biome:'Секвойи',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'mesopithecus',name:'Мезопитек',level:120,rarity:'Обычная',color:'#9aa5b1',atk:20,hp:80,emoji:'🐒',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'microraptor',name:'Микрораптор',level:180,rarity:'Необычная',color:'#20c879',atk:50,hp:120,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'moeder',name:'Модер',level:650,rarity:'Босс',color:'#ff414d',atk:264,hp:520,emoji:'🐙',biome:'Подводная арена',b1:'#277c9b',b2:'#102d50',sigil:'☠',weight:0.5},
+{id:'morellatops',name:'Мореллатопс',level:260,rarity:'Эпическая',color:'#299cff',atk:85,hp:260,emoji:'🐪',biome:'Пустыня',b1:'#96764c',b2:'#5b3928',sigil:'♛',weight:8},
+{id:'mosasaurus',name:'Мозазавр',level:500,rarity:'Мифическая',color:'#ffb52e',atk:190,hp:480,emoji:'🦎',biome:'Глубокий океан',b1:'#277c9b',b2:'#102d50',sigil:'✦',weight:1.5},
+{id:'moschops',name:'Мосхопс',level:180,rarity:'Необычная',color:'#20c879',atk:45,hp:160,emoji:'🦎',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'nameless',name:'Безымянный',level:420,rarity:'Легендарная',color:'#b65cff',atk:155,hp:350,emoji:'👹',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✧',weight:3},
+{id:'noglin',name:'Ноглин',level:420,rarity:'Легендарная',color:'#b65cff',atk:145,hp:300,emoji:'👾',biome:'Генезис 2',b1:'#49336d',b2:'#101d3d',sigil:'✧',weight:3},
+{id:'onyc',name:'Оник',level:220,rarity:'Необычная',color:'#20c879',atk:65,hp:150,emoji:'🦇',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♧',weight:16},
+{id:'otter',name:'Выдра',level:140,rarity:'Обычная',color:'#9aa5b1',atk:20,hp:100,emoji:'🦦',biome:'Реки',b1:'#578b70',b2:'#203c36',sigil:'◉',weight:30},
+{id:'oviraptor',name:'Овираптор',level:160,rarity:'Необычная',color:'#20c879',atk:40,hp:120,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'ovis',name:'Овис',level:140,rarity:'Обычная',color:'#9aa5b1',atk:20,hp:110,emoji:'🐑',biome:'Горы',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'pachy',name:'Пахицефалозавр',level:180,rarity:'Необычная',color:'#20c879',atk:55,hp:160,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'pachyrhinosaurus',name:'Пахиринозавр',level:240,rarity:'Эпическая',color:'#299cff',atk:80,hp:230,emoji:'🦕',biome:'Равнины',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'paracer',name:'Парацератерий',level:320,rarity:'Эпическая',color:'#299cff',atk:100,hp:320,emoji:'🦕',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
+{id:'parasaur',name:'Паразавр',level:140,rarity:'Обычная',color:'#9aa5b1',atk:35,hp:130,emoji:'🦕',biome:'Пляжи',b1:'#527a4b',b2:'#1c342b',sigil:'◉',weight:30},
+{id:'pegomastax',name:'Пегомастакс',level:160,rarity:'Необычная',color:'#20c879',atk:45,hp:110,emoji:'🦎',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'pelagornis',name:'Пелагорнис',level:180,rarity:'Необычная',color:'#20c879',atk:45,hp:140,emoji:'🐦',biome:'Узбережжя',b1:'#71869b',b2:'#26384b',sigil:'♧',weight:16},
+{id:'phiomia',name:'Фиомия',level:120,rarity:'Обычная',color:'#9aa5b1',atk:25,hp:120,emoji:'🐗',biome:'Равнины',b1:'#96764c',b2:'#285c4c',sigil:'◉',weight:30},
+{id:'piranha',name:'Пиранья',level:120,rarity:'Обычная',color:'#9aa5b1',atk:35,hp:65,emoji:'🐟',biome:'Реки',b1:'#277c9b',b2:'#102d50',sigil:'◉',weight:30},
+{id:'plesiosaur',name:'Плезиозавр',level:420,rarity:'Легендарная',color:'#b65cff',atk:150,hp:400,emoji:'🦕',biome:'Океан',b1:'#277c9b',b2:'#102d50',sigil:'✧',weight:3},
+{id:'procoptodon',name:'Прокоптодон',level:280,rarity:'Эпическая',color:'#299cff',atk:85,hp:240,emoji:'🦘',biome:'Равнины',b1:'#96764c',b2:'#285c4c',sigil:'♛',weight:8},
+{id:'pteranodon',name:'Птеранодон',level:220,rarity:'Необычная',color:'#20c879',atk:60,hp:170,emoji:'🦅',biome:'Узбережжя',b1:'#71869b',b2:'#26384b',sigil:'♧',weight:16},
+{id:'pulmonoscorpius',name:'Скорпион',level:220,rarity:'Необычная',color:'#20c879',atk:70,hp:180,emoji:'🦂',biome:'Пещеры',b1:'#49336d',b2:'#101d3d',sigil:'♧',weight:16},
+{id:'purlovia',name:'Пурловия',level:260,rarity:'Эпическая',color:'#299cff',atk:85,hp:240,emoji:'🦡',biome:'Снежные горы',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
+{id:'quetzal',name:'Кетцаль',level:480,rarity:'Легендарная',color:'#b65cff',atk:160,hp:420,emoji:'🦅',biome:'Горы',b1:'#71869b',b2:'#26384b',sigil:'✧',weight:3},
+{id:'raptor',name:'Раптор',level:220,rarity:'Необычная',color:'#20c879',atk:70,hp:170,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♧',weight:16},
+{id:'ravager',name:'Опустошитель',level:340,rarity:'Эпическая',color:'#299cff',atk:115,hp:290,emoji:'🐺',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♛',weight:8},
+{id:'reaperking',name:'Король Жнец',level:520,rarity:'Мифическая',color:'#ffb52e',atk:185,hp:450,emoji:'👹',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'✦',weight:1.5},
+{id:'rex',name:'Тиранозавр',level:500,rarity:'Мифическая',color:'#ffb52e',atk:190,hp:440,emoji:'🦖',biome:'Горы',b1:'#6d4d39',b2:'#241d24',sigil:'✦',weight:1.5},
+{id:'rollrat',name:'Кротокрыс',level:380,rarity:'Эпическая',color:'#299cff',atk:130,hp:340,emoji:'🐀',biome:'Аберація',b1:'#145d70',b2:'#171b49',sigil:'♛',weight:8},
+{id:'sabertooth',name:'Саблезуб',level:260,rarity:'Эпическая',color:'#299cff',atk:90,hp:230,emoji:'🐅',biome:'Снежные горы',b1:'#a9c1d0',b2:'#33465c',sigil:'♛',weight:8},
+{id:'sarco',name:'Саркозух',level:280,rarity:'Эпическая',color:'#299cff',atk:95,hp:260,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'♛',weight:8},
+{id:'seeker',name:'Искатель',level:300,rarity:'Редкая',color:'#8b72c8',atk:90,hp:240,emoji:'👾',biome:'Космос',b1:'#44305e',b2:'#171326',sigil:'✦',weight:2},
+{id:'shadowmane',name:'Теневой лев',level:580,rarity:'Эпическая',color:'#9b5de5',atk:170,hp:420,emoji:'🦁',biome:'Едем',b1:'#51316d',b2:'#21152f',sigil:'✦',weight:1.5},
+{id:'shinehorn',name:'Светорог',level:250,rarity:'Редкая',color:'#8bd3dd',atk:65,hp:210,emoji:'🦌',biome:'Аберрація',b1:'#376a75',b2:'#172f3b',sigil:'◉',weight:3},
+{id:'sinomacrops',name:'Синомакропс',level:280,rarity:'Редкая',color:'#d6a6ef',atk:70,hp:220,emoji:'🦇',biome:'Острів',b1:'#76518c',b2:'#30203d',sigil:'◉',weight:3},
+{id:'snowowl',name:'Снежная сова',level:420,rarity:'Эпическая',color:'#b9d9ed',atk:130,hp:340,emoji:'🦉',biome:'Снежные горы',b1:'#668ba8',b2:'#263b55',sigil:'✦',weight:2},
+{id:'spino',name:'Спинозавр',level:450,rarity:'Эпическая',color:'#e07852',atk:145,hp:390,emoji:'🦖',biome:'Реки',b1:'#914b3d',b2:'#3a2024',sigil:'✦',weight:2},
+{id:'stegosaurus',name:'Стегозавр',level:300,rarity:'Редкая',color:'#83b879',atk:85,hp:320,emoji:'🦕',biome:'Леса',b1:'#527b4b',b2:'#243b2b',sigil:'◉',weight:3},
+{id:'tapejara',name:'Тапежара',level:320,rarity:'Редкая',color:'#d18cce',atk:85,hp:230,emoji:'🦅',biome:'Джунглі',b1:'#80517b',b2:'#38233d',sigil:'◉',weight:3},
+{id:'terrorbird',name:'Ужасная птица',level:300,rarity:'Редкая',color:'#c78d52',atk:95,hp:260,emoji:'🐦',biome:'Леса',b1:'#81542e',b2:'#35251c',sigil:'◉',weight:3},
+{id:'therizinosaurus',name:'Теризинозавр',level:480,rarity:'Эпическая',color:'#a5bd67',atk:155,hp:400,emoji:'🦖',biome:'Леса',b1:'#61743c',b2:'#28351e',sigil:'✦',weight:2},
+{id:'thylacoleo',name:'Туликалео',level:400,rarity:'Эпическая',color:'#c47b54',atk:125,hp:330,emoji:'🐅',biome:'Редвуди',b1:'#784a35',b2:'#30201b',sigil:'✦',weight:2},
+{id:'titanoboa',name:'Титанобоа',level:280,rarity:'Редкая',color:'#a5a34f',atk:90,hp:250,emoji:'🐍',biome:'Болота',b1:'#68652e',b2:'#2c301c',sigil:'◉',weight:3},
+{id:'titanomyrma',name:'Титано-муравей',level:220,rarity:'Необычная',color:'#bd8050',atk:65,hp:180,emoji:'🐜',biome:'Леса',b1:'#80502e',b2:'#35251c',sigil:'◉',weight:4},
+{id:'titanosaur',name:'Титанозавр',level:600,rarity:'Легендарная',color:'#d8a64c',atk:200,hp:600,emoji:'🦕',biome:'Равнины',b1:'#8a652e',b2:'#3b2b1b',sigil:'✦',weight:1},
+{id:'triceratops',name:'Трицератопс',level:350,rarity:'Редкая',color:'#a8a66c',atk:100,hp:330,emoji:'🦏',biome:'Равнины',b1:'#6c6b3e',b2:'#30311f',sigil:'◉',weight:3},
+{id:'tusoteuthis',name:'Тусотеутис',level:500,rarity:'Эпическая',color:'#8c6ab5',atk:160,hp:420,emoji:'🦑',biome:'Океан',b1:'#594275',b2:'#251c3b',sigil:'✦',weight:2},
+{id:'woollyrhino',name:'Шерстистый носорог',level:380,rarity:'Эпическая',color:'#b5a18b',atk:120,hp:360,emoji:'🦏',biome:'Снежные горы',b1:'#766657',b2:'#342a27',sigil:'✦',weight:2},
+{id:'wyvern',name:'Виверна',level:550,rarity:'Легендарная',color:'#e58b4d',atk:190,hp:450,emoji:'🐉',biome:'Вулкан',b1:'#9a4e2e',b2:'#3d201b',sigil:'✦',weight:1.5},
+{id:'yutyrannus',name:'Ютираннус',level:420,rarity:'Эпическая',color:'#c5a36b',atk:130,hp:380,emoji:'🦖',biome:'Снежные горы',b1:'#80633c',b2:'#352b20',sigil:'✦',weight:2},
+{id:'zom_dodo',name:'Зомби Додо',level:350,rarity:'Эпическая',color:'#8d9b70',atk:110,hp:300,emoji:'🧟',biome:'Події',b1:'#52613d',b2:'#252d20',sigil:'✦',weight:2},
+{id:'zom_wyvern',name:'Зомби Виверна',level:500,rarity:'Легендарная',color:'#9cae77',atk:180,hp:430,emoji:'🐉',biome:'Події',b1:'#586d42',b2:'#25301e',sigil:'✦',weight:1.5},
 {id:'iceworm',name:'Ледяной червь',level:400,rarity:'Эпическая',color:'#299cff',atk:120,hp:350,emoji:'🐛',biome:'Снежные горы',b1:'#a9cbdc',b2:'#263d60',sigil:'✦',weight:10},
-{id:'daeodon',name:'Деодон',level:380,rarity:'Епічна',color:'#c58b70',atk:115,hp:370,emoji:'🐗',biome:'Ліси',b1:'#80533e',b2:'#35231f',sigil:'✦',weight:2},
-{id:'cnidaria',name:'Книдария',level:220,rarity:'Незвичайна',color:'#8c78c9',atk:75,hp:190,emoji:'🪼',biome:'Океан',b1:'#594b85',b2:'#251e3c',sigil:'◉',weight:4},
-{id:'dungbeetle',name:'Навозный жук',level:180,rarity:'Звичайна',color:'#9b8058',atk:30,hp:130,emoji:'🪲',biome:'Печери',b1:'#685438',b2:'#30271d',sigil:'◉',weight:5},
-{id:'deinonychus',name:'Дейноних',level:420,rarity:'Епічна',color:'#c77a55',atk:140,hp:330,emoji:'🦖',biome:'Долини',b1:'#854c36',b2:'#38221d',sigil:'✦',weight:2},
-{id:'desmodus',name:'Десмод',level:480,rarity:'Епічна',color:'#a65b78',atk:150,hp:360,emoji:'🦇',biome:'Печери',b1:'#713b59',b2:'#301d30',sigil:'✦',weight:2},
-{id:'deathworm',name:'Червь смерти',level:500,rarity:'Легендарна',color:'#d6a34d',atk:185,hp:470,emoji:'🐛',biome:'Пустеля',b1:'#90652e',b2:'#3d2b1a',sigil:'✦',weight:1.5},
-{id:'enforcer',name:'Енфорсер',level:420,rarity:'Епічна',color:'#6fc6d6',atk:135,hp:350,emoji:'🤖',biome:'Місто',b1:'#397b8c',b2:'#1b3442',sigil:'✦',weight:2},
-{id:'featherlight',name:'Яснокрыл',level:250,rarity:'Рідкісна',color:'#e6c77c',atk:55,hp:200,emoji:'🐦',biome:'Аберрація',b1:'#947b42',b2:'#3e3421',sigil:'◉',weight:3},
-{id:'fenrir',name:'Фенрир',level:580,rarity:'Легендарна',color:'#9bc8e8',atk:195,hp:460,emoji:'🐺',biome:'Фйордур',b1:'#527b9c',b2:'#202f48',sigil:'✦',weight:1.5},
-{id:'fjordhawk',name:'Фьордхавк',level:300,rarity:'Рідкісна',color:'#c5d4dc',atk:75,hp:220,emoji:'🦅',biome:'Фйордур',b1:'#718b9c',b2:'#293b4c',sigil:'◉',weight:3},
-{id:'gacha',name:'Гача',level:420,rarity:'Епічна',color:'#9c82c9',atk:100,hp:390,emoji:'🦥',biome:'Снігові ліси',b1:'#68558d',b2:'#30243e',sigil:'✦',weight:2},
-{id:'giantbee',name:'Гигантская пчела',level:280,rarity:'Рідкісна',color:'#e4b84d',atk:85,hp:230,emoji:'🐝',biome:'Ліси',b1:'#92732e',b2:'#3d301c',sigil:'◉',weight:3},
-{id:'glowtail',name:'Лучехвост',level:240,rarity:'Рідкісна',color:'#9ce5c1',atk:60,hp:200,emoji:'🦎',biome:'Аберрація',b1:'#4c9977',b2:'#1e4439',sigil:'◉',weight:3},
-{id:'hesperornis',name:'Гесперорнис',level:200,rarity:'Незвичайна',color:'#b7c8d5',atk:50,hp:170,emoji:'🐧',biome:'Озера',b1:'#657f91',b2:'#293b4a',sigil:'◉',weight:4},
-{id:'jugbug',name:'Навозный жук',level:220,rarity:'Незвичайна',color:'#b6a56d',atk:45,hp:180,emoji:'🪲',biome:'Пустеля',b1:'#817344',b2:'#38321f',sigil:'◉',weight:4},
-{id:'leedsichthys',name:'Лидсихтис',level:500,rarity:'Епічна',color:'#719eb8',atk:150,hp:480,emoji:'🐋',biome:'Океан',b1:'#416e8a',b2:'#1b3448',sigil:'✦',weight:2},
-{id:'liopleurodon',name:'Лиоплевродон',level:420,rarity:'Епічна',color:'#6fc4c1',atk:130,hp:350,emoji:'🦕',biome:'Океан',b1:'#397e7d',b2:'#1b3a3b',sigil:'✦',weight:2},
-{id:'maewing',name:'Мейвинг',level:380,rarity:'Епічна',color:'#d8a9bd',atk:100,hp:330,emoji:'🦆',biome:'Едем',b1:'#94677e',b2:'#402b3b',sigil:'✦',weight:2},
-{id:'managarmr',name:'Манагармр',level:520,rarity:'Легендарна',color:'#8bc8e8',atk:180,hp:440,emoji:'🐉',biome:'Снігові гори',b1:'#4e83a8',b2:'#20334d',sigil:'✦',weight:1.5},
-{id:'mantis',name:'Богомол',level:380,rarity:'Епічна',color:'#b1a85b',atk:125,hp:310,emoji:'🦗',biome:'Пустеля',b1:'#77713b',b2:'#34321e',sigil:'✦',weight:2},
-{id:'megachelon',name:'Мегахелон',level:550,rarity:'Легендарна',color:'#7eb9a1',atk:160,hp:600,emoji:'🐢',biome:'Океан',b1:'#477b68',b2:'#203d36',sigil:'✦',weight:1.5},
-{id:'phoenix',name:'Феникс',level:550,rarity:'Легендарна',color:'#f0a34d',atk:190,hp:420,emoji:'🔥',biome:'Пустеля',b1:'#a75b2d',b2:'#48231b',sigil:'✦',weight:1.5},
-{id:'rhyniognatha',name:'Риниогната',level:550,rarity:'Легендарна',color:'#9b8b58',atk:190,hp:450,emoji:'🪰',biome:'Болота',b1:'#6c6038',b2:'#302c1e',sigil:'✦',weight:1.5},
-{id:'rockdrake',name:'Рок-дрейк',level:520,rarity:'Легендарна',color:'#9c7acb',atk:180,hp:440,emoji:'🐲',biome:'Аберрація',b1:'#624b8c',b2:'#2b203e',sigil:'✦',weight:1.5},
-{id:'alpha_raptor',name:'Альфа Раптор',level:500,rarity:'Легендарна',color:'#e45c45',atk:180,hp:430,emoji:'🦖',biome:'Острів',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
-{id:'alpha_carno',name:'Альфа Карнотавр',level:520,rarity:'Легендарна',color:'#e45c45',atk:190,hp:460,emoji:'🦖',biome:'Острів',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
-{id:'alpha_rex',name:'Альфа Рекс',level:580,rarity:'Міфічна',color:'#ed5545',atk:220,hp:600,emoji:'🦖',biome:'Острів',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_megalodon',name:'Альфа Мегалодон',level:520,rarity:'Легендарна',color:'#e45c45',atk:185,hp:470,emoji:'🦈',biome:'Океан',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
-{id:'alpha_mosasaur',name:'Альфа Мозазавр',level:580,rarity:'Міфічна',color:'#ed5545',atk:220,hp:600,emoji:'🦈',biome:'Океан',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_tusoteuthis',name:'Альфа Тусотеутис',level:570,rarity:'Міфічна',color:'#ed5545',atk:215,hp:580,emoji:'🦑',biome:'Океан',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_leedsichthys',name:'Альфа Лидсихтис',level:500,rarity:'Легендарна',color:'#e45c45',atk:160,hp:550,emoji:'🐋',biome:'Океан',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
-{id:'alpha_deathworm',name:'Альфа Червь смерти',level:580,rarity:'Міфічна',color:'#ed5545',atk:220,hp:570,emoji:'🐛',biome:'Пустеля',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_karkinos',name:'Альфа Каркинос',level:550,rarity:'Легендарна',color:'#e45c45',atk:190,hp:520,emoji:'🦀',biome:'Аберрація',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
-{id:'alpha_basilisk',name:'Альфа Василиск',level:580,rarity:'Міфічна',color:'#ed5545',atk:220,hp:570,emoji:'🐍',biome:'Аберрація',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_reaper',name:'Альфа Король Жнець',level:600,rarity:'Міфічна',color:'#ed5545',atk:230,hp:620,emoji:'👹',biome:'Аберрація',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_xtrike',name:'Альфа X-Трицератопс',level:550,rarity:'Легендарна',color:'#e45c45',atk:190,hp:500,emoji:'🦏',biome:'Genesis',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
-{id:'alpha_firewyvern',name:'Альфа Огненная Виверна',level:600,rarity:'Міфічна',color:'#ed5545',atk:230,hp:580,emoji:'🐉',biome:'Вулкан',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'alpha_bloodwyvern',name:'Альфа Кровавая Кристальная Виверна',level:600,rarity:'Міфічна',color:'#ed5545',atk:230,hp:590,emoji:'🐉',biome:'Кришталеві острови',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
-{id:'dragon_boss',name:'Дракон',level:600,rarity:'Міфічна',color:'#e78b45',atk:288,hp:650,emoji:'🐲',biome:'Арена босів',b1:'#9b512e',b2:'#421f1a',sigil:'✦',weight:1},
-{id:'megapithecus',name:'Мегапитек',level:600,rarity:'Міфічна',color:'#a78bd1',atk:276,hp:700,emoji:'🦍',biome:'Арена босів',b1:'#684e91',b2:'#30203e',sigil:'✦',weight:1},
-{id:'overseer',name:'Наглядач',level:600,rarity:'Міфічна',color:'#83c9e8',atk:300,hp:650,emoji:'🤖',biome:'Термінал',b1:'#477b9b',b2:'#1c3448',sigil:'✦',weight:1},
-{id:'manticore',name:'Мантикора',level:600,rarity:'Міфічна',color:'#d6a34d',atk:288,hp:650,emoji:'🦂',biome:'Арена босів',b1:'#90652e',b2:'#3d2b1a',sigil:'✦',weight:1},
-{id:'king_titan',name:'Король Титан',level:600,rarity:'Міфічна',color:'#a7a7a7',atk:336,hp:900,emoji:'👑',biome:'Екстинкція',b1:'#626262',b2:'#292929',sigil:'✦',weight:0.5},
-{id:'rockwell',name:'Роквелл',level:600,rarity:'Міфічна',color:'#a66bd1',atk:324,hp:800,emoji:'👾',biome:'Аберрація',b1:'#70428e',b2:'#301b42',sigil:'✦',weight:0.5},
-{id:'tek_stryder',name:'Тек Страйдер',level:580,rarity:'Легендарна',color:'#72c9d8',atk:180,hp:520,emoji:'🤖',biome:'Едем',b1:'#397b8c',b2:'#1b3442',sigil:'✦',weight:1.5},
-{id:'voidwyrm',name:'Порождённая Бездной виверна',level:550,rarity:'Легендарна',color:'#8d83d8',atk:190,hp:460,emoji:'🐉',biome:'Космос',b1:'#554b91',b2:'#241e42',sigil:'✦',weight:1.5},
-{id:'velonasaur',name:'Велоназавр',level:450,rarity:'Епічна',color:'#c17b63',atk:150,hp:380,emoji:'🦖',biome:'Екстинкція',b1:'#824b3d',b2:'#38221e',sigil:'✦',weight:2},
-{id:'tropeognathus',name:'Тропеогнат',level:420,rarity:'Епічна',color:'#78b8d4',atk:125,hp:320,emoji:'🦅',biome:'Кришталеві острови',b1:'#467b98',b2:'#1e3548',sigil:'✦',weight:2},
-{id:'thornydragon',name:'Шипастый дракон',level:380,rarity:'Епічна',color:'#b78b58',atk:120,hp:350,emoji:'🦎',biome:'Пустеля',b1:'#795a35',b2:'#35271d',sigil:'✦',weight:2},
-{id:'troodon',name:'Троодон',level:280,rarity:'Рідкісна',color:'#9aaf79',atk:90,hp:230,emoji:'🦖',biome:'Ліси',b1:'#596b42',b2:'#26321f',sigil:'◉',weight:3},
-{id:'vulture',name:'Гриф',level:220,rarity:'Незвичайна',color:'#a99a82',atk:55,hp:180,emoji:'🦅',biome:'Пустеля',b1:'#75654d',b2:'#342a20',sigil:'◉',weight:4},
+{id:'daeodon',name:'Деодон',level:380,rarity:'Эпическая',color:'#c58b70',atk:115,hp:370,emoji:'🐗',biome:'Леса',b1:'#80533e',b2:'#35231f',sigil:'✦',weight:2},
+{id:'cnidaria',name:'Книдария',level:220,rarity:'Необычная',color:'#8c78c9',atk:75,hp:190,emoji:'🪼',biome:'Океан',b1:'#594b85',b2:'#251e3c',sigil:'◉',weight:4},
+{id:'dungbeetle',name:'Навозный жук',level:180,rarity:'Обычная',color:'#9b8058',atk:30,hp:130,emoji:'🪲',biome:'Пещеры',b1:'#685438',b2:'#30271d',sigil:'◉',weight:5},
+{id:'deinonychus',name:'Дейноних',level:420,rarity:'Эпическая',color:'#c77a55',atk:140,hp:330,emoji:'🦖',biome:'Долини',b1:'#854c36',b2:'#38221d',sigil:'✦',weight:2},
+{id:'desmodus',name:'Десмод',level:480,rarity:'Эпическая',color:'#a65b78',atk:150,hp:360,emoji:'🦇',biome:'Пещеры',b1:'#713b59',b2:'#301d30',sigil:'✦',weight:2},
+{id:'deathworm',name:'Червь смерти',level:500,rarity:'Легендарная',color:'#d6a34d',atk:185,hp:470,emoji:'🐛',biome:'Пустыня',b1:'#90652e',b2:'#3d2b1a',sigil:'✦',weight:1.5},
+{id:'enforcer',name:'Енфорсер',level:420,rarity:'Эпическая',color:'#6fc6d6',atk:135,hp:350,emoji:'🤖',biome:'Місто',b1:'#397b8c',b2:'#1b3442',sigil:'✦',weight:2},
+{id:'featherlight',name:'Яснокрыл',level:250,rarity:'Редкая',color:'#e6c77c',atk:55,hp:200,emoji:'🐦',biome:'Аберрація',b1:'#947b42',b2:'#3e3421',sigil:'◉',weight:3},
+{id:'fenrir',name:'Фенрир',level:580,rarity:'Легендарная',color:'#9bc8e8',atk:195,hp:460,emoji:'🐺',biome:'Фйордур',b1:'#527b9c',b2:'#202f48',sigil:'✦',weight:1.5},
+{id:'fjordhawk',name:'Фьордхавк',level:300,rarity:'Редкая',color:'#c5d4dc',atk:75,hp:220,emoji:'🦅',biome:'Фйордур',b1:'#718b9c',b2:'#293b4c',sigil:'◉',weight:3},
+{id:'gacha',name:'Гача',level:420,rarity:'Эпическая',color:'#9c82c9',atk:100,hp:390,emoji:'🦥',biome:'Снігові ліси',b1:'#68558d',b2:'#30243e',sigil:'✦',weight:2},
+{id:'giantbee',name:'Гигантская пчела',level:280,rarity:'Редкая',color:'#e4b84d',atk:85,hp:230,emoji:'🐝',biome:'Леса',b1:'#92732e',b2:'#3d301c',sigil:'◉',weight:3},
+{id:'glowtail',name:'Лучехвост',level:240,rarity:'Редкая',color:'#9ce5c1',atk:60,hp:200,emoji:'🦎',biome:'Аберрація',b1:'#4c9977',b2:'#1e4439',sigil:'◉',weight:3},
+{id:'hesperornis',name:'Гесперорнис',level:200,rarity:'Необычная',color:'#b7c8d5',atk:50,hp:170,emoji:'🐧',biome:'Озера',b1:'#657f91',b2:'#293b4a',sigil:'◉',weight:4},
+{id:'jugbug',name:'Навозный жук',level:220,rarity:'Необычная',color:'#b6a56d',atk:45,hp:180,emoji:'🪲',biome:'Пустыня',b1:'#817344',b2:'#38321f',sigil:'◉',weight:4},
+{id:'leedsichthys',name:'Лидсихтис',level:500,rarity:'Эпическая',color:'#719eb8',atk:150,hp:480,emoji:'🐋',biome:'Океан',b1:'#416e8a',b2:'#1b3448',sigil:'✦',weight:2},
+{id:'liopleurodon',name:'Лиоплевродон',level:420,rarity:'Эпическая',color:'#6fc4c1',atk:130,hp:350,emoji:'🦕',biome:'Океан',b1:'#397e7d',b2:'#1b3a3b',sigil:'✦',weight:2},
+{id:'maewing',name:'Мейвинг',level:380,rarity:'Эпическая',color:'#d8a9bd',atk:100,hp:330,emoji:'🦆',biome:'Едем',b1:'#94677e',b2:'#402b3b',sigil:'✦',weight:2},
+{id:'managarmr',name:'Манагармр',level:520,rarity:'Легендарная',color:'#8bc8e8',atk:180,hp:440,emoji:'🐉',biome:'Снежные горы',b1:'#4e83a8',b2:'#20334d',sigil:'✦',weight:1.5},
+{id:'mantis',name:'Богомол',level:380,rarity:'Эпическая',color:'#b1a85b',atk:125,hp:310,emoji:'🦗',biome:'Пустыня',b1:'#77713b',b2:'#34321e',sigil:'✦',weight:2},
+{id:'megachelon',name:'Мегахелон',level:550,rarity:'Легендарная',color:'#7eb9a1',atk:160,hp:600,emoji:'🐢',biome:'Океан',b1:'#477b68',b2:'#203d36',sigil:'✦',weight:1.5},
+{id:'phoenix',name:'Феникс',level:550,rarity:'Легендарная',color:'#f0a34d',atk:190,hp:420,emoji:'🔥',biome:'Пустыня',b1:'#a75b2d',b2:'#48231b',sigil:'✦',weight:1.5},
+{id:'rhyniognatha',name:'Риниогната',level:550,rarity:'Легендарная',color:'#9b8b58',atk:190,hp:450,emoji:'🪰',biome:'Болота',b1:'#6c6038',b2:'#302c1e',sigil:'✦',weight:1.5},
+{id:'rockdrake',name:'Рок-дрейк',level:520,rarity:'Легендарная',color:'#9c7acb',atk:180,hp:440,emoji:'🐲',biome:'Аберрація',b1:'#624b8c',b2:'#2b203e',sigil:'✦',weight:1.5},
+{id:'alpha_raptor',name:'Альфа Раптор',level:500,rarity:'Легендарная',color:'#e45c45',atk:180,hp:430,emoji:'🦖',biome:'Острів',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
+{id:'alpha_carno',name:'Альфа Карнотавр',level:520,rarity:'Легендарная',color:'#e45c45',atk:190,hp:460,emoji:'🦖',biome:'Острів',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
+{id:'alpha_rex',name:'Альфа Рекс',level:580,rarity:'Мифическая',color:'#ed5545',atk:220,hp:600,emoji:'🦖',biome:'Острів',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_megalodon',name:'Альфа Мегалодон',level:520,rarity:'Легендарная',color:'#e45c45',atk:185,hp:470,emoji:'🦈',biome:'Океан',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
+{id:'alpha_mosasaur',name:'Альфа Мозазавр',level:580,rarity:'Мифическая',color:'#ed5545',atk:220,hp:600,emoji:'🦈',biome:'Океан',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_tusoteuthis',name:'Альфа Тусотеутис',level:570,rarity:'Мифическая',color:'#ed5545',atk:215,hp:580,emoji:'🦑',biome:'Океан',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_leedsichthys',name:'Альфа Лидсихтис',level:500,rarity:'Легендарная',color:'#e45c45',atk:160,hp:550,emoji:'🐋',biome:'Океан',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
+{id:'alpha_deathworm',name:'Альфа Червь смерти',level:580,rarity:'Мифическая',color:'#ed5545',atk:220,hp:570,emoji:'🐛',biome:'Пустыня',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_karkinos',name:'Альфа Каркинос',level:550,rarity:'Легендарная',color:'#e45c45',atk:190,hp:520,emoji:'🦀',biome:'Аберрація',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
+{id:'alpha_basilisk',name:'Альфа Василиск',level:580,rarity:'Мифическая',color:'#ed5545',atk:220,hp:570,emoji:'🐍',biome:'Аберрація',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_reaper',name:'Альфа Король Жнець',level:600,rarity:'Мифическая',color:'#ed5545',atk:230,hp:620,emoji:'👹',biome:'Аберрація',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_xtrike',name:'Альфа X-Трицератопс',level:550,rarity:'Легендарная',color:'#e45c45',atk:190,hp:500,emoji:'🦏',biome:'Genesis',b1:'#963d32',b2:'#3d1c20',sigil:'✦',weight:1.5},
+{id:'alpha_firewyvern',name:'Альфа Огненная Виверна',level:600,rarity:'Мифическая',color:'#ed5545',atk:230,hp:580,emoji:'🐉',biome:'Вулкан',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'alpha_bloodwyvern',name:'Альфа Кровавая Кристальная Виверна',level:600,rarity:'Мифическая',color:'#ed5545',atk:230,hp:590,emoji:'🐉',biome:'Кришталеві острови',b1:'#a33b32',b2:'#42191e',sigil:'✦',weight:1},
+{id:'dragon_boss',name:'Дракон',level:600,rarity:'Мифическая',color:'#e78b45',atk:288,hp:650,emoji:'🐲',biome:'Арена босів',b1:'#9b512e',b2:'#421f1a',sigil:'✦',weight:1},
+{id:'megapithecus',name:'Мегапитек',level:600,rarity:'Мифическая',color:'#a78bd1',atk:276,hp:700,emoji:'🦍',biome:'Арена босів',b1:'#684e91',b2:'#30203e',sigil:'✦',weight:1},
+{id:'overseer',name:'Наглядач',level:600,rarity:'Мифическая',color:'#83c9e8',atk:300,hp:650,emoji:'🤖',biome:'Термінал',b1:'#477b9b',b2:'#1c3448',sigil:'✦',weight:1},
+{id:'manticore',name:'Мантикора',level:600,rarity:'Мифическая',color:'#d6a34d',atk:288,hp:650,emoji:'🦂',biome:'Арена босів',b1:'#90652e',b2:'#3d2b1a',sigil:'✦',weight:1},
+{id:'king_titan',name:'Король Титан',level:600,rarity:'Мифическая',color:'#a7a7a7',atk:336,hp:900,emoji:'👑',biome:'Екстинкція',b1:'#626262',b2:'#292929',sigil:'✦',weight:0.5},
+{id:'rockwell',name:'Роквелл',level:600,rarity:'Мифическая',color:'#a66bd1',atk:324,hp:800,emoji:'👾',biome:'Аберрація',b1:'#70428e',b2:'#301b42',sigil:'✦',weight:0.5},
+{id:'tek_stryder',name:'Тек Страйдер',level:580,rarity:'Легендарная',color:'#72c9d8',atk:180,hp:520,emoji:'🤖',biome:'Едем',b1:'#397b8c',b2:'#1b3442',sigil:'✦',weight:1.5},
+{id:'voidwyrm',name:'Порождённая Бездной виверна',level:550,rarity:'Легендарная',color:'#8d83d8',atk:190,hp:460,emoji:'🐉',biome:'Космос',b1:'#554b91',b2:'#241e42',sigil:'✦',weight:1.5},
+{id:'velonasaur',name:'Велоназавр',level:450,rarity:'Эпическая',color:'#c17b63',atk:150,hp:380,emoji:'🦖',biome:'Екстинкція',b1:'#824b3d',b2:'#38221e',sigil:'✦',weight:2},
+{id:'tropeognathus',name:'Тропеогнат',level:420,rarity:'Эпическая',color:'#78b8d4',atk:125,hp:320,emoji:'🦅',biome:'Кришталеві острови',b1:'#467b98',b2:'#1e3548',sigil:'✦',weight:2},
+{id:'thornydragon',name:'Шипастый дракон',level:380,rarity:'Эпическая',color:'#b78b58',atk:120,hp:350,emoji:'🦎',biome:'Пустыня',b1:'#795a35',b2:'#35271d',sigil:'✦',weight:2},
+{id:'troodon',name:'Троодон',level:280,rarity:'Редкая',color:'#9aaf79',atk:90,hp:230,emoji:'🦖',biome:'Леса',b1:'#596b42',b2:'#26321f',sigil:'◉',weight:3},
+{id:'vulture',name:'Гриф',level:220,rarity:'Необычная',color:'#a99a82',atk:55,hp:180,emoji:'🦅',biome:'Пустыня',b1:'#75654d',b2:'#342a20',sigil:'◉',weight:4},
 ,
-{id:'lamprey',name:'Минога',level:200,rarity:'Незвичайна',color:'#a66b8a',atk:60,hp:160,emoji:'🐍',biome:'Аберрація',b1:'#75445f',b2:'#352033',sigil:'◉',weight:4},
-{id:'leech',name:'Пиявка',level:160,rarity:'Звичайна',color:'#9b765c',atk:35,hp:130,emoji:'🪱',biome:'Болота',b1:'#684b37',b2:'#30231d',sigil:'◉',weight:5},
-{id:'reaperqueen',name:'Королева Жнець',level:580,rarity:'Легендарна',color:'#a66bd1',atk:200,hp:520,emoji:'👹',biome:'Аберрація',b1:'#70428e',b2:'#301b42',sigil:'✦',weight:1.5},
-{id:'summoner',name:'Призыватель',level:420,rarity:'Епічна',color:'#a77bd1',atk:140,hp:350,emoji:'👾',biome:'Аберрація',b1:'#68478b',b2:'#2d1d40',sigil:'✦',weight:2},
-{id:'fasolasuchus',name:'Фазолазух',level:480,rarity:'Епічна',color:'#c58b54',atk:155,hp:410,emoji:'🐊',biome:'Пустеля',b1:'#805332',b2:'#38251c',sigil:'✦',weight:2},
-{id:'gigantoraptor',name:'Гигантораптор',level:460,rarity:'Епічна',color:'#c9a56c',atk:145,hp:390,emoji:'🦖',biome:'Ліси',b1:'#82643e',b2:'#392b20',sigil:'✦',weight:2},
-{id:'yi_ling',name:'И Лин',level:350,rarity:'Рідкісна',color:'#9c8ac7',atk:105,hp:270,emoji:'🦎',biome:'Гори',b1:'#62517f',b2:'#30263e',sigil:'◉',weight:3},
-{id:'shastasaurus',name:'Шастазавр',level:520,rarity:'Легендарна',color:'#62b8d0',atk:185,hp:510,emoji:'🐋',biome:'Океан',b1:'#367b91',b2:'#193744',sigil:'✦',weight:1.5},
-{id:'oasisaur',name:'Оазизавр',level:550,rarity:'Легендарна',color:'#d5bd83',atk:170,hp:600,emoji:'🦕',biome:'Пустеля',b1:'#967b4c',b2:'#40331e',sigil:'✦',weight:1.5},
-{id:'ceratosaurus',name:'Цератозавр',level:420,rarity:'Епічна',color:'#b66d55',atk:135,hp:340,emoji:'🦖',biome:'Ліси',b1:'#784636',b2:'#35221e',sigil:'✦',weight:2},
-{id:'dreadnoughtus',name:'Дредноут',level:580,rarity:'Легендарна',color:'#b79a75',atk:190,hp:650,emoji:'🦕',biome:'Рівнини',b1:'#806b4e',b2:'#382e23',sigil:'✦',weight:1},
-{id:'xiphactinus',name:'Ксифактин',level:380,rarity:'Епічна',color:'#65a8c8',atk:125,hp:310,emoji:'🐟',biome:'Океан',b1:'#3c718d',b2:'#1b3546',sigil:'✦',weight:2},
-{id:'archelon',name:'Архелон',level:400,rarity:'Епічна',color:'#6eb5a0',atk:115,hp:390,emoji:'🐢',biome:'Океан',b1:'#427b68',b2:'#203b32',sigil:'✦',weight:2},
-{id:'deinosuchus',name:'Дейнозух',level:460,rarity:'Епічна',color:'#72965e',atk:155,hp:420,emoji:'🐊',biome:'Болота',b1:'#486b3b',b2:'#24351e',sigil:'✦',weight:2},
-{id:'helicoprion',name:'Геликоприон',level:390,rarity:'Епічна',color:'#6b9ebc',atk:130,hp:330,emoji:'🦈',biome:'Океан',b1:'#416b87',b2:'#203344',sigil:'✦',weight:2},
-{id:'acrocanthosaurus',name:'Акрокантозавр',level:500,rarity:'Легендарна',color:'#bd765d',atk:180,hp:470,emoji:'🦖',biome:'Гори',b1:'#824d3c',b2:'#3b241e',sigil:'✦',weight:1.5},
-{id:'concavenator',name:'Конкавенатор',level:360,rarity:'Рідкісна',color:'#b58b64',atk:110,hp:290,emoji:'🦖',biome:'Ліси',b1:'#785b3e',b2:'#35291f',sigil:'◉',weight:3},
-{id:'ice_titan',name:'Ледяной титан',level:600,rarity:'Міфічна',color:'#8dd8f0',atk:336,hp:950,emoji:'🧊',biome:'Екстинкція',b1:'#548eaa',b2:'#243d55',sigil:'✦',weight:0.5},
-{id:'forest_titan',name:'Лесной титан',level:600,rarity:'Міфічна',color:'#7fb66d',atk:348,hp:1000,emoji:'🌳',biome:'Екстинкція',b1:'#4d7945',b2:'#243c24',sigil:'✦',weight:0.5},
-{id:'desert_titan',name:'Пустынный титан',level:600,rarity:'Міфічна',color:'#d6b36b',atk:360,hp:900,emoji:'⚡',biome:'Екстинкція',b1:'#94733d',b2:'#44321d',sigil:'✦',weight:0.5},
-{id:'rockwell_prime',name:'Роквелл Прайм',level:650,rarity:'Міфічна',color:'#b36bdb',atk:384,hp:1100,emoji:'👾',biome:'Аберрація',b1:'#78439a',b2:'#321b49',sigil:'✦',weight:0.5},
-{id:'master_controller',name:'Главный контролер',level:600,rarity:'Міфічна',color:'#70c9e8',atk:336,hp:950,emoji:'🤖',biome:'Генезис',b1:'#417e9a',b2:'#1d394c',sigil:'✦',weight:0.5},
-{id:'crystal_wyvern_queen',name:'Королева кристальных виверн',level:600,rarity:'Міфічна',color:'#d78de8',atk:270,hp:850,emoji:'🐉',biome:'Кришталеві острови',b1:'#9655a5',b2:'#42234f',sigil:'✦',weight:0.5},
-{id:'fenrisulfr',name:'Фенрисульф',level:600,rarity:'Міфічна',color:'#9b9fe8',atk:348,hp:900,emoji:'🐺',biome:'Фйордур',b1:'#5c609c',b2:'#292c52',sigil:'✦',weight:0.5},
-{id:'beyla',name:'Бейла',level:500,rarity:'Легендарна',color:'#d6a65c',atk:228,hp:600,emoji:'🐝',biome:'Фйордур',b1:'#8b682e',b2:'#3d2d19',sigil:'✦',weight:1},
-{id:'steinbjorn',name:'Стейнбйорн',level:520,rarity:'Легендарна',color:'#a9b8c5',atk:252,hp:650,emoji:'🐻',biome:'Фйордур',b1:'#687b8a',b2:'#303c49',sigil:'✦',weight:1},
-{id:'hati_skoll',name:'Хати та Скьоль',level:550,rarity:'Легендарна',color:'#b7a1d8',atk:264,hp:620,emoji:'🐺',biome:'Фйордур',b1:'#766294',b2:'#342947',sigil:'✦',weight:1},
-{id:'dinopithecus_king',name:'Король динопитека',level:580,rarity:'Легендарна',color:'#a87958',atk:276,hp:700,emoji:'🦍',biome:'Фйордур',b1:'#76513b',b2:'#35251d',sigil:'✦',weight:1},
-{id:'x_rex',name:'X-Рекс',level:550,rarity:'Легендарна',color:'#d17a65',atk:210,hp:560,emoji:'🦖',biome:'Генезис',b1:'#8d4c3d',b2:'#40221e',sigil:'✦',weight:1.5},
-{id:'x_spino',name:'X-Спинозавр',level:540,rarity:'Легендарна',color:'#6bb6ca',atk:205,hp:540,emoji:'🦖',biome:'Генезис',b1:'#3e7e91',b2:'#1d3a48',sigil:'✦',weight:1.5},
-{id:'x_trike',name:'X-Трицератопс',level:500,rarity:'Легендарна',color:'#b4a36e',atk:185,hp:600,emoji:'🦏',biome:'Генезис',b1:'#776a3f',b2:'#37301e',sigil:'✦',weight:1.5},
-{id:'x_megalodon',name:'X-Мегалодон',level:520,rarity:'Легендарна',color:'#65a6c9',atk:200,hp:520,emoji:'🦈',biome:'Генезис',b1:'#3d718f',b2:'#1c3548',sigil:'✦',weight:1.5},
-{id:'x_mosasaur',name:'X-Мозазавр',level:560,rarity:'Легендарна',color:'#5b9dbd',atk:220,hp:620,emoji:'🐋',biome:'Генезис',b1:'#376b87',b2:'#193444',sigil:'✦',weight:1.5},
-{id:'x_paracer',name:'X-Парацератерий',level:510,rarity:'Легендарна',color:'#b69b75',atk:180,hp:650,emoji:'🦕',biome:'Генезис',b1:'#796548',b2:'#382d20',sigil:'✦',weight:1.5},
-{id:'gorgonops',name:'Горгонопс',level:450,rarity:'Епічна',color:'#b78b67',atk:145,hp:380,emoji:'🐺',biome:'Пустеля',b1:'#79583e',b2:'#38271d',sigil:'✦',weight:2},
-{id:'cryolophosaurus',name:'Криолофозавр',level:430,rarity:'Епічна',color:'#78b7c9',atk:140,hp:360,emoji:'🦖',biome:'Снігові гори',b1:'#4b7c91',b2:'#203b4b',sigil:'✦',weight:2},
-{id:'deinotherium',name:'Дейнотериум',level:500,rarity:'Легендарна',color:'#a58b70',atk:175,hp:620,emoji:'🐘',biome:'Ліси',b1:'#725b43',b2:'#35291f',sigil:'✦',weight:1.5},
-{id:'armadoggo',name:'Армадогго',level:480,rarity:'Епічна',color:'#bd9b73',atk:155,hp:430,emoji:'🐕',biome:'Рівнини',b1:'#806442',b2:'#3b2d20',sigil:'✦',weight:2},
-{id:'dreadmare',name:'Жахокинь',level:580,rarity:'Легендарна',color:'#9675c9',atk:220,hp:650,emoji:'🐎',biome:'Нічні землі',b1:'#62477f',b2:'#291e3c',sigil:'✦',weight:1},
-{id:'scout',name:'Разведчик',level:350,rarity:'Рідкісна',color:'#70b8d1',atk:90,hp:260,emoji:'🤖',biome:'Екстинкція',b1:'#467b91',b2:'#203b4b',sigil:'◉',weight:3},
-{id:'defense_unit',name:'Оборонительный юнит',level:420,rarity:'Епічна',color:'#83a8bd',atk:145,hp:390,emoji:'🤖',biome:'Екстинкція',b1:'#526e82',b2:'#263746',sigil:'✦',weight:2},
-{id:'corrupted_rex',name:'Рекс',level:520,rarity:'Легендарна',color:'#b65b67',atk:205,hp:570,emoji:'🦖',biome:'Екстинкція',b1:'#783b4a',b2:'#351d29',sigil:'✦',weight:1.5},
-{id:'corrupted_giga',name:'Испорченный гиганотозавр',level:600,rarity:'Міфічна',color:'#a94e69',atk:280,hp:900,emoji:'🦖',biome:'Екстинкція',b1:'#713449',b2:'#301b2a',sigil:'✦',weight:0.5},
-{id:'corrupted_wyvern',name:'Испорченная Виверна',level:580,rarity:'Легендарна',color:'#b66b91',atk:240,hp:700,emoji:'🐉',biome:'Екстинкція',b1:'#794363',b2:'#361f35',sigil:'✦',weight:1},
-{id:'corrupted_pteranodon',name:'Испорченный птеранодон',level:400,rarity:'Епічна',color:'#ad7185',atk:130,hp:320,emoji:'🦅',biome:'Екстинкція',b1:'#74475b',b2:'#352330',sigil:'✦',weight:2},
-{id:'corrupted_trike',name:'Испорченный трицератопс',level:450,rarity:'Епічна',color:'#a66e79',atk:155,hp:450,emoji:'🦏',biome:'Екстинкція',b1:'#75434e',b2:'#35212a',sigil:'✦',weight:2},
-{id:'corrupted_paracer',name:'Испорченный парацератерий',level:460,rarity:'Епічна',color:'#a47b76',atk:140,hp:490,emoji:'🦕',biome:'Екстинкція',b1:'#75534c',b2:'#352722',sigil:'✦',weight:2},
-{id:'corrupted_spino',name:'Испорченный спинозавр',level:540,rarity:'Легендарна',color:'#a85f78',atk:220,hp:620,emoji:'🦖',biome:'Екстинкція',b1:'#713e56',b2:'#321e32',sigil:'✦',weight:1.5},
-{id:'corrupted_stego',name:'Испорченный стегозавр',level:430,rarity:'Епічна',color:'#9e737d',atk:145,hp:470,emoji:'🦕',biome:'Екстинкція',b1:'#704b58',b2:'#33232d',sigil:'✦',weight:2},
-{id:'alpha_giga',name:'Альфа Гиганотозавр',level:650,rarity:'Міфічна',color:'#e06b55',atk:320,hp:1050,emoji:'🦖',biome:'Гори',b1:'#963e32',b2:'#431d1b',sigil:'✦',weight:0.5},
-{id:'alpha_spino',name:'Альфа Спинозавр',level:620,rarity:'Міфічна',color:'#dc8b55',atk:300,hp:950,emoji:'🦖',biome:'Болота',b1:'#965b32',b2:'#43291b',sigil:'✦',weight:0.5},
-{id:'alpha_shadowmane',name:'Альфа Теневой лев',level:600,rarity:'Міфічна',color:'#9874d6',atk:290,hp:850,emoji:'🐈',biome:'Генезис',b1:'#63468e',b2:'#2b1d49',sigil:'✦',weight:0.5},
-{id:'alpha_rockdrake',name:'Альфа Рок-дрейк',level:620,rarity:'Міфічна',color:'#8d78d1',atk:285,hp:900,emoji:'🐉',biome:'Аберрація',b1:'#5b498c',b2:'#281e49',sigil:'✦',weight:0.5},
-{id:'alpha_managarmr',name:'Альфа Манагармр',level:600,rarity:'Міфічна',color:'#7bbce2',atk:280,hp:850,emoji:'🐺',biome:'Екстинкція',b1:'#4a7eaa',b2:'#203c59',sigil:'✦',weight:0.5},
-{id:'alpha_bloodstalker',name:'Альфа Кровосталкер',level:580,rarity:'Легендарна',color:'#c65b76',atk:250,hp:720,emoji:'🕷️',biome:'Генезис',b1:'#84364e',b2:'#3b1b2b',sigil:'✦',weight:1},
-{id:'alpha_magmasaur',name:'Альфа Магмазавр',level:620,rarity:'Міфічна',color:'#e68a43',atk:310,hp:1000,emoji:'🌋',biome:'Вулкан',b1:'#9c4f24',b2:'#481f16',sigil:'✦',weight:0.5},
-{id:'alpha_reaperqueen',name:'Альфа Королева Жнецов',level:650,rarity:'Міфічна',color:'#b66bd6',atk:330,hp:1100,emoji:'👹',biome:'Аберрація',b1:'#793e91',b2:'#351c49',sigil:'✦',weight:0.5},
-{id:'alpha_quetzal',name:'Альфа Кетцаль',level:580,rarity:'Легендарна',color:'#b6a16e',atk:220,hp:750,emoji:'🦅',biome:'Гори',b1:'#79683e',b2:'#38301e',sigil:'✦',weight:1},
-{id:'alpha_yutyrannus',name:'Альфа Ютираннус',level:570,rarity:'Легендарна',color:'#c18c65',atk:230,hp:720,emoji:'🦖',biome:'Снігові гори',b1:'#80563b',b2:'#39271e',sigil:'✦',weight:1},
-{id:'alpha_thylacoleo',name:'Альфа Туликалео',level:550,rarity:'Легендарна',color:'#bd805b',atk:215,hp:650,emoji:'🐅',biome:'Ліси',b1:'#805036',b2:'#39241b',sigil:'✦',weight:1},
-{id:'alpha_therizino',name:'Альфа Теризинозавр',level:580,rarity:'Легендарна',color:'#9caa70',atk:230,hp:700,emoji:'🦖',biome:'Ліси',b1:'#647044',b2:'#2d351f',sigil:'✦',weight:1},
+{id:'lamprey',name:'Минога',level:200,rarity:'Необычная',color:'#a66b8a',atk:60,hp:160,emoji:'🐍',biome:'Аберрація',b1:'#75445f',b2:'#352033',sigil:'◉',weight:4},
+{id:'leech',name:'Пиявка',level:160,rarity:'Обычная',color:'#9b765c',atk:35,hp:130,emoji:'🪱',biome:'Болота',b1:'#684b37',b2:'#30231d',sigil:'◉',weight:5},
+{id:'reaperqueen',name:'Королева Жнець',level:580,rarity:'Легендарная',color:'#a66bd1',atk:200,hp:520,emoji:'👹',biome:'Аберрація',b1:'#70428e',b2:'#301b42',sigil:'✦',weight:1.5},
+{id:'summoner',name:'Призыватель',level:420,rarity:'Эпическая',color:'#a77bd1',atk:140,hp:350,emoji:'👾',biome:'Аберрація',b1:'#68478b',b2:'#2d1d40',sigil:'✦',weight:2},
+{id:'fasolasuchus',name:'Фазолазух',level:480,rarity:'Эпическая',color:'#c58b54',atk:155,hp:410,emoji:'🐊',biome:'Пустыня',b1:'#805332',b2:'#38251c',sigil:'✦',weight:2},
+{id:'gigantoraptor',name:'Гигантораптор',level:460,rarity:'Эпическая',color:'#c9a56c',atk:145,hp:390,emoji:'🦖',biome:'Леса',b1:'#82643e',b2:'#392b20',sigil:'✦',weight:2},
+{id:'yi_ling',name:'И Лин',level:350,rarity:'Редкая',color:'#9c8ac7',atk:105,hp:270,emoji:'🦎',biome:'Горы',b1:'#62517f',b2:'#30263e',sigil:'◉',weight:3},
+{id:'shastasaurus',name:'Шастазавр',level:520,rarity:'Легендарная',color:'#62b8d0',atk:185,hp:510,emoji:'🐋',biome:'Океан',b1:'#367b91',b2:'#193744',sigil:'✦',weight:1.5},
+{id:'oasisaur',name:'Оазизавр',level:550,rarity:'Легендарная',color:'#d5bd83',atk:170,hp:600,emoji:'🦕',biome:'Пустыня',b1:'#967b4c',b2:'#40331e',sigil:'✦',weight:1.5},
+{id:'ceratosaurus',name:'Цератозавр',level:420,rarity:'Эпическая',color:'#b66d55',atk:135,hp:340,emoji:'🦖',biome:'Леса',b1:'#784636',b2:'#35221e',sigil:'✦',weight:2},
+{id:'dreadnoughtus',name:'Дредноут',level:580,rarity:'Легендарная',color:'#b79a75',atk:190,hp:650,emoji:'🦕',biome:'Равнины',b1:'#806b4e',b2:'#382e23',sigil:'✦',weight:1},
+{id:'xiphactinus',name:'Ксифактин',level:380,rarity:'Эпическая',color:'#65a8c8',atk:125,hp:310,emoji:'🐟',biome:'Океан',b1:'#3c718d',b2:'#1b3546',sigil:'✦',weight:2},
+{id:'archelon',name:'Архелон',level:400,rarity:'Эпическая',color:'#6eb5a0',atk:115,hp:390,emoji:'🐢',biome:'Океан',b1:'#427b68',b2:'#203b32',sigil:'✦',weight:2},
+{id:'deinosuchus',name:'Дейнозух',level:460,rarity:'Эпическая',color:'#72965e',atk:155,hp:420,emoji:'🐊',biome:'Болота',b1:'#486b3b',b2:'#24351e',sigil:'✦',weight:2},
+{id:'helicoprion',name:'Геликоприон',level:390,rarity:'Эпическая',color:'#6b9ebc',atk:130,hp:330,emoji:'🦈',biome:'Океан',b1:'#416b87',b2:'#203344',sigil:'✦',weight:2},
+{id:'acrocanthosaurus',name:'Акрокантозавр',level:500,rarity:'Легендарная',color:'#bd765d',atk:180,hp:470,emoji:'🦖',biome:'Горы',b1:'#824d3c',b2:'#3b241e',sigil:'✦',weight:1.5},
+{id:'concavenator',name:'Конкавенатор',level:360,rarity:'Редкая',color:'#b58b64',atk:110,hp:290,emoji:'🦖',biome:'Леса',b1:'#785b3e',b2:'#35291f',sigil:'◉',weight:3},
+{id:'ice_titan',name:'Ледяной титан',level:600,rarity:'Мифическая',color:'#8dd8f0',atk:336,hp:950,emoji:'🧊',biome:'Екстинкція',b1:'#548eaa',b2:'#243d55',sigil:'✦',weight:0.5},
+{id:'forest_titan',name:'Лесной титан',level:600,rarity:'Мифическая',color:'#7fb66d',atk:348,hp:1000,emoji:'🌳',biome:'Екстинкція',b1:'#4d7945',b2:'#243c24',sigil:'✦',weight:0.5},
+{id:'desert_titan',name:'Пустынный титан',level:600,rarity:'Мифическая',color:'#d6b36b',atk:360,hp:900,emoji:'⚡',biome:'Екстинкція',b1:'#94733d',b2:'#44321d',sigil:'✦',weight:0.5},
+{id:'rockwell_prime',name:'Роквелл Прайм',level:650,rarity:'Мифическая',color:'#b36bdb',atk:384,hp:1100,emoji:'👾',biome:'Аберрація',b1:'#78439a',b2:'#321b49',sigil:'✦',weight:0.5},
+{id:'master_controller',name:'Главный контролер',level:600,rarity:'Мифическая',color:'#70c9e8',atk:336,hp:950,emoji:'🤖',biome:'Генезис',b1:'#417e9a',b2:'#1d394c',sigil:'✦',weight:0.5},
+{id:'crystal_wyvern_queen',name:'Королева кристальных виверн',level:600,rarity:'Мифическая',color:'#d78de8',atk:270,hp:850,emoji:'🐉',biome:'Кришталеві острови',b1:'#9655a5',b2:'#42234f',sigil:'✦',weight:0.5},
+{id:'fenrisulfr',name:'Фенрисульф',level:600,rarity:'Мифическая',color:'#9b9fe8',atk:348,hp:900,emoji:'🐺',biome:'Фйордур',b1:'#5c609c',b2:'#292c52',sigil:'✦',weight:0.5},
+{id:'beyla',name:'Бейла',level:500,rarity:'Легендарная',color:'#d6a65c',atk:228,hp:600,emoji:'🐝',biome:'Фйордур',b1:'#8b682e',b2:'#3d2d19',sigil:'✦',weight:1},
+{id:'steinbjorn',name:'Стейнбйорн',level:520,rarity:'Легендарная',color:'#a9b8c5',atk:252,hp:650,emoji:'🐻',biome:'Фйордур',b1:'#687b8a',b2:'#303c49',sigil:'✦',weight:1},
+{id:'hati_skoll',name:'Хати та Скьоль',level:550,rarity:'Легендарная',color:'#b7a1d8',atk:264,hp:620,emoji:'🐺',biome:'Фйордур',b1:'#766294',b2:'#342947',sigil:'✦',weight:1},
+{id:'dinopithecus_king',name:'Король динопитека',level:580,rarity:'Легендарная',color:'#a87958',atk:276,hp:700,emoji:'🦍',biome:'Фйордур',b1:'#76513b',b2:'#35251d',sigil:'✦',weight:1},
+{id:'x_rex',name:'X-Рекс',level:550,rarity:'Легендарная',color:'#d17a65',atk:210,hp:560,emoji:'🦖',biome:'Генезис',b1:'#8d4c3d',b2:'#40221e',sigil:'✦',weight:1.5},
+{id:'x_spino',name:'X-Спинозавр',level:540,rarity:'Легендарная',color:'#6bb6ca',atk:205,hp:540,emoji:'🦖',biome:'Генезис',b1:'#3e7e91',b2:'#1d3a48',sigil:'✦',weight:1.5},
+{id:'x_trike',name:'X-Трицератопс',level:500,rarity:'Легендарная',color:'#b4a36e',atk:185,hp:600,emoji:'🦏',biome:'Генезис',b1:'#776a3f',b2:'#37301e',sigil:'✦',weight:1.5},
+{id:'x_megalodon',name:'X-Мегалодон',level:520,rarity:'Легендарная',color:'#65a6c9',atk:200,hp:520,emoji:'🦈',biome:'Генезис',b1:'#3d718f',b2:'#1c3548',sigil:'✦',weight:1.5},
+{id:'x_mosasaur',name:'X-Мозазавр',level:560,rarity:'Легендарная',color:'#5b9dbd',atk:220,hp:620,emoji:'🐋',biome:'Генезис',b1:'#376b87',b2:'#193444',sigil:'✦',weight:1.5},
+{id:'x_paracer',name:'X-Парацератерий',level:510,rarity:'Легендарная',color:'#b69b75',atk:180,hp:650,emoji:'🦕',biome:'Генезис',b1:'#796548',b2:'#382d20',sigil:'✦',weight:1.5},
+{id:'gorgonops',name:'Горгонопс',level:450,rarity:'Эпическая',color:'#b78b67',atk:145,hp:380,emoji:'🐺',biome:'Пустыня',b1:'#79583e',b2:'#38271d',sigil:'✦',weight:2},
+{id:'cryolophosaurus',name:'Криолофозавр',level:430,rarity:'Эпическая',color:'#78b7c9',atk:140,hp:360,emoji:'🦖',biome:'Снежные горы',b1:'#4b7c91',b2:'#203b4b',sigil:'✦',weight:2},
+{id:'deinotherium',name:'Дейнотериум',level:500,rarity:'Легендарная',color:'#a58b70',atk:175,hp:620,emoji:'🐘',biome:'Леса',b1:'#725b43',b2:'#35291f',sigil:'✦',weight:1.5},
+{id:'armadoggo',name:'Армадогго',level:480,rarity:'Эпическая',color:'#bd9b73',atk:155,hp:430,emoji:'🐕',biome:'Равнины',b1:'#806442',b2:'#3b2d20',sigil:'✦',weight:2},
+{id:'dreadmare',name:'Жахокинь',level:580,rarity:'Легендарная',color:'#9675c9',atk:220,hp:650,emoji:'🐎',biome:'Нічні землі',b1:'#62477f',b2:'#291e3c',sigil:'✦',weight:1},
+{id:'scout',name:'Разведчик',level:350,rarity:'Редкая',color:'#70b8d1',atk:90,hp:260,emoji:'🤖',biome:'Екстинкція',b1:'#467b91',b2:'#203b4b',sigil:'◉',weight:3},
+{id:'defense_unit',name:'Оборонительный юнит',level:420,rarity:'Эпическая',color:'#83a8bd',atk:145,hp:390,emoji:'🤖',biome:'Екстинкція',b1:'#526e82',b2:'#263746',sigil:'✦',weight:2},
+{id:'corrupted_rex',name:'Рекс',level:520,rarity:'Легендарная',color:'#b65b67',atk:205,hp:570,emoji:'🦖',biome:'Екстинкція',b1:'#783b4a',b2:'#351d29',sigil:'✦',weight:1.5},
+{id:'corrupted_giga',name:'Испорченный гиганотозавр',level:600,rarity:'Мифическая',color:'#a94e69',atk:280,hp:900,emoji:'🦖',biome:'Екстинкція',b1:'#713449',b2:'#301b2a',sigil:'✦',weight:0.5},
+{id:'corrupted_wyvern',name:'Испорченная Виверна',level:580,rarity:'Легендарная',color:'#b66b91',atk:240,hp:700,emoji:'🐉',biome:'Екстинкція',b1:'#794363',b2:'#361f35',sigil:'✦',weight:1},
+{id:'corrupted_pteranodon',name:'Испорченный птеранодон',level:400,rarity:'Эпическая',color:'#ad7185',atk:130,hp:320,emoji:'🦅',biome:'Екстинкція',b1:'#74475b',b2:'#352330',sigil:'✦',weight:2},
+{id:'corrupted_trike',name:'Испорченный трицератопс',level:450,rarity:'Эпическая',color:'#a66e79',atk:155,hp:450,emoji:'🦏',biome:'Екстинкція',b1:'#75434e',b2:'#35212a',sigil:'✦',weight:2},
+{id:'corrupted_paracer',name:'Испорченный парацератерий',level:460,rarity:'Эпическая',color:'#a47b76',atk:140,hp:490,emoji:'🦕',biome:'Екстинкція',b1:'#75534c',b2:'#352722',sigil:'✦',weight:2},
+{id:'corrupted_spino',name:'Испорченный спинозавр',level:540,rarity:'Легендарная',color:'#a85f78',atk:220,hp:620,emoji:'🦖',biome:'Екстинкція',b1:'#713e56',b2:'#321e32',sigil:'✦',weight:1.5},
+{id:'corrupted_stego',name:'Испорченный стегозавр',level:430,rarity:'Эпическая',color:'#9e737d',atk:145,hp:470,emoji:'🦕',biome:'Екстинкція',b1:'#704b58',b2:'#33232d',sigil:'✦',weight:2},
+{id:'alpha_giga',name:'Альфа Гиганотозавр',level:650,rarity:'Мифическая',color:'#e06b55',atk:320,hp:1050,emoji:'🦖',biome:'Горы',b1:'#963e32',b2:'#431d1b',sigil:'✦',weight:0.5},
+{id:'alpha_spino',name:'Альфа Спинозавр',level:620,rarity:'Мифическая',color:'#dc8b55',atk:300,hp:950,emoji:'🦖',biome:'Болота',b1:'#965b32',b2:'#43291b',sigil:'✦',weight:0.5},
+{id:'alpha_shadowmane',name:'Альфа Теневой лев',level:600,rarity:'Мифическая',color:'#9874d6',atk:290,hp:850,emoji:'🐈',biome:'Генезис',b1:'#63468e',b2:'#2b1d49',sigil:'✦',weight:0.5},
+{id:'alpha_rockdrake',name:'Альфа Рок-дрейк',level:620,rarity:'Мифическая',color:'#8d78d1',atk:285,hp:900,emoji:'🐉',biome:'Аберрація',b1:'#5b498c',b2:'#281e49',sigil:'✦',weight:0.5},
+{id:'alpha_managarmr',name:'Альфа Манагармр',level:600,rarity:'Мифическая',color:'#7bbce2',atk:280,hp:850,emoji:'🐺',biome:'Екстинкція',b1:'#4a7eaa',b2:'#203c59',sigil:'✦',weight:0.5},
+{id:'alpha_bloodstalker',name:'Альфа Кровосталкер',level:580,rarity:'Легендарная',color:'#c65b76',atk:250,hp:720,emoji:'🕷️',biome:'Генезис',b1:'#84364e',b2:'#3b1b2b',sigil:'✦',weight:1},
+{id:'alpha_magmasaur',name:'Альфа Магмазавр',level:620,rarity:'Мифическая',color:'#e68a43',atk:310,hp:1000,emoji:'🌋',biome:'Вулкан',b1:'#9c4f24',b2:'#481f16',sigil:'✦',weight:0.5},
+{id:'alpha_reaperqueen',name:'Альфа Королева Жнецов',level:650,rarity:'Мифическая',color:'#b66bd6',atk:330,hp:1100,emoji:'👹',biome:'Аберрація',b1:'#793e91',b2:'#351c49',sigil:'✦',weight:0.5},
+{id:'alpha_quetzal',name:'Альфа Кетцаль',level:580,rarity:'Легендарная',color:'#b6a16e',atk:220,hp:750,emoji:'🦅',biome:'Горы',b1:'#79683e',b2:'#38301e',sigil:'✦',weight:1},
+{id:'alpha_yutyrannus',name:'Альфа Ютираннус',level:570,rarity:'Легендарная',color:'#c18c65',atk:230,hp:720,emoji:'🦖',biome:'Снежные горы',b1:'#80563b',b2:'#39271e',sigil:'✦',weight:1},
+{id:'alpha_thylacoleo',name:'Альфа Туликалео',level:550,rarity:'Легендарная',color:'#bd805b',atk:215,hp:650,emoji:'🐅',biome:'Леса',b1:'#805036',b2:'#39241b',sigil:'✦',weight:1},
+{id:'alpha_therizino',name:'Альфа Теризинозавр',level:580,rarity:'Легендарная',color:'#9caa70',atk:230,hp:700,emoji:'🦖',biome:'Леса',b1:'#647044',b2:'#2d351f',sigil:'✦',weight:1},
 
-{id:'alloyed_direwolf',name:'Бронированный лютоволк',level:420,rarity:'Епічна',color:'#a5aeb8',atk:145,hp:420,emoji:'🐺',biome:'Снігові гори',b1:'#697b8d',b2:'#303c49',sigil:'✦',weight:2},
+{id:'alloyed_direwolf',name:'Бронированный лютоволк',level:420,rarity:'Эпическая',color:'#a5aeb8',atk:145,hp:420,emoji:'🐺',biome:'Снежные горы',b1:'#697b8d',b2:'#303c49',sigil:'✦',weight:2},
 ,
-{id:'brute_x_trike',name:'Свирепый X-Трицератопс',level:520,rarity:'Легендарна',color:'#b4a36e',atk:195,hp:680,emoji:'🦏',biome:'Генезис',b1:'#776a3f',b2:'#37301e',sigil:'✦',weight:1},
-{id:'brute_x_megalodon',name:'Свирепый X-Мегалодон',level:540,rarity:'Легендарна',color:'#65a6c9',atk:210,hp:600,emoji:'🦈',biome:'Генезис',b1:'#3d718f',b2:'#1c3548',sigil:'✦',weight:1},
-{id:'brute_x_mosasaur',name:'Свирепый X-Мозазавр',level:580,rarity:'Легендарна',color:'#5b9dbd',atk:230,hp:700,emoji:'🐋',biome:'Генезис',b1:'#376b87',b2:'#193444',sigil:'✦',weight:1},
-{id:'brute_x_paracer',name:'Свирепый X-Парацератерий',level:530,rarity:'Легендарна',color:'#b69b75',atk:190,hp:700,emoji:'🦕',biome:'Генезис',b1:'#796548',b2:'#382d20',sigil:'✦',weight:1},
-{id:'brute_x_argentavis',name:'Свирепый X-Аргентавис',level:520,rarity:'Легендарна',color:'#9aa8ba',atk:200,hp:620,emoji:'🦅',biome:'Генезис',b1:'#5d7087',b2:'#29384b',sigil:'✦',weight:1},
-{id:'brute_x_ankylosaurus',name:'Свирепый X-Анкилозавр',level:500,rarity:'Легендарна',color:'#a5a06d',atk:180,hp:750,emoji:'🦕',biome:'Генезис',b1:'#6d693e',b2:'#32301e',sigil:'✦',weight:1},
-{id:'brute_x_raptor',name:'Свирепый X-Раптор',level:480,rarity:'Епічна',color:'#bd795d',atk:175,hp:470,emoji:'🦖',biome:'Генезис',b1:'#804a36',b2:'#39231b',sigil:'✦',weight:1.5},
-{id:'brute_x_allosaurus',name:'Свирепый X-Аллозавр',level:520,rarity:'Легендарна',color:'#b66d55',atk:195,hp:600,emoji:'🦖',biome:'Генезис',b1:'#784636',b2:'#35221e',sigil:'✦',weight:1},
-{id:'brute_x_therizino',name:'Свирепый X-Теризинозавр',level:540,rarity:'Легендарна',color:'#9caa70',atk:210,hp:680,emoji:'🦖',biome:'Генезис',b1:'#647044',b2:'#2d351f',sigil:'✦',weight:1},
-{id:'brute_x_yutyrannus',name:'Свирепый X-Ютираннус',level:530,rarity:'Легендарна',color:'#c18c65',atk:205,hp:650,emoji:'🦖',biome:'Генезис',b1:'#80563b',b2:'#39271e',sigil:'✦',weight:1},
-{id:'brute_x_direwolf',name:'Свирепый X-Лютоволк',level:490,rarity:'Епічна',color:'#9da9bd',atk:175,hp:500,emoji:'🐺',biome:'Генезис',b1:'#63748d',b2:'#2c394d',sigil:'✦',weight:1.5},
-{id:'brute_x_plesiosaur',name:'Свирепый X-Плезиозавр',level:540,rarity:'Легендарна',color:'#64a8bd',atk:205,hp:680,emoji:'🦕',biome:'Генезис',b1:'#3d7187',b2:'#1b3543',sigil:'✦',weight:1},
-{id:'brute_x_basilosaurus',name:'Свирепый X-Базилозавр',level:530,rarity:'Легендарна',color:'#68b4c2',atk:195,hp:720,emoji:'🐋',biome:'Генезис',b1:'#3e7b87',b2:'#1c3942',sigil:'✦',weight:1},
-{id:'brute_x_quetzal',name:'Свирепый X-Кетцаль',level:550,rarity:'Легендарна',color:'#b6a16e',atk:210,hp:700,emoji:'🦅',biome:'Генезис',b1:'#79683e',b2:'#38301e',sigil:'✦',weight:1},
-{id:'brute_x_owl',name:'Свирепая X-Снежная сова',level:510,rarity:'Легендарна',color:'#b6c8dc',atk:190,hp:620,emoji:'🦉',biome:'Генезис',b1:'#718ba7',b2:'#34445a',sigil:'✦',weight:1},
-{id:'brute_x_mammoth',name:'Свирепый X-Мамонт',level:550,rarity:'Легендарна',color:'#9c8e7e',atk:200,hp:800,emoji:'🐘',biome:'Генезис',b1:'#695a4c',b2:'#302921',sigil:'✦',weight:1},
-{id:'brute_x_carno',name:'Свирепый X-Карнотавр',level:500,rarity:'Епічна',color:'#b96e57',atk:180,hp:520,emoji:'🦖',biome:'Генезис',b1:'#7e4435',b2:'#39211c',sigil:'✦',weight:1.5},
-{id:'brute_x_ankylosaurus_prime',name:'X-Анкилозавр Прайм',level:600,rarity:'Міфічна',color:'#c1ad71',atk:250,hp:950,emoji:'🦕',biome:'Генезис',b1:'#81703f',b2:'#3a301d',sigil:'✦',weight:0.5},
-{id:'brute_x_raptor_prime',name:'X-Раптор Прайм',level:600,rarity:'Міфічна',color:'#d17b62',atk:260,hp:850,emoji:'🦖',biome:'Генезис',b1:'#8c4937',b2:'#3e211c',sigil:'✦',weight:0.5},
-{id:'brute_x_argentavis_prime',name:'X-Аргентавис Прайм',level:600,rarity:'Міфічна',color:'#a8b8d0',atk:250,hp:900,emoji:'🦅',biome:'Генезис',b1:'#687d9b',b2:'#2e3b55',sigil:'✦',weight:0.5},
-{id:'brute_x_mammoth_prime',name:'X-Мамонт Прайм',level:600,rarity:'Міфічна',color:'#b09e8b',atk:260,hp:1000,emoji:'🐘',biome:'Генезис',b1:'#796854',b2:'#382b22',sigil:'✦',weight:0.5},
-{id:'brute_x_owl_prime',name:'X-Снежная сова Прайм',level:600,rarity:'Міфічна',color:'#c3d8ed',atk:255,hp:900,emoji:'🦉',biome:'Генезис',b1:'#819bb6',b2:'#3a4b62',sigil:'✦',weight:0.5},
-{id:'brute_x_carno_prime',name:'X-Карнотавр Прайм',level:600,rarity:'Міфічна',color:'#d17a65',atk:270,hp:900,emoji:'🦖',biome:'Генезис',b1:'#8d4c3d',b2:'#40221e',sigil:'✦',weight:0.5},
-{id:'brute_x_allosaurus_prime',name:'X-Аллозавр Прайм',level:600,rarity:'Міфічна',color:'#c47b62',atk:275,hp:920,emoji:'🦖',biome:'Генезис',b1:'#824d3c',b2:'#3b241e',sigil:'✦',weight:0.5},
+{id:'brute_x_trike',name:'Свирепый X-Трицератопс',level:520,rarity:'Легендарная',color:'#b4a36e',atk:195,hp:680,emoji:'🦏',biome:'Генезис',b1:'#776a3f',b2:'#37301e',sigil:'✦',weight:1},
+{id:'brute_x_megalodon',name:'Свирепый X-Мегалодон',level:540,rarity:'Легендарная',color:'#65a6c9',atk:210,hp:600,emoji:'🦈',biome:'Генезис',b1:'#3d718f',b2:'#1c3548',sigil:'✦',weight:1},
+{id:'brute_x_mosasaur',name:'Свирепый X-Мозазавр',level:580,rarity:'Легендарная',color:'#5b9dbd',atk:230,hp:700,emoji:'🐋',biome:'Генезис',b1:'#376b87',b2:'#193444',sigil:'✦',weight:1},
+{id:'brute_x_paracer',name:'Свирепый X-Парацератерий',level:530,rarity:'Легендарная',color:'#b69b75',atk:190,hp:700,emoji:'🦕',biome:'Генезис',b1:'#796548',b2:'#382d20',sigil:'✦',weight:1},
+{id:'brute_x_argentavis',name:'Свирепый X-Аргентавис',level:520,rarity:'Легендарная',color:'#9aa8ba',atk:200,hp:620,emoji:'🦅',biome:'Генезис',b1:'#5d7087',b2:'#29384b',sigil:'✦',weight:1},
+{id:'brute_x_ankylosaurus',name:'Свирепый X-Анкилозавр',level:500,rarity:'Легендарная',color:'#a5a06d',atk:180,hp:750,emoji:'🦕',biome:'Генезис',b1:'#6d693e',b2:'#32301e',sigil:'✦',weight:1},
+{id:'brute_x_raptor',name:'Свирепый X-Раптор',level:480,rarity:'Эпическая',color:'#bd795d',atk:175,hp:470,emoji:'🦖',biome:'Генезис',b1:'#804a36',b2:'#39231b',sigil:'✦',weight:1.5},
+{id:'brute_x_allosaurus',name:'Свирепый X-Аллозавр',level:520,rarity:'Легендарная',color:'#b66d55',atk:195,hp:600,emoji:'🦖',biome:'Генезис',b1:'#784636',b2:'#35221e',sigil:'✦',weight:1},
+{id:'brute_x_therizino',name:'Свирепый X-Теризинозавр',level:540,rarity:'Легендарная',color:'#9caa70',atk:210,hp:680,emoji:'🦖',biome:'Генезис',b1:'#647044',b2:'#2d351f',sigil:'✦',weight:1},
+{id:'brute_x_yutyrannus',name:'Свирепый X-Ютираннус',level:530,rarity:'Легендарная',color:'#c18c65',atk:205,hp:650,emoji:'🦖',biome:'Генезис',b1:'#80563b',b2:'#39271e',sigil:'✦',weight:1},
+{id:'brute_x_direwolf',name:'Свирепый X-Лютоволк',level:490,rarity:'Эпическая',color:'#9da9bd',atk:175,hp:500,emoji:'🐺',biome:'Генезис',b1:'#63748d',b2:'#2c394d',sigil:'✦',weight:1.5},
+{id:'brute_x_plesiosaur',name:'Свирепый X-Плезиозавр',level:540,rarity:'Легендарная',color:'#64a8bd',atk:205,hp:680,emoji:'🦕',biome:'Генезис',b1:'#3d7187',b2:'#1b3543',sigil:'✦',weight:1},
+{id:'brute_x_basilosaurus',name:'Свирепый X-Базилозавр',level:530,rarity:'Легендарная',color:'#68b4c2',atk:195,hp:720,emoji:'🐋',biome:'Генезис',b1:'#3e7b87',b2:'#1c3942',sigil:'✦',weight:1},
+{id:'brute_x_quetzal',name:'Свирепый X-Кетцаль',level:550,rarity:'Легендарная',color:'#b6a16e',atk:210,hp:700,emoji:'🦅',biome:'Генезис',b1:'#79683e',b2:'#38301e',sigil:'✦',weight:1},
+{id:'brute_x_owl',name:'Свирепая X-Снежная сова',level:510,rarity:'Легендарная',color:'#b6c8dc',atk:190,hp:620,emoji:'🦉',biome:'Генезис',b1:'#718ba7',b2:'#34445a',sigil:'✦',weight:1},
+{id:'brute_x_mammoth',name:'Свирепый X-Мамонт',level:550,rarity:'Легендарная',color:'#9c8e7e',atk:200,hp:800,emoji:'🐘',biome:'Генезис',b1:'#695a4c',b2:'#302921',sigil:'✦',weight:1},
+{id:'brute_x_carno',name:'Свирепый X-Карнотавр',level:500,rarity:'Эпическая',color:'#b96e57',atk:180,hp:520,emoji:'🦖',biome:'Генезис',b1:'#7e4435',b2:'#39211c',sigil:'✦',weight:1.5},
+{id:'brute_x_ankylosaurus_prime',name:'X-Анкилозавр Прайм',level:600,rarity:'Мифическая',color:'#c1ad71',atk:250,hp:950,emoji:'🦕',biome:'Генезис',b1:'#81703f',b2:'#3a301d',sigil:'✦',weight:0.5},
+{id:'brute_x_raptor_prime',name:'X-Раптор Прайм',level:600,rarity:'Мифическая',color:'#d17b62',atk:260,hp:850,emoji:'🦖',biome:'Генезис',b1:'#8c4937',b2:'#3e211c',sigil:'✦',weight:0.5},
+{id:'brute_x_argentavis_prime',name:'X-Аргентавис Прайм',level:600,rarity:'Мифическая',color:'#a8b8d0',atk:250,hp:900,emoji:'🦅',biome:'Генезис',b1:'#687d9b',b2:'#2e3b55',sigil:'✦',weight:0.5},
+{id:'brute_x_mammoth_prime',name:'X-Мамонт Прайм',level:600,rarity:'Мифическая',color:'#b09e8b',atk:260,hp:1000,emoji:'🐘',biome:'Генезис',b1:'#796854',b2:'#382b22',sigil:'✦',weight:0.5},
+{id:'brute_x_owl_prime',name:'X-Снежная сова Прайм',level:600,rarity:'Мифическая',color:'#c3d8ed',atk:255,hp:900,emoji:'🦉',biome:'Генезис',b1:'#819bb6',b2:'#3a4b62',sigil:'✦',weight:0.5},
+{id:'brute_x_carno_prime',name:'X-Карнотавр Прайм',level:600,rarity:'Мифическая',color:'#d17a65',atk:270,hp:900,emoji:'🦖',biome:'Генезис',b1:'#8d4c3d',b2:'#40221e',sigil:'✦',weight:0.5},
+{id:'brute_x_allosaurus_prime',name:'X-Аллозавр Прайм',level:600,rarity:'Мифическая',color:'#c47b62',atk:275,hp:920,emoji:'🦖',biome:'Генезис',b1:'#824d3c',b2:'#3b241e',sigil:'✦',weight:0.5},
 {id:'astral_wyvern',name:'Астральная виверна',level:580,rarity:'Мифическая',color:'#62dfff',atk:190,hp:480,emoji:'🐉',biome:'Космос',b1:'#4389d8',b2:'#18294f',sigil:'✧',weight:1.5},
 {id:'celestial_griffin',name:'Небесный грифон',level:580,rarity:'Мифическая',color:'#ffe17a',atk:195,hp:470,emoji:'🦅',biome:'Небесные острова',b1:'#e5bd55',b2:'#574323',sigil:'✦',weight:1.5},
 {id:'spirit_griffin',name:'Духовный грифон',level:590,rarity:'Мифическая',color:'#a8f0ff',atk:205,hp:490,emoji:'🦅',biome:'Зачарованный лес',b1:'#70b9d9',b2:'#263c5c',sigil:'☼',weight:1.4},
@@ -1876,50 +1876,50 @@ const creatures=[
 {id:'alpha_wyvern',name:'Альфа-виверна',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:480,emoji:'🐲',biome:'Пустыня',b1:'#bd713b',b2:'#493020',sigil:'✦',weight:1.5},
 {id:'alpha_spino_prime',name:'Первобытный альфа-спинозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:485,emoji:'🦕',biome:'Болота',b1:'#347d82',b2:'#173a43',sigil:'✦',weight:1.5},
 {id:'alpha_giga_prime',name:'Первобытный альфа-гиганотозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:225,hp:500,emoji:'🦖',biome:'Горы',b1:'#8c493d',b2:'#321c2b',sigil:'✦',weight:1.5},
-{id:'brute_therizino',name:'Свирепый теризинозавр',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:440,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
+{id:'brute_therizino',name:'Свирепый теризинозавр',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:440,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
 {id:'brute_carchar',name:'Свирепый кархародонтозавр',level:580,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:470,emoji:'🦈',biome:'Равнины',b1:'#80534b',b2:'#30202a',sigil:'✦',weight:1.5},
 {id:'brute_titanoboa',name:'Свирепая титанобоа',level:480,rarity:'Эпическая',color:'#299cff',atk:155,hp:380,emoji:'🐍',biome:'Болота',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
 {id:'brute_mammoth',name:'Свирепый мамонт',level:500,rarity:'Эпическая',color:'#299cff',atk:165,hp:410,emoji:'🦣',biome:'Снежные горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
-{id:'brute_spino',name:'Свирепый спинозавр',level:550,rarity:'Легендарная',color:'#b65cff',atk:185,hp:430,emoji:'🦕',biome:'Болота',b1:'#347d82',b2:'#173a43',sigil:'✧',weight:3},
-{id:'brute_rex',name:'Свирепый тираннозавр',level:540,rarity:'Легендарная',color:'#b65cff',atk:180,hp:420,emoji:'🦖',biome:'Горы',b1:'#80534b',b2:'#30202a',sigil:'✧',weight:3},
-{id:'brute_wyvern',name:'Свирепая виверна',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:440,emoji:'🐲',biome:'Пустыня',b1:'#bd713b',b2:'#493020',sigil:'✧',weight:3},
-{id:'brute_griffin',name:'Свирепый грифон',level:530,rarity:'Легендарная',color:'#b65cff',atk:175,hp:420,emoji:'🦅',biome:'Горы',b1:'#806b9e',b2:'#302341',sigil:'✧',weight:3},
-{id:'brute_mosasaur',name:'Свирепый мозазавр',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:450,emoji:'🦈',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'brute_spino',name:'Свирепый спинозавр',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:430,emoji:'🦕',biome:'Болота',b1:'#347d82',b2:'#173a43',sigil:'✧',weight:3},
+{id:'brute_rex',name:'Свирепый тираннозавр',level:540,rarity:'Легендарнаяя',color:'#b65cff',atk:180,hp:420,emoji:'🦖',biome:'Горы',b1:'#80534b',b2:'#30202a',sigil:'✧',weight:3},
+{id:'brute_wyvern',name:'Свирепая виверна',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:440,emoji:'🐲',biome:'Пустыня',b1:'#bd713b',b2:'#493020',sigil:'✧',weight:3},
+{id:'brute_griffin',name:'Свирепый грифон',level:530,rarity:'Легендарнаяя',color:'#b65cff',atk:175,hp:420,emoji:'🦅',biome:'Горы',b1:'#806b9e',b2:'#302341',sigil:'✧',weight:3},
+{id:'brute_mosasaur',name:'Свирепый мозазавр',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:450,emoji:'🦈',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
 {id:'brute_megalodon',name:'Свирепый мегалодон',level:520,rarity:'Эпическая',color:'#299cff',atk:170,hp:400,emoji:'🦈',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'♛',weight:8},
 {id:'brute_ravager',name:'Свирепый раваджер',level:490,rarity:'Эпическая',color:'#299cff',atk:160,hp:390,emoji:'🐺',biome:'Аберрация',b1:'#145d70',b2:'#171b49',sigil:'♛',weight:8},
 {id:'brute_reaper',name:'Свирепый жнец',level:580,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:480,emoji:'👹',biome:'Аберрация',b1:'#51316d',b2:'#21152f',sigil:'✦',weight:1.5},
-{id:'brute_basilisk',name:'Свирепый василиск',level:550,rarity:'Легендарная',color:'#b65cff',atk:185,hp:440,emoji:'🐍',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
-{id:'brute_rockdrake',name:'Свирепый скальный дракон',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🐉',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
-{id:'ancient_rex',name:'Древний тираннозавр',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:460,emoji:'🦖',biome:'Затерянный мир',b1:'#66513b',b2:'#29202a',sigil:'✧',weight:3},
-{id:'ancient_spino',name:'Древний спинозавр',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:460,emoji:'🦕',biome:'Затерянный мир',b1:'#347d82',b2:'#173a43',sigil:'✧',weight:3},
+{id:'brute_basilisk',name:'Свирепый василиск',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:440,emoji:'🐍',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
+{id:'brute_rockdrake',name:'Свирепый скальный дракон',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🐉',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
+{id:'ancient_rex',name:'Древний тираннозавр',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:460,emoji:'🦖',biome:'Затерянный мир',b1:'#66513b',b2:'#29202a',sigil:'✧',weight:3},
+{id:'ancient_spino',name:'Древний спинозавр',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:460,emoji:'🦕',biome:'Затерянный мир',b1:'#347d82',b2:'#173a43',sigil:'✧',weight:3},
 {id:'ancient_giga',name:'Древний гиганотозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:225,hp:500,emoji:'🦖',biome:'Затерянный мир',b1:'#8c493d',b2:'#321c2b',sigil:'✦',weight:1.5},
 {id:'ancient_dragon',name:'Древний дракон',level:600,rarity:'Мифическая',color:'#ffb52e',atk:225,hp:500,emoji:'🐉',biome:'Вулкан',b1:'#a34b35',b2:'#391b25',sigil:'✦',weight:1.5},
-{id:'ancient_griffin',name:'Древний грифон',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🦅',biome:'Горы',b1:'#806b9e',b2:'#302341',sigil:'✧',weight:3},
+{id:'ancient_griffin',name:'Древний грифон',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🦅',biome:'Горы',b1:'#806b9e',b2:'#302341',sigil:'✧',weight:3},
 {id:'ancient_wyvern',name:'Древняя виверна',level:580,rarity:'Мифическая',color:'#ffb52e',atk:205,hp:470,emoji:'🐲',biome:'Пустыня',b1:'#bd713b',b2:'#493020',sigil:'✦',weight:1.5},
 {id:'void_rex',name:'Тираннозавр Бездны',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:500,emoji:'🦖',biome:'Бездны',b1:'#392b68',b2:'#120f2c',sigil:'✦',weight:1.5},
 {id:'void_dragon',name:'Дракон Бездны',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:500,emoji:'🐉',biome:'Бездны',b1:'#392b68',b2:'#120f2c',sigil:'✦',weight:1.5},
 {id:'void_griffin',name:'Грифон Бездны',level:580,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:480,emoji:'🦅',biome:'Бездны',b1:'#392b68',b2:'#120f2c',sigil:'✦',weight:1.5},
 {id:'void_wyvern',name:'Виверна Бездны',level:590,rarity:'Мифическая',color:'#ffb52e',atk:220,hp:490,emoji:'🐲',biome:'Бездны',b1:'#392b68',b2:'#120f2c',sigil:'✦',weight:1.5},
-{id:'lava_rex',name:'Лавовый тираннозавр',level:580,rarity:'Легендарная',color:'#b65cff',atk:195,hp:460,emoji:'🦖',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✧',weight:3},
-{id:'frost_rex',name:'Ледяной тираннозавр',level:580,rarity:'Легендарная',color:'#b65cff',atk:190,hp:470,emoji:'🦖',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
+{id:'lava_rex',name:'Лавовый тираннозавр',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:460,emoji:'🦖',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✧',weight:3},
+{id:'frost_rex',name:'Ледяной тираннозавр',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:470,emoji:'🦖',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
 {id:'thunder_rex',name:'Грозовой тираннозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:220,hp:490,emoji:'🦖',biome:'Горы',b1:'#7867b5',b2:'#211d48',sigil:'✦',weight:1.5},
 {id:'shadow_rex',name:'Теневой тираннозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:480,emoji:'🦖',biome:'Леса',b1:'#49345f',b2:'#171326',sigil:'✦',weight:1.5},
-{id:'poison_rex',name:'Ядовитый тираннозавр',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🦖',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
+{id:'poison_rex',name:'Ядовитый тираннозавр',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🦖',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
 {id:'crystal_rex',name:'Кристальный тираннозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:485,emoji:'🦖',biome:'Горы',b1:'#65c5d9',b2:'#293d70',sigil:'✦',weight:1.5},
-{id:'toxic_rex',name:'Токсичный тираннозавр',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:455,emoji:'🦖',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✧',weight:3},
+{id:'toxic_rex',name:'Токсичный тираннозавр',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:455,emoji:'🦖',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✧',weight:3},
 {id:'celestial_rex',name:'Небесный тираннозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:500,emoji:'🦖',biome:'Небесные земли',b1:'#e4b8ff',b2:'#49346e',sigil:'✦',weight:1.5},
 {id:'spirit_rex',name:'Духовный тираннозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:490,emoji:'🦖',biome:'Духовный мир',b1:'#70c9c4',b2:'#193d4a',sigil:'✦',weight:1.5},
 {id:'demonic_rex',name:'Демонический тираннозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:235,hp:500,emoji:'🦖',biome:'Преисподняя',b1:'#c13d46',b2:'#380e20',sigil:'✦',weight:1.5},
-{id:'lava_spino',name:'Лавовый спинозавр',level:580,rarity:'Легендарная',color:'#b65cff',atk:195,hp:460,emoji:'🦕',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✧',weight:3},
-{id:'frost_spino',name:'Ледяной спинозавр',level:570,rarity:'Легендарная',color:'#b65cff',atk:185,hp:450,emoji:'🦕',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
+{id:'lava_spino',name:'Лавовый спинозавр',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:460,emoji:'🦕',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✧',weight:3},
+{id:'frost_spino',name:'Ледяной спинозавр',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:450,emoji:'🦕',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
 {id:'thunder_spino',name:'Грозовой спинозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:480,emoji:'🦕',biome:'Горы',b1:'#7867b5',b2:'#211d48',sigil:'✦',weight:1.5},
-{id:'shadow_spino',name:'Теневой спинозавр',level:580,rarity:'Легендарная',color:'#b65cff',atk:200,hp:465,emoji:'🦕',biome:'Леса',b1:'#49345f',b2:'#171326',sigil:'✧',weight:3},
-{id:'poison_spino',name:'Ядовитый спинозавр',level:560,rarity:'Легендарная',color:'#b65cff',atk:185,hp:440,emoji:'🦕',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
+{id:'shadow_spino',name:'Теневой спинозавр',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:200,hp:465,emoji:'🦕',biome:'Леса',b1:'#49345f',b2:'#171326',sigil:'✧',weight:3},
+{id:'poison_spino',name:'Ядовитый спинозавр',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:440,emoji:'🦕',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
 {id:'crystal_spino',name:'Кристальный спинозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:480,emoji:'🦕',biome:'Горы',b1:'#65c5d9',b2:'#293d70',sigil:'✦',weight:1.5},
 {id:'celestial_spino',name:'Небесный спинозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:225,hp:495,emoji:'🦕',biome:'Небесные земли',b1:'#e4b8ff',b2:'#49346e',sigil:'✦',weight:1.5},
 {id:'spirit_spino',name:'Духовный спинозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:485,emoji:'🦕',biome:'Духовный мир',b1:'#70c9c4',b2:'#193d4a',sigil:'✦',weight:1.5},
 {id:'demonic_spino',name:'Демонический спинозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:235,hp:500,emoji:'🦕',biome:'Преисподняя',b1:'#c13d46',b2:'#380e20',sigil:'✦',weight:1.5},
-{id:'toxic_spino',name:'Токсичный спинозавр',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:455,emoji:'🦕',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✧',weight:3},
+{id:'toxic_spino',name:'Токсичный спинозавр',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:455,emoji:'🦕',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✧',weight:3},
 {id:'lava_giga',name:'Лавовый гиганотозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:500,emoji:'🦖',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✦',weight:1.5},
 {id:'frost_giga',name:'Ледяной гиганотозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:220,hp:500,emoji:'🦖',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✦',weight:1.5},
 {id:'thunder_giga',name:'Грозовой гиганотозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:240,hp:500,emoji:'🦖',biome:'Горы',b1:'#7867b5',b2:'#211d48',sigil:'✦',weight:1.5},
@@ -1931,60 +1931,60 @@ const creatures=[
 {id:'demonic_giga',name:'Демонический гиганотозавр',level:600,rarity:'Мифическая',color:'#ffb52e',atk:250,hp:500,emoji:'🦖',biome:'Преисподняя',b1:'#c13d46',b2:'#380e20',sigil:'✦',weight:1.5},
 {id:'toxic_giga',name:'Токсичный гиганотозавр',level:590,rarity:'Мифическая',color:'#ffb52e',atk:220,hp:490,emoji:'🦖',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✦',weight:1.5},
 {id:'lava_wyvern',name:'Лавовая виверна',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:480,emoji:'🐲',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✦',weight:1.5},
-{id:'frost_wyvern',name:'Ледяная виверна',level:580,rarity:'Легендарная',color:'#b65cff',atk:200,hp:465,emoji:'🐲',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
+{id:'frost_wyvern',name:'Ледяная виверна',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:200,hp:465,emoji:'🐲',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
 {id:'thunder_wyvern',name:'Грозовая виверна',level:600,rarity:'Мифическая',color:'#ffb52e',atk:225,hp:490,emoji:'🐲',biome:'Горы',b1:'#7867b5',b2:'#211d48',sigil:'✦',weight:1.5},
 {id:'shadow_wyvern',name:'Теневая виверна',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:480,emoji:'🐲',biome:'Леса',b1:'#49345f',b2:'#171326',sigil:'✦',weight:1.5},
-{id:'poison_wyvern',name:'Ядовитая виверна',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:455,emoji:'🐲',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
+{id:'poison_wyvern',name:'Ядовитая виверна',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:455,emoji:'🐲',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
 {id:'crystal_wyvern',name:'Кристальная виверна',level:590,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:485,emoji:'🐲',biome:'Горы',b1:'#65c5d9',b2:'#293d70',sigil:'✦',weight:1.5},
 {id:'celestial_wyvern',name:'Небесная виверна',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:495,emoji:'🐲',biome:'Небесные земли',b1:'#e4b8ff',b2:'#49346e',sigil:'✦',weight:1.5},
 {id:'spirit_wyvern_prime',name:'Древняя духовная виверна',level:600,rarity:'Мифическая',color:'#ffb52e',atk:225,hp:495,emoji:'🐲',biome:'Духовный мир',b1:'#70c9c4',b2:'#193d4a',sigil:'✦',weight:1.5},
 {id:'demonic_wyvern',name:'Демоническая виверна',level:600,rarity:'Мифическая',color:'#ffb52e',atk:240,hp:500,emoji:'🐲',biome:'Преисподняя',b1:'#c13d46',b2:'#380e20',sigil:'✦',weight:1.5},
 {id:'toxic_wyvern',name:'Токсичная виверна',level:580,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:480,emoji:'🐲',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✦',weight:1.5},
-{id:'lava_griffin',name:'Лавовый грифон',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:450,emoji:'🦅',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✧',weight:3},
-{id:'frost_griffin',name:'Ледяной грифон',level:560,rarity:'Легендарная',color:'#b65cff',atk:185,hp:440,emoji:'🦅',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
+{id:'lava_griffin',name:'Лавовый грифон',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:450,emoji:'🦅',biome:'Вулкан',b1:'#b94d2d',b2:'#421b20',sigil:'✧',weight:3},
+{id:'frost_griffin',name:'Ледяной грифон',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:440,emoji:'🦅',biome:'Снежные горы',b1:'#8ac9e8',b2:'#243d62',sigil:'✧',weight:3},
 {id:'thunder_griffin',name:'Грозовой грифон',level:590,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:475,emoji:'🦅',biome:'Горы',b1:'#7867b5',b2:'#211d48',sigil:'✦',weight:1.5},
-{id:'shadow_griffin',name:'Теневой грифон',level:580,rarity:'Легендарная',color:'#b65cff',atk:200,hp:460,emoji:'🦅',biome:'Леса',b1:'#49345f',b2:'#171326',sigil:'✧',weight:3},
-{id:'poison_griffin',name:'Ядовитый грифон',level:550,rarity:'Легендарная',color:'#b65cff',atk:180,hp:430,emoji:'🦅',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
-{id:'crystal_griffin',name:'Кристальный грифон',level:580,rarity:'Легендарная',color:'#b65cff',atk:200,hp:460,emoji:'🦅',biome:'Горы',b1:'#65c5d9',b2:'#293d70',sigil:'✧',weight:3},
+{id:'shadow_griffin',name:'Теневой грифон',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:200,hp:460,emoji:'🦅',biome:'Леса',b1:'#49345f',b2:'#171326',sigil:'✧',weight:3},
+{id:'poison_griffin',name:'Ядовитый грифон',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:180,hp:430,emoji:'🦅',biome:'Болота',b1:'#547d36',b2:'#1d3825',sigil:'✧',weight:3},
+{id:'crystal_griffin',name:'Кристальный грифон',level:580,rarity:'Легендарнаяя',color:'#b65cff',atk:200,hp:460,emoji:'🦅',biome:'Горы',b1:'#65c5d9',b2:'#293d70',sigil:'✧',weight:3},
 {id:'celestial_griffin_prime',name:'Высший небесный грифон',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:495,emoji:'🦅',biome:'Небесные земли',b1:'#e4b8ff',b2:'#49346e',sigil:'✦',weight:1.5},
 {id:'spirit_griffin_prime',name:'Древний духовный грифон',level:590,rarity:'Мифическая',color:'#ffb52e',atk:215,hp:485,emoji:'🦅',biome:'Духовный мир',b1:'#70c9c4',b2:'#193d4a',sigil:'✦',weight:1.5},
 {id:'demonic_griffin_prime',name:'Повелитель демонических грифонов',level:600,rarity:'Мифическая',color:'#ffb52e',atk:240,hp:500,emoji:'🦅',biome:'Преисподняя',b1:'#c13d46',b2:'#380e20',sigil:'✦',weight:1.5},
-{id:'toxic_griffin',name:'Токсичный грифон',level:570,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🦅',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✧',weight:3},
+{id:'toxic_griffin',name:'Токсичный грифон',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🦅',biome:'Аберрация',b1:'#80a33c',b2:'#25351d',sigil:'✧',weight:3},
 {id:'abyss_mosasaur',name:'Мозазавр Бездны',level:600,rarity:'Мифическая',color:'#ffb52e',atk:230,hp:500,emoji:'🦈',biome:'Океан',b1:'#173e70',b2:'#081629',sigil:'✦',weight:1.5},
 {id:'abyss_megalodon',name:'Мегалодон Бездны',level:590,rarity:'Мифическая',color:'#ffb52e',atk:220,hp:490,emoji:'🦈',biome:'Океан',b1:'#173e70',b2:'#081629',sigil:'✦',weight:1.5},
 {id:'abyss_tusoteuthis',name:'Тусотеутис Бездны',level:580,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:480,emoji:'🦑',biome:'Океан',b1:'#173e70',b2:'#081629',sigil:'✦',weight:1.5},
-{id:'abyss_basilosaurus',name:'Базилозавр Бездны',level:570,rarity:'Легендарная',color:'#b65cff',atk:190,hp:470,emoji:'🐋',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
-{id:'abyss_plesiosaur',name:'Плезиозавр Бездны',level:560,rarity:'Легендарная',color:'#b65cff',atk:185,hp:450,emoji:'🦕',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
-{id:'abyss_dunkleosteus',name:'Дунклеостей Бездны',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:460,emoji:'🐟',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
-{id:'abyss_xiphactinus',name:'Ксифактин Бездны',level:550,rarity:'Легендарная',color:'#b65cff',atk:185,hp:440,emoji:'🐟',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'abyss_basilosaurus',name:'Базилозавр Бездны',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:470,emoji:'🐋',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'abyss_plesiosaur',name:'Плезиозавр Бездны',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:450,emoji:'🦕',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'abyss_dunkleosteus',name:'Дунклеостей Бездны',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:460,emoji:'🐟',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'abyss_xiphactinus',name:'Ксифактин Бездны',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:440,emoji:'🐟',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
 {id:'abyss_shastasaurus',name:'Шастазавр Бездны',level:580,rarity:'Мифическая',color:'#ffb52e',atk:205,hp:480,emoji:'🐋',biome:'Океан',b1:'#173e70',b2:'#081629',sigil:'✦',weight:1.5},
 {id:'abyss_archelon',name:'Архелон Бездны',level:540,rarity:'Эпическая',color:'#299cff',atk:170,hp:430,emoji:'🐢',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'♛',weight:8},
-{id:'abyss_helicoprion',name:'Геликоприон Бездны',level:550,rarity:'Легендарная',color:'#b65cff',atk:180,hp:440,emoji:'🦈',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'abyss_helicoprion',name:'Геликоприон Бездны',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:180,hp:440,emoji:'🦈',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
 {id:'prime_raptor',name:'Первобытный раптор',level:450,rarity:'Эпическая',color:'#299cff',atk:150,hp:350,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
 {id:'prime_allosaurus',name:'Первобытный аллозавр',level:500,rarity:'Эпическая',color:'#299cff',atk:165,hp:390,emoji:'🦖',biome:'Горы',b1:'#80534b',b2:'#30202a',sigil:'♛',weight:8},
-{id:'prime_therizino',name:'Первобытный теризинозавр',level:520,rarity:'Легендарная',color:'#b65cff',atk:180,hp:420,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
-{id:'prime_carchar',name:'Первобытный кархародонтозавр',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🦖',biome:'Равнины',b1:'#80534b',b2:'#30202a',sigil:'✧',weight:3},
-{id:'prime_managarmr',name:'Первобытный манагармр',level:550,rarity:'Легендарная',color:'#b65cff',atk:185,hp:440,emoji:'🐉',biome:'Снежные горы',b1:'#668ba8',b2:'#263b55',sigil:'✧',weight:3},
-{id:'prime_shadowmane',name:'Первобытный теневой лев',level:570,rarity:'Легендарная',color:'#b65cff',atk:195,hp:460,emoji:'🦁',biome:'Эдем',b1:'#51316d',b2:'#21152f',sigil:'✧',weight:3},
-{id:'prime_rockdrake',name:'Первобытный скальный дракон',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🐉',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
-{id:'prime_bloodstalker',name:'Первобытный кровопийца',level:530,rarity:'Легендарная',color:'#b65cff',atk:180,hp:420,emoji:'🕷️',biome:'Болота',b1:'#66364f',b2:'#251629',sigil:'✧',weight:3},
-{id:'prime_basilisk',name:'Первобытный василиск',level:540,rarity:'Легендарная',color:'#b65cff',atk:185,hp:430,emoji:'🐍',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
+{id:'prime_therizino',name:'Первобытный теризинозавр',level:520,rarity:'Легендарнаяя',color:'#b65cff',atk:180,hp:420,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
+{id:'prime_carchar',name:'Первобытный кархародонтозавр',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🦖',biome:'Равнины',b1:'#80534b',b2:'#30202a',sigil:'✧',weight:3},
+{id:'prime_managarmr',name:'Первобытный манагармр',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:440,emoji:'🐉',biome:'Снежные горы',b1:'#668ba8',b2:'#263b55',sigil:'✧',weight:3},
+{id:'prime_shadowmane',name:'Первобытный теневой лев',level:570,rarity:'Легендарнаяя',color:'#b65cff',atk:195,hp:460,emoji:'🦁',biome:'Эдем',b1:'#51316d',b2:'#21152f',sigil:'✧',weight:3},
+{id:'prime_rockdrake',name:'Первобытный скальный дракон',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🐉',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
+{id:'prime_bloodstalker',name:'Первобытный кровопийца',level:530,rarity:'Легендарнаяя',color:'#b65cff',atk:180,hp:420,emoji:'🕷️',biome:'Болота',b1:'#66364f',b2:'#251629',sigil:'✧',weight:3},
+{id:'prime_basilisk',name:'Первобытный василиск',level:540,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:430,emoji:'🐍',biome:'Аберрация',b1:'#376a75',b2:'#172f3b',sigil:'✧',weight:3},
 {id:'prime_reaper',name:'Первобытный жнец',level:580,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:480,emoji:'👹',biome:'Аберрация',b1:'#51316d',b2:'#21152f',sigil:'✦',weight:1.5},
-{id:'prime_magmasaur',name:'Первобытный магмазавр',level:560,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🦖',biome:'Вулкан',b1:'#a34b35',b2:'#391b25',sigil:'✧',weight:3},
+{id:'prime_magmasaur',name:'Первобытный магмазавр',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🦖',biome:'Вулкан',b1:'#a34b35',b2:'#391b25',sigil:'✧',weight:3},
 {id:'prime_velonasaur',name:'Первобытный велонозавр',level:520,rarity:'Эпическая',color:'#299cff',atk:170,hp:390,emoji:'🦖',biome:'Экстинкция',b1:'#6b7650',b2:'#283021',sigil:'♛',weight:8},
 {id:'prime_desmodus',name:'Первобытный десмод',level:530,rarity:'Эпическая',color:'#299cff',atk:175,hp:400,emoji:'🦇',biome:'Пещеры',b1:'#593b6b',b2:'#21172c',sigil:'♛',weight:8},
 {id:'prime_rhyniognatha',name:'Первобытная риниогната',level:580,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:480,emoji:'🐝',biome:'Болота',b1:'#6a7337',b2:'#28321b',sigil:'✦',weight:1.5},
-{id:'prime_deinosuchus',name:'Первобытный дейнозух',level:550,rarity:'Легендарная',color:'#b65cff',atk:185,hp:450,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'✧',weight:3},
-{id:'prime_fasolasuchus',name:'Первобытный Фазолазух',level:550,rarity:'Легендарная',color:'#b65cff',atk:190,hp:450,emoji:'🐊',biome:'Пустыня',b1:'#bd713b',b2:'#493020',sigil:'✧',weight:3},
+{id:'prime_deinosuchus',name:'Первобытный дейнозух',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:450,emoji:'🐊',biome:'Болота',b1:'#3d7a70',b2:'#193b3c',sigil:'✧',weight:3},
+{id:'prime_fasolasuchus',name:'Первобытный Фазолазух',level:550,rarity:'Легендарнаяя',color:'#b65cff',atk:190,hp:450,emoji:'🐊',biome:'Пустыня',b1:'#bd713b',b2:'#493020',sigil:'✧',weight:3},
 {id:'prime_dreadnoughtus',name:'Первобытный дредноут',level:600,rarity:'Мифическая',color:'#ffb52e',atk:210,hp:500,emoji:'🦕',biome:'Равнины',b1:'#66865b',b2:'#263c2b',sigil:'✦',weight:1.5},
-{id:'prime_gigantoraptor',name:'Первобытный гигантораптор',level:530,rarity:'Легендарная',color:'#b65cff',atk:175,hp:420,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
-{id:'prime_shastasaurus',name:'Первобытный шастазавр',level:560,rarity:'Легендарная',color:'#b65cff',atk:185,hp:460,emoji:'🐋',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
+{id:'prime_gigantoraptor',name:'Первобытный гигантораптор',level:530,rarity:'Легендарнаяя',color:'#b65cff',atk:175,hp:420,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'✧',weight:3},
+{id:'prime_shastasaurus',name:'Первобытный шастазавр',level:560,rarity:'Легендарнаяя',color:'#b65cff',atk:185,hp:460,emoji:'🐋',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'✧',weight:3},
 {id:'prime_oasisaur',name:'Первобытный оазизавр',level:580,rarity:'Мифическая',color:'#ffb52e',atk:190,hp:500,emoji:'🦕',biome:'Пустыня',b1:'#bd9b55',b2:'#514027',sigil:'✦',weight:1.5},
 {id:'prime_ceratosaurus',name:'Первобытный цератозавр',level:520,rarity:'Эпическая',color:'#299cff',atk:170,hp:400,emoji:'🦖',biome:'Леса',b1:'#527a4b',b2:'#1c342b',sigil:'♛',weight:8},
 {id:'prime_yi_ling',name:'Первобытный Йи Линг',level:490,rarity:'Эпическая',color:'#299cff',atk:160,hp:370,emoji:'🦅',biome:'Горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
 {id:'prime_xiphactinus',name:'Первобытный иксифактин',level:510,rarity:'Эпическая',color:'#299cff',atk:165,hp:390,emoji:'🐟',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'♛',weight:8},
 {id:'prime_archelon',name:'Первобытный архелон',level:500,rarity:'Эпическая',color:'#299cff',atk:155,hp:420,emoji:'🐢',biome:'Океан',b1:'#245b85',b2:'#142a45',sigil:'♛',weight:8},
-{id:'prime_gryphon',name:'Первобытный грифон',level:540,rarity:'Легендарная',color:'#b65cff',atk:180,hp:430,emoji:'🦅',biome:'Горы',b1:'#806b9e',b2:'#302341',sigil:'✧',weight:3},
+{id:'prime_gryphon',name:'Первобытный грифон',level:540,rarity:'Легендарнаяя',color:'#b65cff',atk:180,hp:430,emoji:'🦅',biome:'Горы',b1:'#806b9e',b2:'#302341',sigil:'✧',weight:3},
 {id:'prime_woollyrhino',name:'Первобытный шерстистый носорог',level:500,rarity:'Эпическая',color:'#299cff',atk:160,hp:410,emoji:'🦏',biome:'Снежные горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
 {id:'prime_mammoth',name:'Первобытный мамонт',level:510,rarity:'Эпическая',color:'#299cff',atk:165,hp:420,emoji:'🦣',biome:'Снежные горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
 {id:'prime_argentavis',name:'Первобытный аргентавис',level:490,rarity:'Эпическая',color:'#299cff',atk:155,hp:370,emoji:'🦅',biome:'Горы',b1:'#71869b',b2:'#26384b',sigil:'♛',weight:8},
@@ -2103,14 +2103,14 @@ const creatures=[
 {id:'void_ocean_king',name:'Пустотный король океана',level:590,rarity:'Мифическая',color:'#7777ff',atk:245,hp:560,emoji:'🌊',biome:'Пустота',b1:'#383878',b2:'#11112d',sigil:'◈',weight:100},
 {id:'void_volcano_king',name:'Пустотный король вулкана',level:590,rarity:'Мифическая',color:'#7777ff',atk:245,hp:560,emoji:'🌋',biome:'Пустота',b1:'#383878',b2:'#11112d',sigil:'◈',weight:100},
 {id:'primal_raptor',name:'Первобытный Раптор',level:420,rarity:'Эпическая',color:'#d4a76a',atk:145,hp:320,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:70},
-{id:'primal_rex',name:'Первобытный Рекс',level:550,rarity:'Легендарная',color:'#d4a76a',atk:190,hp:440,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:85},
-{id:'primal_spino',name:'Первобытный Спинозавр',level:550,rarity:'Легендарная',color:'#d4a76a',atk:190,hp:440,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:85},
+{id:'primal_rex',name:'Первобытный Рекс',level:550,rarity:'Легендарнаяя',color:'#d4a76a',atk:190,hp:440,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:85},
+{id:'primal_spino',name:'Первобытный Спинозавр',level:550,rarity:'Легендарнаяя',color:'#d4a76a',atk:190,hp:440,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:85},
 {id:'primal_giga',name:'Первобытный Гиганотозавр',level:590,rarity:'Мифическая',color:'#d4a76a',atk:235,hp:550,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:100},
-{id:'primal_wyvern',name:'Первобытная Виверна',level:560,rarity:'Легендарная',color:'#d4a76a',atk:200,hp:460,emoji:'🐉',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:85},
-{id:'primal_griffin',name:'Первобытный Грифон',level:530,rarity:'Легендарная',color:'#d4a76a',atk:180,hp:420,emoji:'🦅',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:80},
+{id:'primal_wyvern',name:'Первобытная Виверна',level:560,rarity:'Легендарнаяя',color:'#d4a76a',atk:200,hp:460,emoji:'🐉',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:85},
+{id:'primal_griffin',name:'Первобытный Грифон',level:530,rarity:'Легендарнаяя',color:'#d4a76a',atk:180,hp:420,emoji:'🦅',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:80},
 {id:'primal_mammoth',name:'Первобытный Мамонт',level:480,rarity:'Эпическая',color:'#d4a76a',atk:160,hp:390,emoji:'🦣',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:75},
-{id:'primal_megalodon',name:'Первобытный Мегалодон',level:540,rarity:'Легендарная',color:'#d4a76a',atk:185,hp:430,emoji:'🦈',biome:'Древний океан',b1:'#80613b',b2:'#332514',sigil:'♜',weight:80},
-{id:'primal_therizino',name:'Первобытный Теризинозавр',level:520,rarity:'Легендарная',color:'#d4a76a',atk:180,hp:420,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:80},
+{id:'primal_megalodon',name:'Первобытный Мегалодон',level:540,rarity:'Легендарнаяя',color:'#d4a76a',atk:185,hp:430,emoji:'🦈',biome:'Древний океан',b1:'#80613b',b2:'#332514',sigil:'♜',weight:80},
+{id:'primal_therizino',name:'Первобытный Теризинозавр',level:520,rarity:'Легендарнаяя',color:'#d4a76a',atk:180,hp:420,emoji:'🦖',biome:'Древние земли',b1:'#80613b',b2:'#332514',sigil:'♜',weight:80},
 {id:'primal_dragon',name:'Первобытный Дракон',level:600,rarity:'Мифическая',color:'#d4a76a',atk:250,hp:580,emoji:'🐲',biome:'Древний вулкан',b1:'#80613b',b2:'#332514',sigil:'♜',weight:100},
 ,
 ,
@@ -2182,37 +2182,37 @@ const creatures=[
 {id:'celestial_king_seraph',name:'Небесный Король Серафим',level:600,rarity:'Мифическая',color:'#62d9ff',atk:270,hp:630,emoji:'🪽',biome:'Небеса',b1:'#267d9c',b2:'#103847',sigil:'✦',weight:100},
 {id:'spirit_king_ancient',name:'Древний Духовный Король',level:590,rarity:'Мифическая',color:'#a78bfa',atk:265,hp:620,emoji:'👻',biome:'Духовный лес',b1:'#59408c',b2:'#251a40',sigil:'☯',weight:100},
 {id:'void_king_destroyer',name:'Пустотный Король Разрушитель',level:600,rarity:'Мифическая',color:'#7777ff',atk:290,hp:700,emoji:'🌌',biome:'Пустота',b1:'#383878',b2:'#11112d',sigil:'◈',weight:100},
-{id:'magma_golem',name:'Магмовый Голем',level:620,rarity:'Бос',color:'#ff5722',atk:366,hp:750,emoji:'🗿',biome:'Вулкан',b1:'#a83218',b2:'#351008',sigil:'☠',weight:0},
+{id:'magma_golem',name:'Магмовый Голем',level:620,rarity:'Босс',color:'#ff5722',atk:366,hp:750,emoji:'🗿',biome:'Вулкан',b1:'#a83218',b2:'#351008',sigil:'☠',weight:0},
 ,
-{id:'obsidian_behemoth',name:'Обсидиановый Бегемот',level:610,rarity:'Бос',color:'#a78bfa',atk:360,hp:780,emoji:'🦍',biome:'Обсидиановые земли',b1:'#59408c',b2:'#251a40',sigil:'♜',weight:0},
-{id:'lunar_wyrm',name:'Лунный Змей',level:620,rarity:'Бос',color:'#62d9ff',atk:372,hp:740,emoji:'🐉',biome:'Лунные горы',b1:'#267d9c',b2:'#103847',sigil:'✦',weight:0},
-{id:'volcanic_titan',name:'Вулканический Титан',level:650,rarity:'Бос',color:'#ff6b35',atk:396,hp:850,emoji:'🌋',biome:'Вулкан',b1:'#a83218',b2:'#351008',sigil:'☠',weight:0},
-{id:'abyss_kraken',name:'Кракен Бездны',level:650,rarity:'Бос',color:'#4169e1',atk:408,hp:900,emoji:'🦑',biome:'Океан',b1:'#183b70',b2:'#07152b',sigil:'♆',weight:0},
-{id:'frost_wyvern_king',name:'Ледяной Король Виверн',level:640,rarity:'Бос',color:'#8be9ff',atk:390,hp:820,emoji:'🐲',biome:'Ледяные земли',b1:'#287b9b',b2:'#102c45',sigil:'❄',weight:0},
-{id:'toxic_behemoth',name:'Ядовитый Бегемот',level:640,rarity:'Бос',color:'#8bc34a',atk:384,hp:880,emoji:'☣️',biome:'Заражённые земли',b1:'#426b20',b2:'#172b0c',sigil:'☣',weight:0},
-{id:'thunder_colossus',name:'Громовой Колосс',level:660,rarity:'Бос',color:'#ffdf4d',atk:420,hp:900,emoji:'⚡',biome:'Горные земли',b1:'#9b741c',b2:'#352609',sigil:'⚡',weight:0},
-{id:'ancient_mammoth_king',name:'Древний Король Мамонтов',level:630,rarity:'Бос',color:'#b58b62',atk:372,hp:950,emoji:'🦣',biome:'Тундра',b1:'#795b42',b2:'#302216',sigil:'♜',weight:0},
-{id:'ocean_leviathan',name:'Океанический Левиафан',level:670,rarity:'Бос',color:'#27c5c5',atk:432,hp:950,emoji:'🐋',biome:'Глубокий океан',b1:'#176b78',b2:'#09252e',sigil:'♆',weight:0},
-{id:'demonic_spider_queen',name:'Демоническая Королева Пауков',level:660,rarity:'Бос',color:'#d32f2f',atk:426,hp:880,emoji:'🕷️',biome:'Демонические земли',b1:'#8b1717',b2:'#300707',sigil:'☠',weight:0},
-{id:'crystal_titan',name:'Кристальный Титан',level:650,rarity:'Бос',color:'#c084fc',atk:402,hp:920,emoji:'💎',biome:'Кристальные пещеры',b1:'#7542a8',b2:'#28143d',sigil:'✦',weight:0},
+{id:'obsidian_behemoth',name:'Обсидиановый Бегемот',level:610,rarity:'Босс',color:'#a78bfa',atk:360,hp:780,emoji:'🦍',biome:'Обсидиановые земли',b1:'#59408c',b2:'#251a40',sigil:'♜',weight:0},
+{id:'lunar_wyrm',name:'Лунный Змей',level:620,rarity:'Босс',color:'#62d9ff',atk:372,hp:740,emoji:'🐉',biome:'Лунные горы',b1:'#267d9c',b2:'#103847',sigil:'✦',weight:0},
+{id:'volcanic_titan',name:'Вулканический Титан',level:650,rarity:'Босс',color:'#ff6b35',atk:396,hp:850,emoji:'🌋',biome:'Вулкан',b1:'#a83218',b2:'#351008',sigil:'☠',weight:0},
+{id:'abyss_kraken',name:'Кракен Бездны',level:650,rarity:'Босс',color:'#4169e1',atk:408,hp:900,emoji:'🦑',biome:'Океан',b1:'#183b70',b2:'#07152b',sigil:'♆',weight:0},
+{id:'frost_wyvern_king',name:'Ледяной Король Виверн',level:640,rarity:'Босс',color:'#8be9ff',atk:390,hp:820,emoji:'🐲',biome:'Ледяные земли',b1:'#287b9b',b2:'#102c45',sigil:'❄',weight:0},
+{id:'toxic_behemoth',name:'Ядовитый Бегемот',level:640,rarity:'Босс',color:'#8bc34a',atk:384,hp:880,emoji:'☣️',biome:'Заражённые земли',b1:'#426b20',b2:'#172b0c',sigil:'☣',weight:0},
+{id:'thunder_colossus',name:'Громовой Колосс',level:660,rarity:'Босс',color:'#ffdf4d',atk:420,hp:900,emoji:'⚡',biome:'Горные земли',b1:'#9b741c',b2:'#352609',sigil:'⚡',weight:0},
+{id:'ancient_mammoth_king',name:'Древний Король Мамонтов',level:630,rarity:'Босс',color:'#b58b62',atk:372,hp:950,emoji:'🦣',biome:'Тундра',b1:'#795b42',b2:'#302216',sigil:'♜',weight:0},
+{id:'ocean_leviathan',name:'Океанический Левиафан',level:670,rarity:'Босс',color:'#27c5c5',atk:432,hp:950,emoji:'🐋',biome:'Глубокий океан',b1:'#176b78',b2:'#09252e',sigil:'♆',weight:0},
+{id:'demonic_spider_queen',name:'Демоническая Королева Пауков',level:660,rarity:'Босс',color:'#d32f2f',atk:426,hp:880,emoji:'🕷️',biome:'Демонические земли',b1:'#8b1717',b2:'#300707',sigil:'☠',weight:0},
+{id:'crystal_titan',name:'Кристальный Титан',level:650,rarity:'Босс',color:'#c084fc',atk:402,hp:920,emoji:'💎',biome:'Кристальные пещеры',b1:'#7542a8',b2:'#28143d',sigil:'✦',weight:0},
 ,
-{id:'darkness_emperor',name:'Император Тьмы',level:680,rarity:'Бос',color:'#9b59b6',atk:456,hp:1000,emoji:'👑',biome:'Тёмные земли',b1:'#542b70',b2:'#1c0c2b',sigil:'♛',weight:0},
-{id:'primordial_destroyer',name:'Первобытный Разрушитель',level:700,rarity:'Бос',color:'#ff3b3b',atk:480,hp:1100,emoji:'🔥',biome:'Первобытный мир',b1:'#9b2020',b2:'#300707',sigil:'☠',weight:0},
-{id:'jerboa',name:'Тушканчик',level:150,rarity:'Звичайна',color:'#c9a477',atk:20,hp:90,emoji:'🐭',biome:'Пустиня',b1:'#927044',b2:'#3d2b1c',sigil:'◉',weight:5},
+{id:'darkness_emperor',name:'Император Тьмы',level:680,rarity:'Босс',color:'#9b59b6',atk:456,hp:1000,emoji:'👑',biome:'Тёмные земли',b1:'#542b70',b2:'#1c0c2b',sigil:'♛',weight:0},
+{id:'primordial_destroyer',name:'Первобытный Разрушитель',level:700,rarity:'Босс',color:'#ff3b3b',atk:480,hp:1100,emoji:'🔥',biome:'Первобытный мир',b1:'#9b2020',b2:'#300707',sigil:'☠',weight:0},
+{id:'jerboa',name:'Тушканчик',level:150,rarity:'Обычная',color:'#c9a477',atk:20,hp:90,emoji:'🐭',biome:'Пустиня',b1:'#927044',b2:'#3d2b1c',sigil:'◉',weight:5},
 ,
-{id:'titan_raptor',name:'Титан Раптор',level:600,rarity:'Бос',color:'#d97757',atk:336,hp:650,emoji:'🦖',biome:'Древние земли',b1:'#87503b',b2:'#321d18',sigil:'☠',weight:0},
-{id:'titan_rex',name:'Титан Рекс',level:620,rarity:'Бос',color:'#d94b43',atk:384,hp:780,emoji:'🦖',biome:'Древние земли',b1:'#8b302b',b2:'#35110f',sigil:'☠',weight:0},
-{id:'titan_spino',name:'Титан Спинозавр',level:620,rarity:'Бос',color:'#4d9c91',atk:378,hp:760,emoji:'🦕',biome:'Болота',b1:'#28665f',b2:'#102e2b',sigil:'☠',weight:0},
-{id:'titan_giga',name:'Титан Гиганотозавр',level:650,rarity:'Бос',color:'#a64d4d',atk:420,hp:900,emoji:'🦖',biome:'Горные земли',b1:'#743333',b2:'#2b1010',sigil:'☠',weight:0},
-{id:'titan_wyvern',name:'Титан Виверна',level:640,rarity:'Бос',color:'#c56b43',atk:396,hp:820,emoji:'🐉',biome:'Вулкан',b1:'#8b3e26',b2:'#35150d',sigil:'🔥',weight:0},
-{id:'titan_griffin',name:'Титан Грифон',level:610,rarity:'Бос',color:'#b69a58',atk:360,hp:740,emoji:'🦅',biome:'Горные земли',b1:'#786333',b2:'#30250f',sigil:'✦',weight:0},
-{id:'titan_mammoth',name:'Титан Мамонт',level:610,rarity:'Бос',color:'#9c8875',atk:348,hp:850,emoji:'🦣',biome:'Тундра',b1:'#685545',b2:'#2b211b',sigil:'❄',weight:0},
-{id:'titan_megalodon',name:'Титан Мегалодон',level:630,rarity:'Бос',color:'#4389b8',atk:390,hp:880,emoji:'🦈',biome:'Океан',b1:'#245b83',b2:'#0d263d',sigil:'♆',weight:0},
-{id:'titan_therizino',name:'Титан Теризинозавр',level:620,rarity:'Бос',color:'#7eaa62',atk:372,hp:800,emoji:'🦖',biome:'Лес',b1:'#4b7837',b2:'#1c3215',sigil:'♧',weight:0},
-{id:'titan_dragon',name:'Титан Дракон',level:680,rarity:'Бос',color:'#e56b35',atk:456,hp:1000,emoji:'🐲',biome:'Огненная арена',b1:'#9a3d1e',b2:'#3d1209',sigil:'🔥',weight:0},
-{id:'titan_king_colossus',name:'Титан Колосс',level:670,rarity:'Бос',color:'#a78b70',atk:444,hp:1050,emoji:'🗿',biome:'Древние земли',b1:'#70553d',b2:'#2c1d12',sigil:'♜',weight:0},
-{id:'abyssal_serpent',name:'Змей Бездны',level:650,rarity:'Бос',color:'#5578c9',atk:432,hp:920,emoji:'🐍',biome:'Бездна',b1:'#304a91',b2:'#101b3d',sigil:'♆',weight:0},
-{id:'mutant_hydra',name:'Мутантная Гидра',level:660,rarity:'Бос',color:'#83a84a',atk:444,hp:980,emoji:'🐉',biome:'Заражённые земли',b1:'#506d28',b2:'#1b2b0d',sigil:'☣',weight:0}
+{id:'titan_raptor',name:'Титан Раптор',level:600,rarity:'Босс',color:'#d97757',atk:336,hp:650,emoji:'🦖',biome:'Древние земли',b1:'#87503b',b2:'#321d18',sigil:'☠',weight:0},
+{id:'titan_rex',name:'Титан Рекс',level:620,rarity:'Босс',color:'#d94b43',atk:384,hp:780,emoji:'🦖',biome:'Древние земли',b1:'#8b302b',b2:'#35110f',sigil:'☠',weight:0},
+{id:'titan_spino',name:'Титан Спинозавр',level:620,rarity:'Босс',color:'#4d9c91',atk:378,hp:760,emoji:'🦕',biome:'Болота',b1:'#28665f',b2:'#102e2b',sigil:'☠',weight:0},
+{id:'titan_giga',name:'Титан Гиганотозавр',level:650,rarity:'Босс',color:'#a64d4d',atk:420,hp:900,emoji:'🦖',biome:'Горные земли',b1:'#743333',b2:'#2b1010',sigil:'☠',weight:0},
+{id:'titan_wyvern',name:'Титан Виверна',level:640,rarity:'Босс',color:'#c56b43',atk:396,hp:820,emoji:'🐉',biome:'Вулкан',b1:'#8b3e26',b2:'#35150d',sigil:'🔥',weight:0},
+{id:'titan_griffin',name:'Титан Грифон',level:610,rarity:'Босс',color:'#b69a58',atk:360,hp:740,emoji:'🦅',biome:'Горные земли',b1:'#786333',b2:'#30250f',sigil:'✦',weight:0},
+{id:'titan_mammoth',name:'Титан Мамонт',level:610,rarity:'Босс',color:'#9c8875',atk:348,hp:850,emoji:'🦣',biome:'Тундра',b1:'#685545',b2:'#2b211b',sigil:'❄',weight:0},
+{id:'titan_megalodon',name:'Титан Мегалодон',level:630,rarity:'Босс',color:'#4389b8',atk:390,hp:880,emoji:'🦈',biome:'Океан',b1:'#245b83',b2:'#0d263d',sigil:'♆',weight:0},
+{id:'titan_therizino',name:'Титан Теризинозавр',level:620,rarity:'Босс',color:'#7eaa62',atk:372,hp:800,emoji:'🦖',biome:'Лес',b1:'#4b7837',b2:'#1c3215',sigil:'♧',weight:0},
+{id:'titan_dragon',name:'Титан Дракон',level:680,rarity:'Босс',color:'#e56b35',atk:456,hp:1000,emoji:'🐲',biome:'Огненная арена',b1:'#9a3d1e',b2:'#3d1209',sigil:'🔥',weight:0},
+{id:'titan_king_colossus',name:'Титан Колосс',level:670,rarity:'Босс',color:'#a78b70',atk:444,hp:1050,emoji:'🗿',biome:'Древние земли',b1:'#70553d',b2:'#2c1d12',sigil:'♜',weight:0},
+{id:'abyssal_serpent',name:'Змей Бездны',level:650,rarity:'Босс',color:'#5578c9',atk:432,hp:920,emoji:'🐍',biome:'Бездна',b1:'#304a91',b2:'#101b3d',sigil:'♆',weight:0},
+{id:'mutant_hydra',name:'Мутантная Гидра',level:660,rarity:'Босс',color:'#83a84a',atk:444,hp:980,emoji:'🐉',biome:'Заражённые земли',b1:'#506d28',b2:'#1b2b0d',sigil:'☣',weight:0}
 ].filter(Boolean);
 
 let state;
@@ -2269,7 +2269,7 @@ function exportSave(){
  if(window.AndroidSave&&AndroidSave.saveBackup){
   let base64=btoa(unescape(encodeURIComponent(data)));
   AndroidSave.saveBackup(base64);
-  document.getElementById('packMessage').textContent='Резервну копію збережено!';
+  document.getElementById('packMessage').textContent='Резервная копия сохранена!';
  }else{
   let blob=new Blob([data],{type:'application/json'});
   let url=URL.createObjectURL(blob);
@@ -2280,7 +2280,7 @@ function exportSave(){
   link.click();
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-  document.getElementById('packMessage').textContent='Резервну копію завантажено!';
+  document.getElementById('packMessage').textContent='Резервная копия загружена!';
  }
 }
 function importSave(file){
@@ -2295,9 +2295,9 @@ if(state.orbitalPreviewTest8!==true){
  state.orbitalPreviewTest8=true;
 }
 save();
-   alert('Прогрес відновлено!');
+   alert('Прогресс восстановлен!');
   }catch(e){
-   alert('Помилка резервної копії!');
+   alert('Ошибка резервной копии!');
   }
  };
  reader.readAsText(file);
@@ -2375,7 +2375,7 @@ function showSeasonRewardPopup(level,special,crystalReward){
  const pack=level%5===0?'<div>📦 +1 пакунок</div>':'';
  const card=special?'<div>🃏 Особлива картка додана в колекцію!</div>':'';
  const crystals=crystalReward?'<div><img src="assets/crystal.png" class="crystal-icon" alt=""> +'+crystalReward+' кристалів</div>':'';
- overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 РІВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div><img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"> +'+bonus+' амберу</div>'+crystals+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Нагорода сезонного пропуску"><div class="season-reward-title">🏆 УРОВЕНЬ '+level+'! 🏆</div><div class="season-reward-icon">'+icon+'</div><div class="season-reward-title">'+title+'</div><div class="season-reward-details"><div><img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"> +'+bonus+' амберу</div>'+crystals+pack+card+'</div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -2418,7 +2418,7 @@ function renderSeasonPass(){
  const next=document.getElementById('seasonPassNextReward');
  const rewards=document.getElementById('seasonPassRewards');
  if(!levelEl||!xpEl||!bar||!next||!rewards)return;
- levelEl.textContent='Рівень '+level+' / 30';
+ levelEl.textContent='Уровень '+level+' / 30';
  xpEl.textContent=level>=30?'СЕЗОН ЗАВЕРШЕНО':xp+' / '+needed+' сезонного XP';
  bar.style.width=(level>=30?100:Math.min(100,xp/needed*100))+'%';
  const available=Array.from({length:level},(_,i)=>i+1).filter(n=>!claimed.includes(n)).length;
@@ -2429,7 +2429,7 @@ function renderSeasonPass(){
   const special=specialRewards[n];
   const reward=n%5===0?'50 амбер + 1 📦':'50 амбер';
   const action=done?'✅ ОТРИМАНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТИ</button>':'🔒 ЗАКРИТО';
-  return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Рівень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
+  return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Уровень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
  }).join('');
 }
 function addPlayerXp(amount){
@@ -2525,12 +2525,12 @@ if(claimButton)claimButton.classList.add('hidden');
  timer.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
 }
 const orbitalDropTypes=[
- {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarities:['Звичайна'],chance:40,effect:'orbital-common'},
- {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarities:['Незвичайна'],chance:25,effect:'orbital-uncommon'},
- {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarities:['Епічна','Эпическая','Рідкісна'],chance:17,effect:'orbital-epic'},
- {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarities:['Легендарна','Легендарная'],chance:10,effect:'orbital-legendary'},
- {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarities:['Міфічна','Мифическая'],chance:6,effect:'orbital-mythic'},
- {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarities:['Бос'],chance:2,effect:'orbital-boss'}
+ {name:'ОБЫЧНЫЙ',emoji:'⚪',color:'#aab4c0',rarities:['Обычная'],chance:40,effect:'orbital-common'},
+ {name:'НЕОБЫЧНЫЙ',emoji:'🟢',color:'#20c879',rarities:['Необычная'],chance:25,effect:'orbital-uncommon'},
+ {name:'ЭПИЧЕСКИЙ',emoji:'🔵',color:'#299cff',rarities:['Эпическая','Эпическая','Редкая'],chance:17,effect:'orbital-epic'},
+ {name:'ЛЕГЕНДАРНЫЙ',emoji:'🟣',color:'#b65cff',rarities:['Легендарная','Легендарнаяя'],chance:10,effect:'orbital-legendary'},
+ {name:'МИФИЧЕСКИЙ',emoji:'🟡',color:'#ffb52e',rarities:['Мифическая','Мифическая'],chance:6,effect:'orbital-mythic'},
+ {name:'БОССОВЫЙ',emoji:'🔴',color:'#ff414d',rarities:['Босс'],chance:2,effect:'orbital-boss'}
 ];
 
 let orbitalOpening=false;
@@ -2683,11 +2683,11 @@ function showDailyRewardAnimation(reward,day){
 }
 function claimDailyReward(){
  if(state.lastDailyReward===todayKey()){
-  document.getElementById('dailyStatus').textContent='Сьогодні нагороду вже отримано!';
+  document.getElementById('dailyStatus').textContent='Сегодня награда уже получена!';
   return;
  }
  if(state.dailyRewardDay>=30){
-  document.getElementById('dailyStatus').textContent='Усі 30 нагород отримано!';
+  document.getElementById('dailyStatus').textContent='Все 30 наград получены!';
   return;
  }
  const rewards=[
@@ -2716,7 +2716,7 @@ function claimDailyReward(){
  save();
  render();
  document.getElementById('dailyStatus').textContent=
-  '🎉 Нагороду за день '+state.dailyRewardDay+' отримано! Завтра чекає наступна.';
+  '🎉 Награду за день '+state.dailyRewardDay+' получена! Завтра ждет следующая.';
   showDailyRewardAnimation(reward,day);
 }
 function playHitSound(critical){
@@ -2805,7 +2805,7 @@ function showDamage(card){
    }
 }
 const BOSS_IDS = new Set(["broodmother","moeder","dragon_boss","megapithecus","overseer","manticore","king_titan","rockwell","rockwell_prime","master_controller","ice_titan","forest_titan","desert_titan","fenrisulfr","beyla","steinbjorn","hati_skoll","dinopithecus_king","ice_titan_king","forest_titan_king","desert_titan_king","king_titan_emperor","titan_raptor","titan_rex","titan_spino","titan_giga","titan_wyvern","titan_griffin","titan_mammoth","titan_megalodon","titan_therizino","titan_dragon","primal_king_titan","titan_king_colossus","magma_golem","abyssal_serpent","obsidian_behemoth","lunar_wyrm","volcanic_titan","abyss_kraken","frost_wyvern_king","toxic_behemoth","thunder_colossus","ancient_mammoth_king","ocean_leviathan","demonic_spider_queen","crystal_titan","mutant_hydra","darkness_emperor","primordial_destroyer"]);
-function isBossCreature(c){return !!c&&(c.rarity==='Бос'||BOSS_IDS.has(c.id));}
+function isBossCreature(c){return !!c&&(c.rarity==='Босс'||BOSS_IDS.has(c.id));}
 function creatureMaxHp(c){return c.hp*(isBossCreature(c)?200:100);}
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};const COMMON_CREATURE_IMAGES={
@@ -2817,25 +2817,25 @@ rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};const 
 };
 function card(c,count=0,showBossSelect=true){
  let isBoss=isBossCreature(c),hp=creatureMaxHp(c);
- let rarityClass=['Легендарна','Легендарная'].includes(c.rarity)?'legendary':['Міфічна','Мифическая'].includes(c.rarity)?'mythic':['Епічна','Эпическая'].includes(c.rarity)?'epic':'';
+ let rarityClass=['Легендарная','Легендарнаяя'].includes(c.rarity)?'legendary':['Мифическая','Мифическая'].includes(c.rarity)?'mythic':['Эпическая','Эпическая'].includes(c.rarity)?'epic':'';
  let reward=['primordial_destroyer','darkness_emperor'].includes(c.id)?1000:c.level>=660?500:c.level>=630?250:100;
  return `<div class="boss-card-wrap"><article class="card ${rarityClass} ${isBoss?'boss':''}" data-creature-id="${c.id}" data-is-boss="${isBoss}" data-max-hp="${hp}" data-current-hp="${hp}" onclick="handleCardTap(this)" style="--rarity:${c.color};--biome1:${c.b1};--biome2:${c.b2}">
  <div class="card-flip-inner">
   <div class="card-face card-front ${COMMON_CREATURE_IMAGES[c.id]?'photo-front':''}" ${COMMON_CREATURE_IMAGES[c.id] ? "style=\"background-image:url(assets/common-creatures/" + COMMON_CREATURE_IMAGES[c.id] + ")\"" : ""}>
-   ${COMMON_CREATURE_IMAGES[c.id]? `<div class="antique-card-photo-shade"></div><div class="antique-card-photo-title">${c.name}</div>` : `<div class="antique-card-frame"><div class="antique-card-heading">${isBoss?'☠ ARK · BOSS':'ARK · SURVIVOR'}</div><div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}</span></div><div class="antique-card-name">${c.name}</div><div class="antique-card-type">${c.rarity} · Рівень ${c.level}</div><div class="antique-card-power">⚔ ${c.atk}　 ♥ ${hp}</div><div class="antique-card-corners">✦　　　　　　　　　✦</div></div>`}
+   ${COMMON_CREATURE_IMAGES[c.id]? `<div class="antique-card-photo-shade"></div><div class="antique-card-photo-title">${c.name}</div>` : `<div class="antique-card-frame"><div class="antique-card-heading">${isBoss?'☠ ARK · BOSS':'ARK · SURVIVOR'}</div><div class="antique-card-art"><div class="antique-card-sun"></div><span class="antique-card-creature">${c.emoji||"🦖"}</span></div><div class="antique-card-name">${c.name}</div><div class="antique-card-type">${c.rarity} · Уровень ${c.level}</div><div class="antique-card-power">⚔ ${c.atk}　 ♥ ${hp}</div><div class="antique-card-corners">✦　　　　　　　　　✦</div></div>`}
   </div>
   <div class="card-face card-back">
    <div class="antique-card-frame antique-back-frame">
     <div class="antique-card-heading">ARK · ХАРАКТЕРИСТИКИ</div>
     <div class="antique-back-title">${c.name}</div>
     <div class="antique-back-rarity">${c.rarity}</div>
-    <div class="antique-stat-row"><span>Рівень</span><strong>${c.level}</strong></div>
+    <div class="antique-stat-row"><span>Уровень</span><strong>${c.level}</strong></div>
     <div class="antique-stat-row"><span>Атака</span><strong>⚔ ${c.atk}</strong></div>
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
-    <div class="antique-stat-row"><span>Біом</span><strong>${c.biome||'Невідомий'}</strong></div>
-    <div class="antique-stat-row"><span>Тип</span><strong>${isBoss?'Бос':(c.type||c.category||'Істота')}</strong></div>
+    <div class="antique-stat-row"><span>Биом</span><strong>${c.biome||'Неизвестный'}</strong></div>
+    <div class="antique-stat-row"><span>Тип</span><strong>${isBoss?'Босс':(c.type||c.category||'Существо')}</strong></div>
     ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} ${icon}</strong></div>`:''}
-    ${count?`<div class="antique-stat-row"><span>У колекції</span><strong>${count}</strong></div>`:''}
+    ${count?`<div class="antique-stat-row"><span>В коллекции</span><strong>${count}</strong></div>`:''}
     
    </div>
    
@@ -2858,7 +2858,7 @@ let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
 document.getElementById('amberCount').textContent=state.amber;
 document.getElementById('crystalCount').textContent=Number(state.crystals)||0;
 const xpNeeded=100+state.playerLevel*50;
-document.getElementById('playerLevel').textContent='⭐ РІВЕНЬ '+state.playerLevel;
+document.getElementById('playerLevel').textContent='⭐ УРОВЕНЬ '+state.playerLevel;
 document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
 document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
 renderSeasonPass();
@@ -2866,8 +2866,8 @@ if(document.getElementById('tasks')&&!document.getElementById('tasks').classList
 document.getElementById('packCount').textContent=state.packs;
 document.getElementById('uniqueCount').textContent=owned.length+'/'+creatures.length;
 document.getElementById('cardCount').textContent=Object.values(state.owned).reduce((a,b)=>a+b,0);
-document.getElementById('progressText').textContent=`Знайдено ${owned.length} із ${creatures.length} істот`;
-document.getElementById('collectionCards').innerHTML=creatures.filter(c=>(state.owned[c.id]||0)>0).map(c=>card(c,state.owned[c.id])).join('')||'<div class="notice">Колекція поки порожня. Відкрий перший пакунок!</div>';
+document.getElementById('progressText').textContent=`Найдено ${owned.length} из ${creatures.length} существ`;
+document.getElementById('collectionCards').innerHTML=creatures.filter(c=>(state.owned[c.id]||0)>0).map(c=>card(c,state.owned[c.id])).join('')||'<div class="notice">Коллекция пока пуста. Открой первый набор!</div>';
 // Стару кнопку відкриття набору прибрано: набори відкриваються з інвентаря.
  const rewards=[
   10,15,20,25,30,35,1,40,45,50,
@@ -2876,8 +2876,8 @@ document.getElementById('collectionCards').innerHTML=creatures.filter(c=>(state.
  ];
  const dailyDone=Math.min(30,Math.max(0,Number(state.dailyRewardDay)||0));
  document.getElementById('dailyStatus').textContent=
-  dailyDone>=30?'🏆 Усі 30 щоденних нагород зібрано!':
-  state.lastDailyReward===todayKey()?'✅ Сьогоднішню нагороду вже забрано. Повертайся завтра!':'Забирай нагороду щодня та відкривай наступні бонуси.';
+  dailyDone>=30?'🏆 Все 30 ежедневных наград собраны!':
+  state.lastDailyReward===todayKey()?'✅ Сегодняшняя награда уже получена. Возвращайся завтра!':'Забирай награду каждый день и открывай следующие бонусы.';
  document.getElementById('dailyProgressCount').textContent=dailyDone+' / 30';
  document.getElementById('dailyProgressFill').style.width=(dailyDone/30*100)+'%';
  document.getElementById('dailyRewardButton').disabled=
@@ -2921,13 +2921,13 @@ function purchaseCrystalCreature(id){
  const cost=offers[id];
  const creature=creatures.find(c=>c&&c.id===id);
  if(!cost||!creature||isBossCreature(creature))return;
- if((Number(state.crystals)||0)<cost){alert('Недостатньо кристалів!');return;}
+ if((Number(state.crystals)||0)<cost){alert('Недостаточно кристаллов!');return;}
  state.crystals-=cost;
  state.owned[id]=(Number(state.owned[id])||0)+1;
  save();
  const overlay=document.createElement('div');
  overlay.className='season-reward-overlay';
- overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка за кристали"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">'+(creature.emoji||'💎')+'</div><div class="season-reward-title">'+creature.name+'</div><div class="season-reward-details"><div>🃏 Картку додано до колекції!</div><div>💎 Списано '+cost+' кристалів</div><div>💎 Залишок: '+state.crystals+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
+ overlay.innerHTML='<div class="season-reward-popup" role="dialog" aria-label="Покупка за кристали"><div class="season-reward-title">ПОКУПКА УСПІШНА!</div><div class="season-reward-icon">'+(creature.emoji||'💎')+'</div><div class="season-reward-title">'+creature.name+'</div><div class="season-reward-details"><div>🃏 Карта добавлена в коллекцию!</div><div>💎 Списано '+cost+' кристалів</div><div>💎 Залишок: '+state.crystals+'</div></div><button class="season-reward-close" type="button">ЧУДОВО!</button></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  overlay.querySelector('.season-reward-close').addEventListener('click',()=>overlay.remove());
  document.body.appendChild(overlay);
@@ -2940,7 +2940,7 @@ function purchasePack(type='normal'){
  state[selected.field]=(Number(state[selected.field])||0)+1;
  save();
  render();
- document.getElementById('packMessage').textContent='Набір додано до інвентаря! Відкрий його там.';
+ document.getElementById('packMessage').textContent='Набор добавлен в инвентарь! Открой его там.';
  document.getElementById('results').innerHTML='';
  showPackPurchasePopup(type);
 }
@@ -2949,16 +2949,16 @@ function openPack(type='normal'){
   const selected=packTypes[type]||packTypes.normal;
   if((Number(state[selected.field])||0)<1){renderInventory();return}
   const packCreatures=creatures.filter(c=>!isBossCreature(c));
-  if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Немає доступних карток. Набір залишився в інвентарі.</div>';return}
+  if(!packCreatures.length){document.getElementById('inventoryPacks').innerHTML='<div class="notice">Нет доступных карт. Набор остался в инвентаре.</div>';return}
   const rarityWeight=c=>{const r=String(c.rarity||'').toLocaleLowerCase();if(r.includes('миф')||r.includes('міф'))return type==='epic'?7:type==='legendary'?5:1;if(r.includes('легенд'))return type==='epic'?4.5:type==='legendary'?3.5:1;if(r.includes('эпич')||r.includes('епіч'))return type==='epic'?2.5:type==='legendary'?2:1;if(r.includes('редк')||r.includes('рідк'))return type==='epic'?1.2:type==='legendary'?1.5:1;if(r.includes('необыч')||r.includes('незвич'))return type==='epic'?.35:type==='legendary'?.65:1;if(r.includes('обыч')||r.includes('звич'))return type==='epic'?.12:type==='legendary'?.3:1;return 1};
   const weights=packCreatures.map(c=>Math.max(0,Number(c.weight)||1)*rarityWeight(c));
   if(!weights.some(w=>w>0)){renderInventory();return}
   state[selected.field]--;let pulled=[];let newlyCollected=0;
   for(let i=0;i<5;i++){const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,chosen=packCreatures[0];for(let n=0;n<packCreatures.length;n++){roll-=weights[n];if(roll<=0){chosen=packCreatures[n];break}}if(state.owned[chosen.id])state.amber+=2;else{state.owned[chosen.id]=0;newlyCollected++}state.owned[chosen.id]=(Number(state.owned[chosen.id])||0)+1;pulled.push(chosen)}
   addTaskProgress('pack',1);if(newlyCollected)addTaskProgress('cards',newlyCollected);save();render();renderInventory();
-  const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБІР ВІДКРИТО! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твої 5 карток:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
+  const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБІР ВІДКРИТО! Дублікати обміняно на 2 амбери.</div><div class="result revealing ark-pack-results"><b>Твои 5 карт:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
   const overlay=document.createElement('div');overlay.className='ark-pack-overlay ark-pack-opening';
-  overlay.innerHTML='<div class="ark-pack-dialog ark-pack-dialog-reveal"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">ПРОВЕДИ</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ПРОВЕДИ ПАЛЬЦЕМ ПО НАБОРУ</h2><p class="ark-pack-swipe-hint">← ЗРОБИ СВАЙП ПО УПАКОВЦІ →</p><div class="ark-pack-reveal-grid" hidden></div><button type="button" class="ark-pack-done" hidden>ГОТОВО</button></div>';
+  overlay.innerHTML='<div class="ark-pack-dialog ark-pack-dialog-reveal"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">ПРОВЕДИ</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ПРОВЕДИ ПАЛЬЦЕМ ПО НАБОРУ</h2><p class="ark-pack-swipe-hint">← ПРОВЕДИ ПО УПАКОВКЕ →</p><div class="ark-pack-reveal-grid" hidden></div><button type="button" class="ark-pack-done" hidden>ГОТОВО</button></div>';
   const visual=overlay.querySelector('.ark-pack-visual');
   const grid=overlay.querySelector('.ark-pack-reveal-grid');
   const done=overlay.querySelector('.ark-pack-done');
@@ -2969,7 +2969,7 @@ function openPack(type='normal'){
     revealed=true;
     overlay.classList.add('ark-pack-torn');
     overlay.querySelector('.ark-pack-swipe-hint').textContent='НАБІР ВІДКРИТО!';
-    overlay.querySelector('h2').textContent='ОСЬ ЯКІ КАРТКИ ВИПАЛИ!';
+    overlay.querySelector('h2').textContent='ВОТ КАКИЕ КАРТЫ ВЫПАЛИ!';
     window.setTimeout(()=>{
       if(!overlay.isConnected)return;
       visual.remove();
@@ -2987,7 +2987,7 @@ function openPack(type='normal'){
 }
 function inventoryPackControls(){
  const packs=[{type:'normal',name:'Звичайні',image:'normal-pack.png',count:Number(state.packs)||0},{type:'legendary',name:'Легендарні',image:'legendary-pack.png',count:Number(state.legendaryPacks)||0},{type:'epic',name:'Епічні',image:'epic-pack.png',count:Number(state.epicPacks)||0}];
- return '<div class="inventory-pack-list">'+packs.map(p=>'<div class="inventory-pack-card"><img class="inventory-pack-image" src="assets/'+p.image+'" alt="'+p.name+' набори"><div class="inventory-pack-name">'+p.name+' набори: <b>'+p.count+'</b></div>'+(p.count>0?'<button class="open inventory-open-button" onclick="openPack(\''+p.type+'\')">🎁 ВІДКРИТИ 1 НАБІР</button>':'<div class="muted inventory-empty">Немає наборів цього типу</div>')+'</div>').join('')+'</div>';
+ return '<div class="inventory-pack-list">'+packs.map(p=>'<div class="inventory-pack-card"><img class="inventory-pack-image" src="assets/'+p.image+'" alt="'+p.name+' набори"><div class="inventory-pack-name">'+p.name+' набори: <b>'+p.count+'</b></div>'+(p.count>0?'<button class="open inventory-open-button" onclick="openPack(\''+p.type+'\')">🎁 ОТКРЫТЬ 1 НАБОР</button>':'<div class="muted inventory-empty">Нет наборов этого типа</div>')+'</div>').join('')+'</div>';
 }
 function renderInventory(){
  const box=document.getElementById('inventoryPacks');
@@ -3014,20 +3014,20 @@ function renderEncyclopedia(){
  let q=(document.getElementById('encyclopediaSearch').value||'').trim().toLocaleLowerCase();
  let list=creatures.filter(c=>{
   let rarityMap={
- 'Звичайна':['Звичайна'],
- 'Незвичайна':['Незвичайна'],
- 'Епічна':['Епічна','Эпическая'],
- 'Легендарна':['Легендарна','Легендарная'],
- 'Міфічна':['Міфічна','Мифическая'],
- 'Бос':['Бос'],
- 'Рідкісна':['Рідкісна']
+ 'Обычная':['Обычная'],
+ 'Необычная':['Необычная'],
+ 'Эпическая':['Эпическая','Эпическая'],
+ 'Легендарная':['Легендарная','Легендарнаяя'],
+ 'Мифическая':['Мифическая','Мифическая'],
+ 'Босс':['Босс'],
+ 'Редкая':['Редкая']
 };
-let matchesRarity=currentEncyclopediaRarity==='Бос'?isBossCreature(c):!isBossCreature(c)&&rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
+let matchesRarity=currentEncyclopediaRarity==='Босс'?isBossCreature(c):!isBossCreature(c)&&rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
   let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
   return matchesRarity&&matchesSearch;
  });
  document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
- document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">У цьому розділі поки немає карток.</div>';
+ document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">В этом разделе пока нет карт.</div>';
 }
 function showMainMenu(){
  document.getElementById('mainMenu').classList.remove('hidden');
@@ -3070,9 +3070,9 @@ function showBossHistory(){
  let progress=allBosses.length?Math.round(defeated.length/allBosses.length*100):0;
  let list=defeated.map(boss=>{
   let reward=bossRewardAmount(boss);
-  return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Перемога зафіксована</small></span><strong>+${reward} ${icon}</strong></div>`;
+  return `<div class="boss-history-row"><span class="boss-history-trophy">🏆</span><span class="boss-history-name">${boss.name}<small>Победа записана</small></span><strong>+${reward} ${icon}</strong></div>`;
  }).join('');
- box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОСІВ ПЕРЕМОЖЕНО</small></div><div><strong>${total} <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"></strong><small>АМБЕРА ЗАРОБЛЕНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогрес арени: ${progress}%</div><div class="boss-history-list-title">ТВОЇ ПЕРЕМОГИ</div>${list||'<div class="notice">Поки що перемог немає. Обери боса та починай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
+ box.innerHTML=`<div class="boss-history-panel"><div class="boss-history-title">🏆 ІСТОРІЯ ПЕРЕМОГ</div><div class="boss-history-stats"><div><strong>${defeated.length}/${allBosses.length}</strong><small>БОССОВ ПОБЕЖДЕНО</small></div><div><strong>${total} <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер"></strong><small>АМБЕРА ЗАРАБОТАНО</small></div></div><div class="boss-history-progress"><div style="width:${progress}%"></div></div><div class="boss-history-percent">Прогресс арены: ${progress}%</div><div class="boss-history-list-title">ТВОИ ПОБЕДЫ</div>${list||'<div class="notice">Пока побед нет. Выбери босса и начинай битву!</div>'}</div><button type="button" onclick="closeBossHistory();showTab('bosses')" style="display:block;width:100%;min-height:56px;margin:12px 0;padding:14px;background:#263b50;color:#fff;border:2px solid #ffd66b;border-radius:10px;font-size:16px;font-weight:bold;touch-action:manipulation">↩️ ВЕРНУТЬСЯ К БОССАМ</button>`;
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
@@ -3087,7 +3087,7 @@ function renderBattleTeam(){
 
  document.getElementById('battleTeamCount').textContent='Выбрано: '+state.battleTeam.length+'/5';
  let selectedBoss=safeCreatures.find(c=>String(c.id)===String(state.battleEnemy));
- document.getElementById('battleSelectedBoss').textContent=selectedBoss?'☠️ БОСС: '+selectedBoss.name+' · ❤️ '+creatureMaxHp(selectedBoss)+' · ⚔️ '+selectedBoss.atk:'Сначала выбери босса в разделе «Босы»';
+ document.getElementById('battleSelectedBoss').textContent=selectedBoss?'☠️ БОСС: '+selectedBoss.name+' · ❤️ '+creatureMaxHp(selectedBoss)+' · ⚔️ '+selectedBoss.atk:'Сначала выбери босса в разделе «Боссы»';
 
  document.getElementById('battleTeamCards').innerHTML=
  state.battleTeam.map(id=>{
@@ -3121,18 +3121,18 @@ function renderBattleTeam(){
  let enemy=safeCreatures.find(c=>String(c.id)===String(state.battleEnemy));
  document.getElementById('battleEnemyInfo').textContent=
  enemy?'☠️ Супротивник: '+enemy.name+' · ❤️ '+creatureMaxHp(enemy)+' · ⚔️ '+enemy.atk:
- 'Оберіть супротивника для битви.';
+ 'Выбери противника для битвы.';
 }
 function renderBattleFields(){
   let enemy=creatures.find(c=>c&&String(c.id)===String(state.battleEnemy));
   const enemyMax=enemy?creatureMaxHp(enemy):1, enemyHp=Math.max(0,Number(state.battleEnemyHp)||0);
   const enemyPct=Math.max(0,Math.min(100,enemyHp/enemyMax*100));
   document.getElementById('battleEnemyField').innerHTML=enemy?
-   '<div class="battle-field-label">☠️ БОСС — ВЕРХ АРЕНЫ</div><div class="battle-enemy-hero" id="battleEnemyHero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-class" style="--class-color:'+(enemy.color||'#c99a45')+'">✦ '+(enemy.rarity||'Бос')+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
+   '<div class="battle-field-label">☠️ БОСС — ВЕРХ АРЕНЫ</div><div class="battle-enemy-hero" id="battleEnemyHero"><div class="battle-fighter-art">'+(enemy.emoji||'☠️')+'</div><div><div class="battle-fighter-name">'+enemy.name+'</div><div class="battle-fighter-class" style="--class-color:'+(enemy.color||'#c99a45')+'">✦ '+(enemy.rarity||'Босс')+'</div><div class="battle-fighter-stats">❤️ '+enemyHp.toLocaleString()+' / '+enemyMax.toLocaleString()+' HP<br>⚔️ Атака: '+enemy.atk+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+enemyPct+'%"></div></div></div></div>':'<div class="battle-field-label">БОСС НЕ ВЫБРАН</div>';
   document.getElementById('battlePlayerField').innerHTML='<div class="battle-field-label">🦖 ТВОИ КАРТЫ — БОЕВОЙ ВЕЕР</div><div class="battle-team-grid">'+state.battleTeam.map(id=>{
    let fighter=creatures.find(x=>x&&String(x.id)===String(id));if(!fighter)return '';
    let max=creatureMaxHp(fighter),hp=Math.max(0,Number(state.battlePlayerHp[id])||0),pct=Math.max(0,Math.min(100,hp/max*100));
-   return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-class" style="--class-color:'+(fighter.color||'#c99a45')+'">✦ '+(fighter.rarity||'Звичайна')+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'<br>✨ '+getCreatureAbility(fighter).name+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
+   return '<div class="battle-fighter-card '+(hp<=0?'down':'')+'" data-fighter-id="'+id+'"><div class="battle-fighter-art">'+(fighter.emoji||'🦖')+'</div><div class="battle-fighter-name">'+fighter.name+'</div><div class="battle-fighter-class" style="--class-color:'+(fighter.color||'#c99a45')+'">✦ '+(fighter.rarity||'Обычная')+'</div><div class="battle-fighter-stats">❤️ '+hp.toLocaleString()+' / '+max.toLocaleString()+'<br>⚔️ '+fighter.atk+'<br>✨ '+getCreatureAbility(fighter).name+'</div><div class="battle-hp-track"><div class="battle-hp-fill" style="width:'+pct+'%"></div></div>'+(hp<=0?'<div class="battle-fighter-stats">💀 ПОВЕРЖЕН</div>':'')+'</div>';
   }).join('')+'</div>';
  }
 let battleSpeed=1;
@@ -3226,7 +3226,7 @@ function getCreatureAbility(creature){
  ];
  let hash=0;for(let i=0;i<id.length;i++)hash=(hash*31+id.charCodeAt(i))>>>0;
  const a=variants[hash%variants.length];
- const creatureName=(creature&&creature.name)||'Істота';
+ const creatureName=(creature&&creature.name)||'Существо';
  const uniqueNames={
   heavy:' нищівний удар',double:' подвійна атака',rapid:' шквал атак',
   guard:' незламний захист',fire:' стихійний спалах',support:' сила зграї',power:' первісний імпульс'
@@ -3415,7 +3415,7 @@ function enemyAttack(){
  const aliveTargets=state.battleTeam.filter(id=>Number(state.battlePlayerHp[id])>0);
  let targetId='';
  if(aliveTargets.length){
-  // Босс случайно выбирает живую карту, избегая предыдущую цель, если есть выбор.
+  // Боссс случайно выбирает живую карту, избегая предыдущую цель, если есть выбор.
   let choices=aliveTargets.filter(id=>String(id)!==String(state.battleLastTargetId));
   if(!choices.length)choices=aliveTargets;
   targetId=choices[Math.floor(Math.random()*choices.length)];
