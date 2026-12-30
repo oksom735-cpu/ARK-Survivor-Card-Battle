@@ -2817,7 +2817,8 @@ function showDamage(card){
    }
 }
 const BOSS_IDS = new Set(["broodmother","moeder","dragon_boss","megapithecus","overseer","manticore","king_titan","rockwell","rockwell_prime","master_controller","ice_titan","forest_titan","desert_titan","fenrisulfr","beyla","steinbjorn","hati_skoll","dinopithecus_king","ice_titan_king","forest_titan_king","desert_titan_king","king_titan_emperor","titan_raptor","titan_rex","titan_spino","titan_giga","titan_wyvern","titan_griffin","titan_mammoth","titan_megalodon","titan_therizino","titan_dragon","primal_king_titan","titan_king_colossus","magma_golem","abyssal_serpent","obsidian_behemoth","lunar_wyrm","volcanic_titan","abyss_kraken","frost_wyvern_king","toxic_behemoth","thunder_colossus","ancient_mammoth_king","ocean_leviathan","demonic_spider_queen","crystal_titan","mutant_hydra","darkness_emperor","primordial_destroyer"]);
-function isBossCreature(c){return !!c&&c.rarity==='Босс';}
+function isBossCreature(c){return !!c&&(c.rarity==='Босс'||BOSS_IDS.has(String(c.id))||String(c.id)==='crystal_wyvern_queen');}
+function normalizeCreatureRarity(value){const r=String(value||'').trim().toLocaleLowerCase();if(r==='босс')return 'Босс';if(r==='обычная'||r==='звичайна')return 'Обычная';if(r==='необычная'||r==='незвичайна')return 'Необычная';if(r==='редкая'||r==='рідкісна')return 'Редкая';if(r==='эпическая'||r==='епічна')return 'Эпическая';if(r==='легендарная'||r==='легендарна')return 'Легендарная';if(r==='мифическая'||r==='міфічна')return 'Мифическая';return String(value||'').trim();}
 function creatureMaxHp(c){return c.hp*(isBossCreature(c)?200:100);}
 const creatureImages={
 rex:'https://media.gamatomic.com/reviews/ARK_PS4/arksurvivalevolved.jpg'};const COMMON_CREATURE_IMAGES={
@@ -3024,23 +3025,23 @@ function backToEncyclopediaSections(){
 }
 
 function renderEncyclopedia(){
- let q=(document.getElementById('encyclopediaSearch').value||'').trim().toLocaleLowerCase();
- let list=creatures.filter(c=>{
-  let rarityMap={
- 'Обычная':['Обычная'],
- 'Необычная':['Необычная'],
- 'Эпическая':['Эпическая','Эпическая'],
- 'Легендарная':['Легендарная','Легендарная'],
- 'Мифическая':['Мифическая','Мифическая'],
- 'Босс':['Босс'],
- 'Редкая':['Редкая']
-};
-let matchesRarity=currentEncyclopediaRarity==='Босс'?isBossCreature(c):!isBossCreature(c)&&rarityMap[currentEncyclopediaRarity]?.includes(c.rarity);
-  let matchesSearch=!q||c.name.toLocaleLowerCase().includes(q)||c.biome.toLocaleLowerCase().includes(q);
+ const searchBox=document.getElementById('encyclopediaSearch');
+ const q=(searchBox&&searchBox.value||'').trim().toLocaleLowerCase();
+ const selected=normalizeCreatureRarity(currentEncyclopediaRarity);
+ const list=creatures.filter(c=>{
+  if(!c)return false;
+  const boss=isBossCreature(c);
+  const rarity=boss?'Босс':normalizeCreatureRarity(c.rarity);
+  const name=String(c.name||'').toLocaleLowerCase();
+  const biome=String(c.biome||'').toLocaleLowerCase();
+  const matchesRarity=selected==='Босс'?boss:!boss&&rarity===selected;
+  const matchesSearch=!q||name.includes(q)||biome.includes(q);
   return matchesRarity&&matchesSearch;
  });
- document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
- document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">В этом разделе пока нет карт.</div>';
+ const count=document.getElementById('encyclopediaCount');
+ const cards=document.getElementById('encyclopediaCards');
+ if(count)count.textContent='Знайдено: '+list.length+' карток';
+ if(cards)cards.innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">В этом разделе пока нет карт.</div>';
 }
 let androidTabHistory=[];
 let androidCurrentTab='mainMenu';
