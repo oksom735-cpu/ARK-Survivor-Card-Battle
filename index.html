@@ -3046,7 +3046,23 @@ let matchesRarity=currentEncyclopediaRarity==='Босс'?isBossCreature(c):!isBo
  document.getElementById('encyclopediaCount').textContent='Знайдено: '+list.length+' карток';
  document.getElementById('encyclopediaCards').innerHTML=list.map(c=>card(c,state.owned[c.id]||0,false)).join('')||'<div class="notice">В этом разделе пока нет карт.</div>';
 }
+let androidTabHistory=[];
+let androidCurrentTab='mainMenu';
+function handleAndroidBack(){
+ if(androidTabHistory.length){
+  const previous=androidTabHistory.pop();
+  showTab(previous,true);
+  return;
+ }
+ if(androidCurrentTab!=='mainMenu'){
+  showMainMenu();
+  return;
+ }
+ if(window.AndroidSave&&AndroidSave.exitApp)AndroidSave.exitApp();
+}
 function showMainMenu(){
+ androidCurrentTab='mainMenu';
+ androidTabHistory=[];
  document.getElementById('mainMenu').classList.remove('hidden');
  document.querySelector('.stats').classList.add('hidden');
  document.querySelector('main').classList.add('hidden');
@@ -3640,7 +3656,9 @@ function showShopSection(section){
  });
  if(section==='pass')renderSeasonPass();
 }
-function showTab(t){
+function showTab(t,fromAndroidBack=false){
+ if(!fromAndroidBack&&androidCurrentTab!=='mainMenu'&&androidCurrentTab!==t)androidTabHistory.push(androidCurrentTab);
+ androidCurrentTab=t;
  document.getElementById('mainMenu').classList.add('hidden');
  document.querySelector('.stats').classList.remove('hidden');
  document.querySelector('main').classList.remove('hidden');
