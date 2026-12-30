@@ -2880,7 +2880,7 @@ function card(c,count=0,showBossSelect=true){
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
     <div class="antique-stat-row"><span>Биом</span><strong>${c.biome||'Неизвестный'}</strong></div>
     <div class="antique-stat-row"><span>Тип</span><strong>${isBoss?'Босс':(c.type||c.category||'Существо')}</strong></div>
-    ${isBoss?`<div class="antique-stat-row"><span>Награда</span><strong>+${reward} ${icon}</strong></div>`:''}
+    ${isBoss?`<div class="antique-stat-row"><span>Награда</span><strong>+${reward} 🟠</strong></div>`:''}
     ${count?`<div class="antique-stat-row"><span>В коллекции</span><strong>${count}</strong></div>`:''}
     
    </div>
