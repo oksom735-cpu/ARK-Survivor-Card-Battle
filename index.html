@@ -3142,6 +3142,27 @@ function showBossHistory(){
  box.classList.remove('hidden');
  document.getElementById('bossCards').classList.add('hidden');
 }
+function renderBossCards(){
+ const container=document.getElementById('bossCards');
+ if(!container)return;
+ const bosses=creatures.filter(c=>c&&(
+  normalizeCreatureRarity(c.rarity)==='Босс'||
+  BOSS_IDS.has(String(c.id))||
+  String(c.id)==='crystal_wyvern_queen'
+ ));
+ if(!bosses.length){
+  container.innerHTML='<div class="notice">Боссы не найдены в каталоге.</div>';
+  return;
+ }
+ container.innerHTML=bosses.map(c=>{
+  try{
+   const html=card(c,Number(state.owned&&state.owned[c.id])||0);
+   if(html)return html;
+  }catch(error){console.error('Boss card render error:',c.id,error);}
+  const hp=creatureMaxHp(c);
+  return '<div class="card boss"><div class="art"><div class="creature">'+(c.emoji||'☠️')+'</div></div><div class="info"><div class="name">'+c.name+'</div><div>❤️ '+hp+' · ⚔️ '+c.atk+'</div><button type="button" data-select-boss="'+c.id+'">ВЫБРАТЬ БОССА</button></div></div>';
+ }).join('');
+}
 function closeBossHistory(){
  document.getElementById('bossHistory').classList.add('hidden');
  document.getElementById('bossCards').classList.remove('hidden');
@@ -3733,8 +3754,7 @@ if(t==='bosses'){
  document.getElementById('bosses').classList.remove('hidden');
  document.getElementById('bossHistory').classList.add('hidden');
  document.getElementById('bossCards').classList.remove('hidden');
- const bosses=creatures.filter(c=>isBossCreature(c));
- document.getElementById('bossCards').innerHTML=bosses.map(c=>card(c,state.owned[c.id]||0)).join('')||'<div class="notice">Боссы пока не найдены.</div>';
+ renderBossCards();
   const bossCards=document.getElementById('bossCards');
   if(bossCards){
    bossCards.onclick=function(event){
