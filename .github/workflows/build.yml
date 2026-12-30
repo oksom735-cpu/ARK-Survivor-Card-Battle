@@ -199,8 +199,14 @@ jobs:
           public class MainActivity extends Activity {
               private static final int FILE_CHOOSER_REQUEST = 1001;
               private ValueCallback<Uri[]> filePathCallback;
+              private WebView gameWebView;
 
               public class SaveBridge {
+                  @JavascriptInterface
+                  public void exitApp() {
+                      runOnUiThread(() -> MainActivity.this.finish());
+                  }
+
           
                   
                                     @JavascriptInterface
@@ -291,6 +297,7 @@ jobs:
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   WebView w = new WebView(this);
+                  gameWebView = w;
                   setContentView(w);
                   WebSettings s = w.getSettings();
                   s.setJavaScriptEnabled(true);
@@ -323,6 +330,15 @@ jobs:
                       }
                   });
                   w.loadUrl("file:///android_asset/index.html");
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (gameWebView != null) {
+                      gameWebView.evaluateJavascript("if(window.handleAndroidBack){window.handleAndroidBack();}", null);
+                  } else {
+                      super.onBackPressed();
+                  }
               }
 
               @Override
