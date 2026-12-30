@@ -1383,7 +1383,7 @@ button:disabled{
 .ark-pack-opening .ark-pack-wrapper{width:154px;height:190px}
 
 
-#inventory{min-height:calc(100vh - 90px);background-color:#071321;background-image:linear-gradient(180deg,#06132133,#06132166),url('assets/inventory-bg.jpg');background-size:100% 100%,cover;background-position:center top;background-repeat:no-repeat;background-attachment:scroll} #inventory>.pack{min-height:calc(100vh - 110px);background:linear-gradient(180deg,#06132122,#06132144)!important;background-image:linear-gradient(180deg,#06132122,#06132144)!important}
+#inventory{position:relative;isolation:isolate;min-height:calc(100dvh - 70px);width:100%;margin:0;padding:1px 0 24px;background:transparent!important;overflow:visible} #inventory::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#06132122,#06132155),url('assets/inventory-bg.jpg') center center/cover no-repeat} #inventory>.pack{min-height:calc(100dvh - 90px);margin:0;padding:16px;background:transparent!important;box-shadow:none!important}
 #inventory>.pack{background:transparent!important;box-shadow:none!important}
 #inventory .inventory-pack-card{background:linear-gradient(145deg,#142b40d9,#071321e8);backdrop-filter:blur(3px)}
 </style>
