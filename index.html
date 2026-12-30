@@ -2448,11 +2448,11 @@ function renderTaskGroup(period){
   const progress=Math.min(task.target,Number(data.progress[task.id])||0);
   const claimed=data.claimed.includes(task.id);
   const reward=task.reward;
-  const rewardText=[reward.amber?reward.amber+' <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер">':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' XP':'',period==='weekly'&&reward.crystals?'<img src="assets/crystal.png" class="crystal-icon" alt=""> '+reward.crystals:''].filter(Boolean).join(' + ');
+  const rewardText=[reward.amber?reward.amber+' <img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер">':'',reward.packs?reward.packs+' 📦':'',reward.xp?reward.xp+' опыта':'',period==='weekly'&&reward.crystals?'<img src="assets/crystal.png" class="crystal-icon" alt=""> '+reward.crystals:''].filter(Boolean).join(' + ');
   return '<div class="notice" style="margin:8px 0;padding:12px">'+
    '<b>'+task.title+'</b><div style="margin:6px 0;color:#9eb2c8">'+progress+' / '+task.target+' '+task.unit+'</div>'+
    '<div style="height:7px;background:#071321;border-radius:8px;overflow:hidden"><div style="height:100%;width:'+(progress/task.target*100)+'%;background:linear-gradient(90deg,#168be0,#55d8ff)"></div></div>'+
-   '<div style="margin:8px 0;color:#ffe5a3">Нагорода: '+rewardText+'</div>'+
+   '<div style="margin:8px 0;color:#ffe5a3">Награда: '+rewardText+'</div>'+
    (claimed?'<button disabled style="width:100%;opacity:.65">✅ ПОЛУЧЕНО</button>':
     '<button '+(progress<task.target?'disabled style="width:100%;opacity:.5"':'style="width:100%"')+' onclick="claimTaskReward(\''+period+'\',\''+task.id+'\')">'+(progress>=task.target?'🎁 ЗАБРАТЬ НАГОРОДУ':'🔒 ЩЕ НЕ ВИКОНАНО')+'</button>')+
    '</div>';
@@ -2835,7 +2835,7 @@ function card(c,count=0,showBossSelect=true){
     <div class="antique-stat-row"><span>Здоров'я</span><strong class="hp-value">♥ ${hp}</strong></div>
     <div class="antique-stat-row"><span>Биом</span><strong>${c.biome||'Неизвестный'}</strong></div>
     <div class="antique-stat-row"><span>Тип</span><strong>${isBoss?'Босс':(c.type||c.category||'Существо')}</strong></div>
-    ${isBoss?`<div class="antique-stat-row"><span>Нагорода</span><strong>+${reward} ${icon}</strong></div>`:''}
+    ${isBoss?`<div class="antique-stat-row"><span>Награда</span><strong>+${reward} ${icon}</strong></div>`:''}
     ${count?`<div class="antique-stat-row"><span>В коллекции</span><strong>${count}</strong></div>`:''}
     
    </div>
@@ -2860,7 +2860,7 @@ document.getElementById('amberCount').textContent=state.amber;
 document.getElementById('crystalCount').textContent=Number(state.crystals)||0;
 const xpNeeded=100+state.playerLevel*50;
 document.getElementById('playerLevel').textContent='⭐ УРОВЕНЬ '+state.playerLevel;
-document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' XP';
+document.getElementById('playerXp').textContent=Math.floor(state.playerXp)+' / '+xpNeeded+' опыта';
 document.getElementById('playerXpBar').style.width=Math.min(100,state.playerXp/xpNeeded*100)+'%';
 renderSeasonPass();
 if(document.getElementById('tasks')&&!document.getElementById('tasks').classList.contains('hidden'))renderTasks();
@@ -2912,7 +2912,7 @@ function showPackPurchasePopup(type='normal'){
  const image=images[type]||images.normal;
  const overlay=document.createElement('div');
  overlay.className='ark-pack-overlay';
- overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • SUPPLY DROP COLLECTION</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">SEALED</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
+ overlay.innerHTML='<div class="ark-pack-dialog"><div class="ark-pack-kicker">ARK • КОЛЛЕКЦИЯ ПРИПАСОВ</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+image+'" alt="Набор ARK"></div><i class="ark-pack-seal">ЗАПЕЧАТАНО</i></div><h2>НАБОР ПОЛУЧЕН!</h2><p>Он уже находится в твоём инвентаре.</p><button type="button" class="ark-pack-action">ОТЛИЧНО!</button></div>';
  const close=()=>overlay.remove();
  overlay.querySelector('.ark-pack-action').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -2960,7 +2960,7 @@ function openPack(type='normal'){
   addTaskProgress('pack',1);if(newlyCollected)addTaskProgress('cards',newlyCollected);save();render();renderInventory();
   const results=document.getElementById('inventoryResults');if(results)results.innerHTML='<div class="notice">'+selected.label+' НАБОР ОТКРЫТ! Дубликаты обменены на 2 амбера.</div><div class="result revealing ark-pack-results"><b>Твои 5 карт:</b><div class="cards">'+pulled.map(c=>card(c,state.owned[c.id])).join('')+'</div></div>';
   const overlay=document.createElement('div');overlay.className='ark-pack-overlay ark-pack-opening';
-  overlay.innerHTML='<div class="ark-pack-dialog ark-pack-dialog-reveal"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="ARK booster pack"></div><i class="ark-pack-seal">ПРОВЕДИ</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ПРОВЕДИ ПАЛЬЦЕМ ПО НАБОРУ</h2><p class="ark-pack-swipe-hint">← ПРОВЕДИ ПО УПАКОВКЕ →</p><div class="ark-pack-reveal-grid" hidden></div><button type="button" class="ark-pack-done" hidden>ГОТОВО</button></div>';
+  overlay.innerHTML='<div class="ark-pack-dialog ark-pack-dialog-reveal"><div class="ark-pack-kicker">ARK SUPPLY DROP • '+selected.label+'</div><div class="ark-pack-visual"><div class="ark-pack-wrapper"><img class="ark-pack-modal-image" src="assets/'+selected.image+'" alt="Набор ARK"></div><i class="ark-pack-seal">ПРОВЕДИ</i><div class="ark-pack-burst">✦</div></div><h2 class="ark-pack-opening-title">ПРОВЕДИ ПАЛЬЦЕМ ПО НАБОРУ</h2><p class="ark-pack-swipe-hint">← ПРОВЕДИ ПО УПАКОВКЕ →</p><div class="ark-pack-reveal-grid" hidden></div><button type="button" class="ark-pack-done" hidden>ГОТОВО</button></div>';
   const visual=overlay.querySelector('.ark-pack-visual');
   const grid=overlay.querySelector('.ark-pack-reveal-grid');
   const done=overlay.querySelector('.ark-pack-done');
@@ -3550,7 +3550,7 @@ function grantBossVictoryRewards(bossId,boss){
     milestonePacks+=2;
    }
   }
-  message.push('+'+xpReward+' XP');
+  message.push('+'+xpReward+' опыта');
   if(levelsGained)message.push('НОВЫЙ УРОВЕНЬ '+state.playerLevel+' (+'+(levelsGained*100)+' амбер)');
   if(milestonePacks)message.push('НАГРАДА ЗА РУБЕЖ: +'+milestonePacks+' 📦');
  }else{
