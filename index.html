@@ -2432,9 +2432,13 @@ function renderSeasonPass(){
   const amberImg='<img src="assets/amber.png" class="amber-icon resource-icon" alt="Амбер">';
   const specialRewards={10:{name:'ФЕНРИР',emoji:'🐺',bonus:'+150 '+amberImg},20:{name:'ФЕНИКС',emoji:'🔥',bonus:'+300 '+amberImg},30:{name:'РОК-ДРЕЙК',emoji:'🐲',bonus:'+500 '+amberImg}};
   const special=specialRewards[n];
+  const crystalRewards={10:5,20:10,30:20};
+  const crystalReward=crystalRewards[n]||0;
+  const crystalImg='<img src="assets/crystal.png" class="crystal-icon resource-icon" alt="Кристаллы">';
   const reward=n%5===0?'50 '+amberImg+' + 1 📦':'50 '+amberImg;
+  const crystalText=crystalReward?'<br><strong style="color:#d9b8ff">'+crystalImg+' +'+crystalReward+'</strong>':'';
   const action=done?'✅ ПОЛУЧЕНО':unlocked?'<button class="reward" style="width:100%;margin-top:5px;padding:6px 2px;font-size:10px" onclick="claimSeasonPassReward('+n+')">ЗАБРАТЬ</button>':'🔒 ЗАКРЫТО';
-  return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Уровень '+n+'</b><br>'+reward+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
+  return '<div style="padding:7px 3px;border:1px solid '+(special?'#f1c75c':done?'#527b59':unlocked?'#c99b42':'#38516a')+';border-radius:7px;background:'+(special?'linear-gradient(145deg,#604719,#251d12)':done?'#183323':unlocked?'#493719':'#101e2d')+';text-align:center;font-size:11px"><b>Уровень '+n+'</b><br>'+reward+crystalText+(special?'<br><strong style="color:#ffe08a">'+special.emoji+' '+special.name+'</strong><br><small>'+special.bonus+'</small>':'')+'<br>'+action+'</div>';
  }).join('');
 }
 function addPlayerXp(amount){
