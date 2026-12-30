@@ -231,6 +231,14 @@ border-radius:8px;
  #shopPacksSection .supply-pack-contents b{display:block;margin-bottom:3px;color:#ffe08a;font-size:17px}
  #shopPacksSection .supply-pack-card .open{min-height:52px;margin-top:2px;border:1px solid #8be2ff;background:linear-gradient(180deg,#20a9e4,#08649e);border-radius:12px;color:white;font-weight:1000;letter-spacing:.4px;box-shadow:0 5px 16px #008bd455,inset 0 1px #ffffff55}
  #shopPacksSection .supply-pack-foot{margin-top:9px;color:#86a7bf;font-size:10px}
+ #shopPacksSection .supply-pack-card .pack-buy-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:4px;padding:9px 12px;border:1px solid #8be2ff;border-radius:13px;background:linear-gradient(180deg,#27b9f2,#075b96);color:#fff;font-size:15px;font-weight:1000;letter-spacing:.7px;text-shadow:0 2px 3px #00304f;box-shadow:0 6px 16px #008bd455,inset 0 1px 2px #ffffff88,inset 0 -3px 5px #003b6a66;transition:transform .16s,filter .16s,box-shadow .16s}
+ #shopPacksSection .supply-pack-card .pack-buy-button:active{transform:translateY(2px) scale(.985);filter:brightness(1.12);box-shadow:0 2px 7px #0008,inset 0 2px 5px #003b6a88}
+ #shopPacksSection .supply-pack-card .pack-buy-price{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid #ffffff66;border-radius:9px;background:#031a2dcc;font-size:16px;letter-spacing:0;white-space:nowrap}
+ #shopPacksSection .supply-pack-card .pack-buy-price img{width:21px;height:21px;object-fit:contain;filter:drop-shadow(0 0 4px #ffcf52)}
+ #shopPacksSection .pack-legendary .pack-buy-button{border-color:#e0b5ff;background:linear-gradient(180deg,#b66af0,#6024a1);box-shadow:0 6px 18px #8b35d966,inset 0 1px 2px #ffffff88,inset 0 -3px 5px #35105f88}
+ #shopPacksSection .pack-epic .pack-buy-button{border-color:#ffe28a;background:linear-gradient(180deg,#f4c64e,#a76512);color:#fff9e8;box-shadow:0 6px 18px #d8942e66,inset 0 1px 2px #fff8,inset 0 -3px 5px #63360788}
+ #shopPacksSection .pack-buy-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
 
 #seasonPassPanel{border:1px solid #c99b42!important;box-shadow:0 0 22px #d69b3333,inset 0 1px #ffe5a333!important}
 #seasonPassRewards>div{min-height:91px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-radius:11px!important;box-shadow:inset 0 1px #ffffff12,0 3px 8px #0005;line-height:1.35}
@@ -1403,21 +1411,21 @@ button:disabled{
   <img class="shop-pack-image" src="assets/normal-pack.png" alt="Звичайний набір ARK">
   <div class="supply-pack-title">Звичайний набір</div>
   <p class="supply-pack-desc">5 випадкових карток істот. Можуть трапитися різні рідкості.</p>
-  <button class="open" onclick="purchasePack('normal')">КУПИТИ ЗА 100 АМБЕР</button>
+  <button class="open pack-buy-button" onclick="purchasePack('normal')"><span>КУПИТИ НАБІР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">100</span></button>
  </div>
  <div class="pack supply-pack-card pack-legendary">
   <div class="supply-pack-tag">ЛЕГЕНДАРНИЙ НАБІР ARK</div>
   <img class="shop-pack-image" src="assets/legendary-pack.png" alt="Легендарний набір ARK">
   <div class="supply-pack-title">Легендарний набір</div>
   <p class="supply-pack-desc">5 карток із підвищеним шансом отримати рідкісних істот.</p>
-  <button class="open" onclick="purchasePack('legendary')">КУПИТИ ЗА 200 АМБЕР</button>
+  <button class="open pack-buy-button" onclick="purchasePack('legendary')"><span>КУПИТИ НАБІР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">200</span></button>
  </div>
  <div class="pack supply-pack-card pack-epic">
   <div class="supply-pack-tag">ЕПІЧНИЙ НАБІР ARK</div>
   <img class="shop-pack-image" src="assets/epic-pack.png" alt="Епічний набір ARK">
   <div class="supply-pack-title">Епічний набір</div>
   <p class="supply-pack-desc">5 карток із найвищим шансом отримати топових істот.</p>
-  <button class="open" onclick="purchasePack('epic')">КУПИТИ ЗА 300 АМБЕР</button>
+  <button class="open pack-buy-button" onclick="purchasePack('epic')"><span>КУПИТИ НАБІР</span><span class="pack-buy-price"><img src="assets/amber.png" alt="">300</span></button>
  </div>
  <div class="muted" id="packMessage"></div>
  <div id="results"></div>
