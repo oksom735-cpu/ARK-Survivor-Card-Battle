@@ -74,6 +74,8 @@ jobs:
           cp assets/amber.png project/app/src/main/assets/assets/amber.png
           test -s project/app/src/main/assets/assets/amber.png
           cp assets/crystal.png project/app/src/main/assets/assets/crystal.png
+          cp assets/inventory-bg.jpg project/app/src/main/assets/assets/inventory-bg.jpg
+          test -s project/app/src/main/assets/assets/inventory-bg.jpg
           test -s project/app/src/main/assets/assets/crystal.png
           test "$(find project/app/src/main/assets/assets/common-creatures -maxdepth 1 -type f -name '*.jpg' | wc -l)" -eq 20
           cp menu-bg.png project/app/src/main/assets/menu-bg.png
