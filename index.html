@@ -2859,7 +2859,7 @@ function handleCardTap(card){
   showDamage(card);
 }
 function render(){
-let owned=Object.keys(state.owned).filter(k=>state.owned[k]>0);
+let owned=creatures.filter(c=>(state.owned[c.id]||0)>0);
 document.getElementById('amberCount').textContent=state.amber;
 document.getElementById('crystalCount').textContent=Number(state.crystals)||0;
 const xpNeeded=100+state.playerLevel*50;
