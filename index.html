@@ -3049,6 +3049,13 @@ let matchesRarity=currentEncyclopediaRarity==='Босс'?isBossCreature(c):!isBo
 let androidTabHistory=[];
 let androidCurrentTab='mainMenu';
 function handleAndroidBack(){
+ if(androidCurrentTab==='encyclopedia'){
+  const encyclopediaList=document.getElementById('encyclopediaList');
+  if(encyclopediaList&&!encyclopediaList.classList.contains('hidden')){
+   backToEncyclopediaSections();
+   return;
+  }
+ }
  if(androidTabHistory.length){
   const previous=androidTabHistory.pop();
   showTab(previous,true);
